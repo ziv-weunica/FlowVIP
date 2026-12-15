@@ -295,6 +295,29 @@ td b{color:var(--text)}
 .demo .ev .k{color:#8FA0C8}
 .demo .empty{color:#8FA0C8}
 @media (prefers-reduced-motion:reduce){.demo .fab .orb::before,.demo .fab .orb::after{animation:none}}
+.e2e{display:grid;grid-template-columns:104px repeat(5,minmax(0,1fr));gap:8px;margin-top:14px;font-size:.78rem;line-height:1.4}
+.e2e .stg{grid-row:1;text-align:center;font-weight:700;color:var(--blue);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 6px;font-size:.8rem}
+.e2e .lane{grid-column:1;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 10px;border-radius:12px;font-weight:800;color:var(--text);font-size:.88rem}
+.e2e .lane small{font-weight:500;color:var(--mute);font-size:.72rem}
+.e2e .lw{background:#E3ECFB}.e2e .ld{background:#D7E4FA}.e2e .ls{background:#FCEBC7}
+.e2e .bx{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.e2e .bx.sap{border-color:#E8B04A}
+.e2e .bx h4{margin:0;font-size:.82rem;color:var(--blue)}
+.e2e .bx.sap h4{color:#8A5A00}
+.e2e .bx ul{margin:0;padding:0;list-style:none;display:grid;gap:3px;color:var(--mute)}
+.e2e .bx li{padding-inline-start:10px;position:relative}
+.e2e .bx li::before{content:"";position:absolute;inset-inline-start:0;top:.6em;width:4px;height:4px;border-radius:50%;background:var(--red)}
+.e2e .bx .ln{display:none}
+.e2e .stack{display:flex;flex-direction:column;gap:8px}
+@media(max-width:860px){
+  .e2e{display:block}
+  .e2e .lane{display:none}
+  .e2e .stg{margin:14px 0 6px;border-radius:12px;text-align:start}
+  .e2e .bx{margin-bottom:8px;font-size:.88rem}
+  .e2e .bx .ln{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:700;color:var(--mute);background:var(--panel2);border-radius:999px;padding:1px 8px}
+  .e2e .stack{display:block}
+  .e2e .stack .bx{margin-bottom:8px}
+}
 </style>
 
 <div class="topbar"><div class="brand"><b>FLOW</b> VIP<span>WeUnica · תוכנית עבודה</span></div><div class="count" id="count">01 / 16</div></div>
@@ -358,6 +381,14 @@ td b{color:var(--text)}
     <div class="step"><div class="n">6</div><div><h3>שינויים בטיסה</h3><p>עיכוב מזיז את שעת המפגש ומעדכן את הלקוח והצוות.</p></div><div class="dyn">טיסה: זמן עדכני השתנה<br>הזמנה ושיבוץ: דגל "השתנה מועד טיסה"</div></div>
   </div>
   <p class="note">שמות הישויות והשדות לקוחים ממסמך האפיון של Dynamics (Biz Aid, גרסה 3, אפריל 2019). הם יאומתו מול המערכת החיה בשלב Discovery. פעולת חישוב המחיר היא רכיב חדש שיתווסף.</p>
+</div></section>
+
+<!-- END TO END PROCESS -->
+<section class="slide"><div class="inner">
+  <div class="kicker">End to end</div>
+  <h2>תהליך הזמנה מקצה לקצה</h2>
+  <p class="lead" style="margin-top:6px">חמש תחנות, שלוש מערכות: מה קורה באתר, מה ב-Dynamics ומה ב-SAP, מהזיהוי ועד הסטטוס הסופי.</p>
+  <div class="e2e"><div class="lane lw" style="grid-row:2">Wix<small>חוויית לקוח, סוכן ואזור אישי</small></div><div class="lane ld" style="grid-row:3">Microsoft Dynamics 365<small>ליבה, משאבים ושיבוצים</small></div><div class="lane ls" style="grid-row:4">SAP / SBO<small>התחשבנות והנהלת חשבונות</small></div><div class="stg" style="grid-column:2">תחנה 1: זיהוי, טיסה ושירות</div><div class="bx " style="grid-column:2;grid-row:2"><span class="ln">Wix</span><h4>1.1 כניסה וחיפוש טיסה</h4><ul><li>זיהוי לפי מייל (לקוח, או סוכן שמשויך לגורם עסקי)</li><li>בחירת שירות ומספר טיסה מול OAG</li></ul></div><div class="bx " style="grid-column:2;grid-row:3"><span class="ln">Dynamics 365</span><h4>1.2 אימות זיהוי ב-CRM</h4><ul><li>אימות לקוח קיים או שיוך גורם עסקי ומחירון</li><li>קריאת נתוני טיסה וסנכרון מול OAG</li></ul></div><div class="stg" style="grid-column:3">תחנה 2: זמינות ופנייה</div><div class="bx " style="grid-column:3;grid-row:2"><span class="ln">Wix</span><h4>2.1 בחירת שעת מפגש</h4><ul><li>הצגת שעות זמינות בלבד (המראה, נחיתה, פתאל)</li></ul></div><div class="bx " style="grid-column:3;grid-row:3"><span class="ln">Dynamics 365</span><h4>2.2 בדיקת זמינות ופנייה (Lead)</h4><ul><li>בדיקת מכסות ולוח שיבוצים פעיל ב-Dynamics</li><li>פתיחת פנייה (Lead) במעבר לתשלום</li></ul></div><div class="stg" style="grid-column:4">תחנה 3: תשלום וסליקה</div><div class="bx " style="grid-column:4;grid-row:2"><span class="ln">Wix</span><h4>3.1 תשלום PeleCard / שובר</h4><ul><li>סליקה מאובטחת בדף PeleCard (בדולרים)</li><li>סוכן בחיוב חודשי: דילוג ישיר, ללא אשראי</li></ul></div><div class="bx " style="grid-column:4;grid-row:3"><span class="ln">Dynamics 365</span><h4>3.2 רישום תשלום</h4><ul><li>קבלת מספר אישור וטוקן PeleCard</li><li>סוכן: מצב "ממתין לתשלום שובר"</li></ul></div><div class="stg" style="grid-column:5">תחנה 4: הזמנה ושיבוץ</div><div class="stack" style="grid-column:5;grid-row:3"><div class="bx "><span class="ln">Dynamics 365</span><h4>4.1 פתיחת הזמנה ומוצרים</h4><ul><li>אישור פנייה אוטומטי, יצירת הזמנה ולקוח</li><li>שיוך שורות מוצר וחבילות לפי מחירון</li></ul></div><div class="bx "><span class="ln">Dynamics 365</span><h4>4.2 פתיחת שיבוץ אוטומטי</h4><ul><li>פתיחת שיבוץ Stand By (צוות VIP ונהג פתאל)</li><li>עדכון שעה ומשך ללא דרישת שינוי ידני</li></ul></div></div><div class="stg" style="grid-column:6">תחנה 5: סטטוס ו-SAP</div><div class="bx " style="grid-column:6;grid-row:2"><span class="ln">Wix</span><h4>5.3 אישור הזמנה ואזור אישי</h4><ul><li>הצגת מספר הזמנה, אישור במייל ועדכון סטטוס באזור האישי</li></ul></div><div class="bx " style="grid-column:6;grid-row:3"><span class="ln">Dynamics 365</span><h4>5.1 אימות חיוב וסטטוס</h4><ul><li>בדיקת סטטוס SBO "עודכן" ומספר אישור</li><li>עדכון סטטוס סופי: "הסתיים בהצלחה"</li></ul></div><div class="bx sap" style="grid-column:6;grid-row:4"><span class="ln">SAP / SBO</span><h4>5.2 סנכרון פיננסי ל-SAP</h4><ul><li>העברת נתוני התחשבנות ל-SAP Business One</li></ul></div></div>
 </div></section>
 
 <section class="slide"><div class="inner">
