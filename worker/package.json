@@ -1,0 +1,12 @@
+{
+  "name": "flowvip-sms-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "smoke": "node scripts/sms-smoke.ts",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy --var SMS_PROVIDER:inforu"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

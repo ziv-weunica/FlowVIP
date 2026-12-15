@@ -1,0 +1,17 @@
+name = "flowvip-sms"
+main = "src/worker.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Default is "memory": nothing is sent. `npm run deploy` switches this to "inforu".
+SMS_PROVIDER = "memory"
+# Comma separated list of pages allowed to call the worker.
+ALLOWED_ORIGINS = "https://ziv-weunica.github.io"
+SMS_SENDER = "FlowVIP"
+SMS_FALLBACK_SENDER = ""
+SMS_USE_FALLBACK_SENDER = "false"
+SMS_PER_PHONE_DAILY = "3"
+SMS_GLOBAL_DAILY_CAP = "200"
+# Secrets (never put them here): INFORU_USERNAME, INFORU_TOKEN
+#   wrangler secret put INFORU_USERNAME
+#   wrangler secret put INFORU_TOKEN

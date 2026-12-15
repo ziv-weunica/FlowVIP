@@ -552,6 +552,8 @@ td b{color:var(--text)}
     BA165:{al:'British Airways',o:'LHR',d:'TLV',on:'לונדון',dn:'תל אביב',t:'14:05',a:'20:20',term:'3',dir:'arr',st:'late',delay:25},
     LY008:{al:'El Al',o:'JFK',d:'TLV',on:'ניו יורק',dn:'תל אביב',t:'17:30',a:'11:10',term:'3',dir:'arr',st:'on',delay:0}
   };
+  /* SMS demo endpoint: the deployed Cloudflare Worker URL. Empty = SMS step is skipped. */
+  var SMS_ENDPOINT='';
   var S,busy;
   function now(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
   function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
@@ -628,7 +630,7 @@ td b{color:var(--text)}
       }
       S.f=f;S.code=code;S.step=1;
       var arr=f.dir==='arr';
-      var meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);
+      var meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);S.meet=meet;
       botSay([
         function(){ev('טיסה','איתור לפי מספר ותאריך','מספר טיסה: '+code+' · כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':''))},
         function(){flightCard(f,code)},
@@ -657,7 +659,7 @@ td b{color:var(--text)}
         function(){ev('הזמנה','יצירה','סטטוס: ממתין לתשלום · סכום בדולר: $'+q.total)},
         'הנה הצעת המחיר, כפי שחושבה במערכת:',
         function(){quoteCard(q)},
-        'על איזה שם ומספר טלפון לרשום את ההזמנה?'
+        'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
       ],function(){setChips(['דנה כהן 0501234567'])});
       return;
     }
@@ -676,12 +678,25 @@ td b{color:var(--text)}
     }
     if(S.step===5){botSay(['ההזמנה כבר אושרה. אפשר להתחיל שיחה חדשה בכפתור "התחל מחדש".'])}
   }
+  function smsSend(){
+    if(!SMS_ENDPOINT){ev('SMS','לא פעיל בגרסה זו','שליחה אמיתית זמינה באתר המאוחסן בלבד');return}
+    var phone=S.phone,ref=S.ref,term=S.f.term,meet=S.meet;
+    fetch(SMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,ref:ref,terminal:term,meet:meet})})
+      .then(function(r){return r.json().catch(function(){return {status:'UNAVAILABLE'}})})
+      .then(function(j){
+        ev('SMS',j.status==='SENT'?'נשלח':'לא נשלח','סטטוס: '+(j.status||'UNAVAILABLE'));
+        if(j.status==='SENT')bubble('bot','שלחתי אישור ב-SMS לטלפון שהזנתם.');
+        else if(j.status==='THROTTLED')bubble('bot','לא שלחתי SMS: הגעתם למגבלת ההדגמה להיום.');
+      })
+      .catch(function(){ev('SMS','לא נשלח','אין חיבור לשירות ה-SMS')});
+  }
   function pay(){
     S.step=5;lock(true);
     ev('תשלום','העבר לתשלום → שולם','אמצעי: כרטיס אשראי (סליקה) · סכום בדולר: $'+S.q.total);
-    setTimeout(function(){ev('הזמנה','סטטוס → הצלחה','מספר הזמנה: FL-'+Math.floor(10000+Math.random()*89999)+' · טיסה: '+S.code)},700);
+    S.ref='FL-'+Math.floor(10000+Math.random()*89999);
+    setTimeout(function(){ev('הזמנה','סטטוס → הצלחה','מספר הזמנה: '+S.ref+' · טיסה: '+S.code)},700);
     setTimeout(function(){ev('שיבוץ','יצירה אוטומטית','מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש')},1500);
-    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי')},2200);
+    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי');smsSend()},2200);
     setTimeout(function(){
       lock(false);
       botSay(['ההזמנה אושרה ואישור נשלח אליכם. נוצר שיבוץ, והדייל יוגדר לפני המפגש. אתם רואים את הסטטוס כאן, ישירות מהמערכת.',function(){
