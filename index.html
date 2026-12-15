@@ -1,7 +1,7 @@
 <title>Flow VIP Platform</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Rubik:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap">
 <style>
 /* Layout concept: horizontal deck on a deep-navy "departures board" ground; amber mono for live data, Flow blue/red for brand */
 :root{
@@ -228,6 +228,64 @@ td b{color:var(--text)}
   .big-q{font-size:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){.fab .orb,.fab .orb::before,.fab .orb::after,.fab .orb svg,.fab .bub,.pop{animation:none}}
+
+/* ===== Slide 08 demo: Live Product direction (design/#live-product) ===== */
+.demo{--lp-f:"Rubik","Heebo",system-ui,sans-serif;--lp-n:"Inter","Rubik",sans-serif;--lp-bg:#F2F4F8;--lp-surface:#fff;--lp-ink:#0B1430;--lp-mute:#596276;--lp-line:#E3E7EF;--lp-primary:#1F47A8;--lp-soft:#E6ECFA;--lp-dark:#07112B;--lp-sky:#8FB0FF;--lp-ok:#1E7A46;--lp-sh:0 1px 2px rgba(11,20,48,.04),0 8px 24px rgba(11,20,48,.06);font-family:var(--lp-f);color:var(--lp-ink)}
+.demo .site{background:var(--lp-bg);border:1px solid var(--lp-line);border-radius:24px;box-shadow:var(--lp-sh)}
+.demo .chromebar{background:#fff;border-bottom:1px solid var(--lp-line)}
+.demo .chromebar .url{font-family:var(--lp-n);background:var(--lp-bg);color:var(--lp-mute)}
+.demo .snav{background:#fff;border-bottom:1px solid var(--lp-line)}
+.demo .snav .logo{color:var(--lp-ink);font-weight:700;letter-spacing:-.01em}
+.demo .snav .logo small{color:#C4060D}
+.demo .snav ul{color:var(--lp-mute)}
+.demo .shero{background:linear-gradient(160deg,#1A3C8C 0%,var(--lp-dark) 85%);padding:38px 24px 34px}
+.demo .shero h4{font-weight:600;letter-spacing:-.025em;font-size:1.75rem}
+.demo .shero .cta{background:var(--lp-sky);color:var(--lp-dark);border-radius:14px;padding:10px 20px;font-weight:600}
+.demo .stiles div{background:#fff;border:0;border-radius:20px;box-shadow:var(--lp-sh);color:var(--lp-ink);font-weight:600;padding:14px}
+.demo .stiles span{color:var(--lp-mute)}
+.demo .fab .orb{width:64px;height:64px;border-radius:22px;background:linear-gradient(145deg,#2F5FD0,#1F47A8 55%,#12307A);box-shadow:0 10px 28px rgba(31,71,168,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.demo .fab .orb::before,.demo .fab .orb::after{border-radius:22px;border:2px solid var(--lp-sky)}
+.demo .fab .bub{background:#fff;color:var(--lp-ink);border:0;border-radius:20px;font-weight:500;box-shadow:var(--lp-sh)}
+.demo .fab:focus-visible .orb{outline:3px solid var(--lp-sky)}
+.demo .pop{background:rgba(255,255,255,.96);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 24px 60px rgba(7,17,43,.35)}
+.demo .pop .phead{background:var(--lp-dark);color:#fff;padding:14px 18px}
+.demo .pop .phead b{font-weight:600}
+.demo .dot{background:#4CD39A;box-shadow:0 0 0 3px rgba(76,211,154,.25)}
+.demo .msgs{background:var(--lp-bg)}
+.demo .m{border-radius:20px;font-size:.95rem}
+.demo .m.bot{background:#fff;color:var(--lp-ink);border-top-right-radius:6px;box-shadow:0 1px 2px rgba(11,20,48,.06)}
+.demo .m.me{background:var(--lp-primary);color:#fff;border-top-left-radius:6px}
+.demo .typing i{background:var(--lp-primary)}
+.demo .fcard{background:#fff;color:var(--lp-ink);border:0;border-radius:20px;box-shadow:var(--lp-sh);font-family:var(--lp-n);padding:14px 16px}
+.demo .fcard .big{font-weight:600;letter-spacing:.02em;color:var(--lp-ink)}
+.demo .fcard .sub{color:var(--lp-mute)}
+.demo .fcard .st.ok{color:var(--lp-ok)}.demo .fcard .st.late{color:#C4060D}
+.demo .fcard .st{font-weight:600}
+.demo .qcard{background:#fff;border:1px solid var(--lp-soft);border-radius:20px;box-shadow:var(--lp-sh);padding:14px 16px}
+.demo .qcard .l{color:var(--lp-mute)}
+.demo .qcard .t{border-top:1px solid var(--lp-line);color:var(--lp-ink);font-family:var(--lp-n)}
+.demo .qcard .t span:last-child{color:var(--lp-primary)}
+.demo .chips{background:var(--lp-bg)}
+.demo .chip{background:var(--lp-soft);border:0;color:var(--lp-primary);border-radius:999px;font-weight:500;padding:6px 16px}
+.demo .chip:hover{background:var(--lp-primary);color:#fff}
+.demo .inrow{background:#fff;border-top:1px solid var(--lp-line)}
+.demo .inrow input{background:var(--lp-bg);border:1px solid var(--lp-line);border-radius:14px;color:var(--lp-ink);font-family:var(--lp-f)}
+.demo .inrow input:focus{outline:2px solid rgba(31,71,168,.3);border-color:var(--lp-primary)}
+.demo .send,.demo .pay{background:var(--lp-primary);border-radius:14px;font-weight:600}
+.demo .send:hover,.demo .pay:hover{background:#183A8C}
+.demo .track span{background:#fff;border:1px solid var(--lp-line);border-radius:999px;color:var(--lp-mute)}
+.demo .track span.on{background:#E8F4EC;border-color:#E8F4EC;color:#17633A;font-weight:600}
+.demo .reset{color:var(--lp-sky)}
+.demo .dynp{background:var(--lp-dark);border:0;border-radius:24px;box-shadow:var(--lp-sh);color:#C5CBD8}
+.demo .dynp .phead{border-bottom:1px solid #1C2A55;color:#8FA0C8}
+.demo .dynp .phead b{color:#fff;font-weight:600}
+.demo .dynp .phead .mono{font-family:var(--lp-n)}
+.demo .ev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;font-family:var(--lp-f)}
+.demo .ev .e{color:var(--lp-sky);font-weight:600}
+.demo .ev .a{color:#4CD39A}
+.demo .ev .k{color:#8FA0C8}
+.demo .empty{color:#8FA0C8}
+@media (prefers-reduced-motion:reduce){.demo .fab .orb::before,.demo .fab .orb::after{animation:none}}
 </style>
 
 <div class="topbar"><div class="brand"><b>FLOW</b> VIP<span>WeUnica · תוכנית עבודה</span></div><div class="count" id="count">01 / 16</div></div>
