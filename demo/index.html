@@ -61,8 +61,8 @@ img{display:block;max-width:100%}
 
 <header class="nav"><div class="w">
   <a class="logo" href="#" aria-label="Flow by QAS"><img src="../design/assets/flow-logo.png" alt="Flow by QAS"></a>
-  <ul><li><a href="#">שירותים</a></li><li><a href="#">המראה</a></li><li><a href="#">נחיתה</a></li><li><a href="#">טרקלינים</a></li><li><a href="#">לסוכנים</a></li></ul>
-  <span class="sp"></span><a class="lang" href="#">EN</a><a class="btn ghost acc" href="#" style="min-height:42px">כניסה</a>
+  <ul><li><a href="#">שירותים</a></li><li><a href="#">המראה</a></li><li><a href="#">נחיתה</a></li><li><a href="#">טרקלינים</a></li></ul>
+  <span class="sp"></span><a class="lang" href="#">EN</a><a class="btn ghost acc" href="#" style="min-height:42px">לסוכנים</a>
 </div></header>
 
 <section class="hero">
@@ -118,11 +118,11 @@ img{display:block;max-width:100%}
   </style>
   <div class="w grid">
     <div>
-      <span class="tag"><i></i>שירות פעיל 24/7 בטרמינל 3</span>
+      <span class="tag"><i></i>טרמינל 3 · המראה ונחיתה</span>
       <h1>הזמנת ליווי VIP בנתב״ג</h1>
       <p class="sub">מזינים מספר טיסה, מקבלים מחיר ומזמינים. האישור נשלח ב-SMS.</p>
       <div class="ctas"><a class="btn wht" href="#asst" id="ctaStart">להזמנה עכשיו</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
-      <div class="trust"><span><b>QAS</b> · Swissport ו-Knafaim</span><span><b>טרמינל 3</b> · המראה ונחיתה</span><span><b>ביטול גמיש</b> · לפי התנאים</span></div>
+      <div class="trust"><span><b>QAS</b> · Swissport ו-Knafaim</span><span><b>ביטול גמיש</b> · לפי התנאים</span></div>
     </div>
     <div class="asst" id="asst" role="region" aria-label="עוזר ההזמנה של Flow">
       <div class="ahead"><div class="who"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/></svg></span><span><b>עוזר ההזמנה</b><small><i></i>זמין עכשיו</small></span></div><button class="reset" id="reset" type="button">התחל מחדש</button></div>
@@ -239,7 +239,7 @@ foot{display:block}
 .ttab{position:fixed;z-index:59;right:0;top:50%;transform:translateY(-50%);background:var(--con);color:var(--coni);border:1px solid var(--conl);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:var(--mono);font-size:11px;writing-mode:vertical-rl;display:none;gap:8px;align-items:center;cursor:pointer;direction:ltr}
 .ttab.show{display:flex}
 .ttab i{width:7px;height:7px;border-radius:50%;background:var(--get)}
-@media(max-width:860px){
+@media(max-width:980px){
   .trace{top:auto;bottom:0;left:0;right:0;width:auto;height:46vh;border-radius:18px 18px 0 0;transform:translateY(105%)}
   .trace.min{height:auto}
   .trace.min .map,.trace.min .log{display:none}
@@ -286,13 +286,13 @@ const TGT={oag:{node:'n-oag',wire:'w-oag',name:'OAG'},dyn:{node:'n-dyn',wire:'w-
 const COL={GET:'#2FB7A6',POST:'#5B8CFF',PATCH:'#F08A4B',AUTO:'#C9D2DE',SYNC:'#C9D2DE'};
 const CODE={GET:'200 OK',POST:'201 Created',PATCH:'204 No Content',AUTO:'trigger',SYNC:'200 OK'};
 function openTrace(){
-  if(opened)return;opened=true;if(matchMedia('(max-width:860px)').matches){trace.classList.add('min');document.body.classList.add('tr-open')}trace.classList.add('open');trace.setAttribute('aria-hidden','false');
+  if(opened)return;opened=true;if(matchMedia('(max-width:980px)').matches){trace.classList.add('min');document.body.classList.add('tr-open')}trace.classList.add('open');trace.setAttribute('aria-hidden','false');
 }
 $('tmin').onclick=e=>{e.stopPropagation();
-  if(matchMedia('(max-width:860px)').matches){trace.classList.toggle('min');return}
+  if(matchMedia('(max-width:980px)').matches){trace.classList.toggle('min');return}
   trace.classList.remove('open');ttab.classList.add('show');
 };
-trace.querySelector('.th').addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)trace.classList.toggle('min')});
+trace.querySelector('.th').addEventListener('click',()=>{if(matchMedia('(max-width:980px)').matches)trace.classList.toggle('min')});
 ttab.onclick=()=>{trace.classList.add('open');ttab.classList.remove('show')};
 function pulse(id){const n=$(id);if(!n)return;n.classList.remove('pulse');void n.getBBox();n.classList.add('pulse');setTimeout(()=>n.classList.remove('pulse'),700)}
 function travel(wireId,color,reverse,dur){
@@ -310,7 +310,7 @@ function travel(wireId,color,reverse,dur){
 }
 function beam(color){
   return new Promise(res=>{
-    if(RM||!opened||matchMedia('(max-width:860px)').matches){res();return}
+    if(RM||!opened||matchMedia('(max-width:980px)').matches){res();return}
     const a=$('asst').getBoundingClientRect(),b=$('n-site').getBoundingClientRect();
     if(a.bottom<0||a.top>innerHeight){res();return}
     const d=document.createElement('div');d.className='beam';d.style.background=color;d.style.color=color;document.body.appendChild(d);
