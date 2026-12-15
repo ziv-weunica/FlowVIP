@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow VIP · הזמנת ליווי VIP בנתב״ג</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#07112B;--blue:#1F47A8;--sky:#8FB0FF;--cloud:#F2F4F8;--ink:#0B1430;--ink2:#3A4560;--mute:#596276;--line:#E3E7EF;--red:#C4060D;--ok:#1E7A46;--warn:#B86E00;
+--f:"Rubik","Inter",system-ui,sans-serif;--num:"Inter","Rubik",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+--con:#0E1116;--con2:#151A22;--conl:#242B36;--coni:#D6DEE8;--conm:#8B97A8;--get:#2FB7A6;--post:#5B8CFF;--patch:#F08A4B;--auto:#C9D2DE}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 var(--f);color:var(--ink);background:var(--cloud);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.w{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,4vw,64px)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* nav */
+.nav{position:absolute;inset-inline:0;top:0;z-index:20;color:#fff}
+.nav .w{display:flex;align-items:center;gap:28px;height:78px;border-bottom:1px solid rgba(255,255,255,.14)}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:inline-flex}
+.logo img{height:30px;width:auto}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:15px;opacity:.92}
+.nav .sp{flex:1}
+.nav .lang{font-size:14px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:500;font-size:16px;border:1.5px solid transparent;transition:background .15s,transform .15s}
+.btn.wht{background:#fff;color:var(--ink)}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+.btn.pri{background:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+@media(max-width:860px){.nav ul,.nav .lang,.nav .acc{display:none}.nav .w{height:64px}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;flex-direction:column;overflow:hidden;background:#000}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.hero .fade{position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(0deg,rgba(7,17,43,.85),transparent)}
+.hero .grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:56px;align-items:center;padding-top:110px;padding-bottom:40px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.tag i{width:7px;height:7px;border-radius:50%;background:#3FBF7A}
+.hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.04;letter-spacing:-.03em;font-weight:600;margin-top:20px;max-width:12ch}
+.hero p.sub{font-size:19px;color:#D3D9E6;max-width:520px;margin-top:18px}
+.hero .ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:34px;font-size:14px;color:#C5CBD8;flex-wrap:wrap}
+.trust b{color:#fff;font-weight:500}
+.ticker{position:relative;z-index:2;margin-bottom:26px}
+.ticker .in{display:flex;gap:28px;align-items:center;white-space:nowrap;overflow:hidden;padding:12px 18px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px);font-size:14px;color:#C5CBD8}
+.ticker .live{color:#fff;font-weight:600;display:flex;gap:8px;align-items:center}
+.ticker .live i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:980px){.hero .grid{grid-template-columns:1fr;gap:28px;padding-top:96px}.hero h1{max-width:none}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="w">
+  <a class="logo" href="#" aria-label="Flow by QAS"><img src="../design/assets/flow-logo.png" alt="Flow by QAS"></a>
+  <ul><li><a href="#">שירותים</a></li><li><a href="#">המראה</a></li><li><a href="#">נחיתה</a></li><li><a href="#">טרקלינים</a></li><li><a href="#">לסוכנים</a></li></ul>
+  <span class="sp"></span><a class="lang" href="#">EN</a><a class="btn ghost acc" href="#" style="min-height:42px">כניסה</a>
+</div></header>
+
+<section class="hero">
+  <video autoplay muted loop playsinline preload="metadata" poster="../design/assets/hero-poster.jpg" aria-hidden="true"><source src="../design/assets/flow-hero.mp4" type="video/mp4"></video>
+  <div class="scrim"></div><div class="fade"></div>
+  <style>
+  /* ---------- assistant (product) ---------- */
+  .asst{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border-radius:26px;display:flex;flex-direction:column;height:min(620px,74vh);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .ahead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .ahead .who{display:flex;gap:10px;align-items:center}
+  .ahead .av{width:36px;height:36px;border-radius:12px;background:#fff;color:var(--blue);display:grid;place-items:center}
+  .ahead b{display:block;font-weight:600;font-size:16px}
+  .ahead small{font-size:12px;color:#C5CBD8;display:flex;gap:6px;align-items:center}
+  .ahead small i{width:7px;height:7px;border-radius:50%;background:#3FBF7A}
+  .reset{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;min-height:36px}
+  .msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+  .m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;animation:pop .25s ease-out}
+  @keyframes pop{from{opacity:0;transform:translateY(6px)}}
+  .m.bot{align-self:flex-start;background:rgba(255,255,255,.14);color:#fff;border-start-start-radius:5px}
+  .m.me{align-self:flex-end;background:#fff;color:var(--ink);border-start-end-radius:5px}
+  .typing{display:flex;gap:4px;padding:14px}
+  .typing i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:ty 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  @keyframes ty{50%{opacity:1;transform:translateY(-3px)}}
+  .fcard,.qcard,.track{align-self:stretch;background:#fff;color:var(--ink);border-radius:18px;padding:14px 16px;animation:pop .25s ease-out}
+  .fcard .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+  .fcard .big{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 2px;direction:ltr}
+  .fcard .big span{font-family:var(--num);font-weight:600;font-size:30px;letter-spacing:-.02em}
+  .fcard .big em{font-style:normal;color:var(--mute);font-size:18px}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+  .pill.ok{background:#E6F4EC;color:#17633A}.pill.late{background:#FFF3DD;color:#8A5300}.pill.blue{background:#E6ECFA;color:var(--blue)}
+  .qcard .l{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .qcard .t{display:flex;justify-content:space-between;align-items:flex-end;margin-top:10px;font-size:14px}
+  .qcard .t b{font-family:var(--num);font-size:28px;font-weight:600;line-height:1}
+  .qcard .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .track{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:12px}
+  .track span{font-size:11px;text-align:center;color:var(--mute);padding-top:24px;position:relative}
+  .track span::before{content:"";position:absolute;top:4px;inset-inline:50%;width:16px;height:16px;margin-inline:-8px;border-radius:50%;border:2px solid #C5CBD8;background:#fff}
+  .track span.on{color:var(--ink);font-weight:500}
+  .track span.on::before{background:var(--ok);border-color:var(--ok)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 10px}
+  .chip{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.32);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}
+  .chip:hover{background:rgba(255,255,255,.2)}
+  .pay{align-self:stretch;background:#fff;color:var(--blue);border:0;border-radius:14px;min-height:50px;font-weight:600;font-size:16px}
+  .pay[disabled]{opacity:.6}
+  .inrow{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.14)}
+  .inrow input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:0 14px;font:16px var(--f)}
+  .inrow input::placeholder{color:#C5CBD8}
+  .inrow button{min-width:52px;border-radius:14px;border:0;background:#fff;color:var(--blue);display:grid;place-items:center}
+  .inrow button[disabled],.inrow input[disabled]{opacity:.55}
+  .afoot{display:flex;justify-content:space-between;padding:0 14px 12px;font-size:12px;color:#C5CBD8}
+  .afoot a{text-decoration:underline}
+  </style>
+  <div class="w grid">
+    <div>
+      <span class="tag"><i></i>שירות פעיל 24/7 בטרמינל 3</span>
+      <h1>הזמנת ליווי VIP בנתב״ג</h1>
+      <p class="sub">מזינים מספר טיסה, מקבלים מחיר ומזמינים. האישור נשלח ב-SMS.</p>
+      <div class="ctas"><a class="btn wht" href="#asst" id="ctaStart">להזמנה עכשיו</a><a class="btn ghost" href="#how">איך זה עובד</a></div>
+      <div class="trust"><span><b>QAS</b> · Swissport ו-Knafaim</span><span><b>טרמינל 3</b> · המראה ונחיתה</span><span><b>ביטול גמיש</b> · לפי התנאים</span></div>
+    </div>
+    <div class="asst" id="asst" role="region" aria-label="עוזר ההזמנה של Flow">
+      <div class="ahead"><div class="who"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/></svg></span><span><b>עוזר ההזמנה</b><small><i></i>זמין עכשיו</small></span></div><button class="reset" id="reset" type="button">התחל מחדש</button></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="inrow" id="form"><input id="inp" type="text" autocomplete="off" placeholder="כתבו מספר טיסה…" aria-label="הודעה"><button type="submit" id="send" aria-label="שליחה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12L4 4l3 8-3 8z"/></svg></button></form>
+      <div class="afoot"><span>מעדיפים טופס? <a href="#">לטופס הזמנה</a></span><span>נתוני הדגמה</span></div>
+    </div>
+  </div>
+  <div class="w ticker"><div class="in"><span class="live"><i></i>חי בטרמינל 3</span><span class="num">07:10 <b style="color:#fff">LY315</b> לונדון · בזמן</span><span class="num">14:05 <b style="color:#fff">BA165</b> מלונדון · עיכוב 25 דק׳</span><span class="num">23:45 <b style="color:#fff">LY001</b> ניו יורק · בזמן</span><span class="num">06:30 <b style="color:#fff">LY323</b> פריז · בזמן</span></div></div>
+</section>
+
+<style>
+.sec{padding-block:96px}
+.sec h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;gap:16px}
+.bento>*{border-radius:24px;overflow:hidden;position:relative}
+.tile{background:#07112B center/cover no-repeat;color:#fff}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,13,33,.8),rgba(5,13,33,.05) 60%)}
+.tile .c{position:absolute;inset-inline:20px;bottom:18px;z-index:2}
+.tile h3{font-size:24px;font-weight:600;margin-top:10px}
+.tile p{font-size:15px;color:#C5CBD8;max-width:420px}
+.tile .tag{font-size:12px}
+.b22{grid-column:span 2;grid-row:span 2}.b21{grid-column:span 2}.b12{grid-row:span 2}
+.stat{background:var(--night);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.stat b{font-family:var(--num);font-size:64px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.stat span{color:#B8C2D8;font-size:15px}
+.wa{background:#E6ECFA;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.wa .b{background:#fff;border-radius:18px;border-start-start-radius:5px;padding:12px 14px;font-size:14px}
+.wa small{color:var(--mute);font-size:12px}
+@media(max-width:860px){.bento{grid-template-columns:1fr;grid-auto-rows:auto}.bento>*{min-height:200px}.b22,.b21,.b12{grid-column:auto;grid-row:auto}.b22{min-height:300px}}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:#fff;border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(11,20,48,.04),0 8px 24px rgba(11,20,48,.06)}
+.step .n{font-family:var(--num);font-weight:600;color:var(--blue);font-size:14px}
+.step h3{font-size:20px;font-weight:600;margin-top:8px}
+.step p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+foot{display:block}
+.foot{background:var(--night);color:#C5CBD8;padding:56px 0 28px;font-size:14px}
+.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.foot h4{color:#fff;font-size:14px;font-weight:500;margin-bottom:10px}
+.foot a{display:block;margin-bottom:6px}
+.foot .legal{margin-top:32px;padding-top:16px;border-top:1px solid #1C2A55;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+@media(max-width:860px){.foot .cols{grid-template-columns:1fr 1fr}}
+</style>
+<section class="w sec" id="services">
+  <div class="head"><h2>השירותים שלנו</h2><a class="btn pri" href="#asst">להזמנה</a></div>
+  <div class="bento">
+    <article class="tile b22" style="background-image:url('../design/assets/lounge_qas.jpg')"><div class="c"><span class="tag">החל מ־$45 לנוסע · דוגמה</span><h3>טרקלין</h3><p>זמן שקט לפני הטיסה, עם אוכל, שתייה ועמדות עבודה.</p></div></article>
+    <div class="stat"><span>הזמנה מהטלפון</span><div><b class="num">3:00</b><span>דקות, מהטיסה ועד האישור</span></div></div>
+    <article class="tile b12" style="background-image:url('../design/assets/team_tarmac.jpg')"><div class="c"><span class="tag">החל מ־$85 · דוגמה</span><h3>ליווי בנחיתה</h3><p>מהמטוס ועד הרכב.</p></div></article>
+    <div class="wa"><small>SMS · 05:12</small><div class="b">שלום, ההזמנה FL-XXXXX אושרה. מפגש בטרמינל 3 בשעה 05:10. (דוגמה)</div></div>
+    <article class="tile b21" style="background-image:url('../design/assets/crew_terminal.jpg')"><div class="c"><span class="tag">החל מ־$95 · דוגמה</span><h3>ליווי בהמראה</h3><p>מהמדרכה עד השער, בלי תורים.</p></div></article>
+    <article class="tile b21" style="background-image:url('../design/assets/driver.jpg')"><div class="c"><span class="tag">$60 · דוגמה</span><h3>הסעה פרטית</h3><p>מתואמת לשעת הטיסה.</p></div></article>
+  </div>
+</section>
+<section class="w sec" id="how" style="padding-top:0">
+  <div class="head"><h2>איך מזמינים</h2></div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>מספר טיסה</h3><p>הטיסה, הטרמינל והשעה מאותרים אוטומטית.</p></div>
+    <div class="step"><span class="n">02</span><h3>נוסעים ותוספות</h3><p>טרקלין והסעה, לפי הצורך.</p></div>
+    <div class="step"><span class="n">03</span><h3>מחיר ותשלום</h3><p>מחיר סופי מהמערכת, תשלום מאובטח.</p></div>
+    <div class="step"><span class="n">04</span><h3>אישור ומפגש</h3><p>SMS עם שעת המפגש ונקודת המפגש.</p></div>
+  </div>
+</section>
+<footer class="foot"><div class="w">
+  <div class="cols"><div><h4>Flow by QAS</h4><p>שירותי ליווי VIP בנמל התעופה בן גוריון. חברה בקבוצת QAS, בבעלות Swissport ו-Knafaim.</p><p class="num" style="margin-top:10px">*2350</p></div>
+  <div><h4>שירותים</h4><a href="#">ליווי בהמראה</a><a href="#">ליווי בנחיתה</a><a href="#">טרקלינים</a><a href="#">הסעה פרטית</a></div>
+  <div><h4>מידע</h4><a href="#">נקודות מפגש בטרמינל 3</a><a href="#">שאלות נפוצות</a><a href="#">תנאי ביטול</a></div>
+  <div><h4>עסקים</h4><a href="#">פורטל סוכנים</a><a href="#">English</a></div></div>
+  <div class="legal"><a href="#">תקנון</a><a href="#">מדיניות פרטיות</a><a href="#">הצהרת נגישות</a><span>מחירים ונתוני טיסה בדף זה הם דוגמה</span></div>
+</div></footer>
+
+<!-- ================= live trace (overlay) ================= -->
+<style>
+.trace{position:fixed;z-index:60;top:16px;bottom:16px;right:16px;width:min(420px,34vw);background:var(--con);color:var(--coni);border-radius:16px;border:1px solid var(--conl);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(14,17,22,.25);font-family:var(--mono);font-size:12.5px;display:flex;flex-direction:column;overflow:hidden;transform:translateX(calc(100% + 40px));opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s;direction:ltr}
+.trace.open{transform:none;opacity:1}
+.trace .th{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--conl);background:var(--con2)}
+.trace .th .dots{display:flex;gap:6px}.trace .th .dots i{width:10px;height:10px;border-radius:50%;background:var(--conl)}
+.trace .th b{color:#fff;font-weight:500;letter-spacing:.02em}
+.trace .th .rec{margin-inline-start:auto;display:flex;gap:6px;align-items:center;color:var(--conm)}
+.trace .th .rec i{width:7px;height:7px;border-radius:50%;background:#FF5A5F;animation:blink 1.4s infinite}
+.trace .th button{background:transparent;border:1px solid var(--conl);color:var(--conm);border-radius:8px;width:30px;height:30px;display:grid;place-items:center}
+.map{position:relative;padding:8px 10px 4px;border-bottom:1px solid var(--conl)}
+.map svg{width:100%;height:auto;display:block}
+.map .wire{stroke:var(--conl);stroke-width:1.5;fill:none}
+.map .wire.hot{stroke:#3A4656}
+.map .node rect{fill:var(--con2);stroke:var(--conl);stroke-width:1.2;transition:stroke .2s}
+.map .node text{fill:var(--coni);font:500 11px var(--mono)}
+.map .node text.s{fill:var(--conm);font-size:9.5px;font-weight:400}
+.map .node.pulse rect{stroke:#fff}
+.map .node.pulse .ring{animation:ring .7s ease-out}
+.map .ring{fill:none;stroke:#fff;stroke-width:1.5;opacity:0}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.map .ring{transform-box:fill-box;transform-origin:center}
+.pkt{filter:drop-shadow(0 0 6px currentColor)}
+.log{flex:1;overflow-y:auto;padding:8px 10px 14px;scrollbar-width:thin;scrollbar-color:var(--conl) transparent}
+.row{border:1px solid var(--conl);border-radius:10px;padding:9px 10px;margin-top:8px;background:var(--con2);animation:slin .35s ease-out}
+@keyframes slin{from{opacity:0;transform:translateY(8px)}}
+.row .l1{display:flex;gap:8px;align-items:center}
+.mth{font-weight:600;font-size:11px;padding:2px 7px;border-radius:5px;color:#0E1116;letter-spacing:.04em}
+.mth.GET{background:var(--get)}.mth.POST{background:var(--post)}.mth.PATCH{background:var(--patch)}.mth.AUTO,.mth.SYNC{background:var(--auto)}
+.tgt{color:#fff;font-weight:500}
+.st{margin-inline-start:auto;color:var(--conm)}
+.st.ok{color:var(--get)}.st.err{color:#FF8A8E}
+.row .l2{margin-top:6px;direction:rtl;text-align:right;font-family:var(--f);font-size:13.5px;color:#fff}
+.row .l2 span{color:var(--conm)}
+.row .l3{margin-top:4px;direction:rtl;text-align:right;font-family:var(--f);font-size:12.5px;color:var(--conm);line-height:1.5}
+.row .l4{margin-top:6px;display:flex;justify-content:space-between;color:#5D6878;font-size:11px}
+.empty{color:var(--conm);padding:18px 6px;text-align:center;font-family:var(--f);direction:rtl}
+.trace .tf{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--conl);color:#5D6878;font-size:11px;background:var(--con2)}
+.beam{position:fixed;z-index:70;width:12px;height:12px;border-radius:50%;pointer-events:none;box-shadow:0 0 14px 4px currentColor}
+.ttab{position:fixed;z-index:59;right:0;top:50%;transform:translateY(-50%);background:var(--con);color:var(--coni);border:1px solid var(--conl);border-right:0;border-radius:12px 0 0 12px;padding:14px 8px;font-family:var(--mono);font-size:11px;writing-mode:vertical-rl;display:none;gap:8px;align-items:center;cursor:pointer;direction:ltr}
+.ttab.show{display:flex}
+.ttab i{width:7px;height:7px;border-radius:50%;background:var(--get)}
+@media(max-width:860px){
+  .trace{top:auto;bottom:0;left:0;right:0;width:auto;height:46vh;border-radius:18px 18px 0 0;transform:translateY(105%)}
+  .trace.min{height:auto}
+  .trace.min .map,.trace.min .log{display:none}
+  .trace .th{cursor:pointer}
+  body.tr-open{padding-bottom:110px}
+  .ttab{top:auto;bottom:16px;transform:none;writing-mode:horizontal-tb;border-radius:12px;border:1px solid var(--conl);right:16px}
+  .beam{display:none}
+}
+@media (prefers-reduced-motion:reduce){.trace{transition:none}}
+</style>
+<aside class="trace" id="trace" aria-label="Live trace" aria-hidden="true">
+  <div class="th"><span class="dots"><i></i><i></i><i></i></span><b>live trace</b><span class="rec"><i></i><span id="tcount">0 calls</span></span><button type="button" id="tmin" aria-label="Minimize"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button></div>
+  <div class="map">
+    <svg viewBox="0 0 400 190" id="map" aria-hidden="true">
+      <path class="wire" id="w-oag" d="M100 95 C 170 95, 200 22, 272 22"/>
+      <path class="wire" id="w-dyn" d="M100 95 C 170 95, 200 65, 272 65"/>
+      <path class="wire" id="w-pay" d="M100 95 C 170 95, 200 110, 272 110"/>
+      <path class="wire" id="w-sms" d="M100 95 C 170 95, 200 168, 272 168"/>
+      <path class="wire" id="w-sap" d="M360 82 C 360 100, 360 114, 360 132" style="stroke-dasharray:3 3"/>
+      <g class="node" id="n-site" transform="translate(8 72)"><rect rx="9" width="92" height="46"/><circle class="ring" cx="46" cy="23" r="24"/><text x="12" y="20">flow site</text><text class="s" x="12" y="35">booking UI</text></g>
+      <g class="node" id="n-oag" transform="translate(272 6)"><rect rx="8" width="118" height="32"/><circle class="ring" cx="59" cy="16" r="18"/><text x="10" y="20">OAG</text><text class="s" x="46" y="20">flight data</text></g>
+      <g class="node" id="n-dyn" transform="translate(272 48)"><rect rx="8" width="118" height="34"/><circle class="ring" cx="59" cy="17" r="18"/><text x="10" y="21">Dynamics 365</text></g>
+      <g class="node" id="n-pay" transform="translate(272 94)"><rect rx="8" width="118" height="32"/><circle class="ring" cx="59" cy="16" r="18"/><text x="10" y="20">PeleCard</text><text class="s" x="66" y="20">clearing</text></g>
+      <g class="node" id="n-sap" transform="translate(330 132)"><rect rx="8" width="60" height="22"/><circle class="ring" cx="30" cy="11" r="13"/><text x="10" y="15" style="font-size:10px">SAP</text></g>
+      <g class="node" id="n-sms" transform="translate(272 152)"><rect rx="8" width="52" height="32"/><circle class="ring" cx="26" cy="16" r="16"/><text x="8" y="20">SMS</text></g>
+      <g id="pk"></g>
+    </svg>
+  </div>
+  <div class="log" id="log"><div class="empty">הבקשות למערכות יופיעו כאן</div></div>
+  <div class="tf"><span id="tlast">idle</span><span>flowvip ⇄ backend</span></div>
+</aside>
+<button class="ttab" id="ttab" type="button" aria-label="Show live trace"><i></i>live trace</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>(n<10?'0':'')+n;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- live trace ---------- */
+const trace=$('trace'),log=$('log'),pk=$('pk'),ttab=$('ttab');
+let calls=0,opened=false,qTail=Promise.resolve();
+const TGT={oag:{node:'n-oag',wire:'w-oag',name:'OAG'},dyn:{node:'n-dyn',wire:'w-dyn',name:'Dynamics 365'},pay:{node:'n-pay',wire:'w-pay',name:'PeleCard'},sms:{node:'n-sms',wire:'w-sms',name:'inforU SMS'},sap:{node:'n-sap',wire:'w-sap',name:'SAP (SBO)'}};
+const COL={GET:'#2FB7A6',POST:'#5B8CFF',PATCH:'#F08A4B',AUTO:'#C9D2DE',SYNC:'#C9D2DE'};
+const CODE={GET:'200 OK',POST:'201 Created',PATCH:'204 No Content',AUTO:'trigger',SYNC:'200 OK'};
+function openTrace(){
+  if(opened)return;opened=true;if(matchMedia('(max-width:860px)').matches){trace.classList.add('min');document.body.classList.add('tr-open')}trace.classList.add('open');trace.setAttribute('aria-hidden','false');
+}
+$('tmin').onclick=e=>{e.stopPropagation();
+  if(matchMedia('(max-width:860px)').matches){trace.classList.toggle('min');return}
+  trace.classList.remove('open');ttab.classList.add('show');
+};
+trace.querySelector('.th').addEventListener('click',()=>{if(matchMedia('(max-width:860px)').matches)trace.classList.toggle('min')});
+ttab.onclick=()=>{trace.classList.add('open');ttab.classList.remove('show')};
+function pulse(id){const n=$(id);if(!n)return;n.classList.remove('pulse');void n.getBBox();n.classList.add('pulse');setTimeout(()=>n.classList.remove('pulse'),700)}
+function travel(wireId,color,reverse,dur){
+  return new Promise(res=>{
+    const w=$(wireId);if(RM||!w){res();return}
+    const L=w.getTotalLength();const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('r','4.5');c.setAttribute('fill',color);c.setAttribute('class','pkt');c.style.color=color;pk.appendChild(c);
+    w.classList.add('hot');const t0=performance.now();
+    (function step(t){
+      let k=Math.min(1,(t-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+      const p=w.getPointAtLength((reverse?1-e:e)*L);c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);
+      if(k<1)requestAnimationFrame(step);else{c.remove();w.classList.remove('hot');res()}
+    })(t0);
+  });
+}
+function beam(color){
+  return new Promise(res=>{
+    if(RM||!opened||matchMedia('(max-width:860px)').matches){res();return}
+    const a=$('asst').getBoundingClientRect(),b=$('n-site').getBoundingClientRect();
+    if(a.bottom<0||a.top>innerHeight){res();return}
+    const d=document.createElement('div');d.className='beam';d.style.background=color;d.style.color=color;document.body.appendChild(d);
+    const x0=a.left+a.width/2,y0=a.top+Math.min(a.height-60,a.height*.7),x1=b.left+b.width/2,y1=b.top+b.height/2;
+    const an=d.animate([{transform:`translate(${x0}px,${y0}px) scale(.6)`,opacity:0},{opacity:1,offset:.2},{transform:`translate(${x1}px,${y1}px) scale(1)`,opacity:1}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)'});
+    d.style.left='-6px';d.style.top='-6px';
+    an.onfinish=()=>{d.remove();res()};
+  });
+}
+function addRow(o,status,ms){
+  if(calls===0)log.innerHTML='';calls++;$('tcount').textContent=calls+(calls===1?' call':' calls');
+  const r=document.createElement('div');r.className='row';
+  r.innerHTML='<div class="l1"><span class="mth"></span><span class="tgt"></span><span class="st"></span></div><div class="l2"></div><div class="l3"></div><div class="l4"><span class="tm"></span><span class="ms"></span></div>';
+  const m=r.querySelector('.mth');m.textContent=o.m;m.classList.add(o.m);
+  r.querySelector('.tgt').textContent=TGT[o.t].name;
+  const st=r.querySelector('.st');st.textContent=status;st.classList.add(/^2|trigger/.test(status)?'ok':'err');
+  const l2=r.querySelector('.l2');l2.textContent=o.e;const sp=document.createElement('span');sp.textContent=' · '+o.a;l2.appendChild(sp);
+  r.querySelector('.l3').textContent=o.f||'';
+  const d=new Date();r.querySelector('.tm').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+  r.querySelector('.ms').textContent=ms?ms+' ms':'';
+  log.appendChild(r);log.scrollTop=log.scrollHeight;
+  $('tlast').textContent=o.m+' '+TGT[o.t].name+' · '+status;
+}
+/* o = {t:target, m:method, e:entity, a:action, f:fields, from:'site'|'dyn', wait:Promise(status)} */
+function call(o){
+  openTrace();
+  qTail=qTail.then(async()=>{
+    const col=COL[o.m],ms=80+Math.floor(Math.random()*170),t0=performance.now();
+    if(o.from==='dyn'){pulse('n-dyn');if(o.t!=='dyn')await travel(TGT[o.t].wire,col,false,520);else await new Promise(r=>setTimeout(r,RM?0:380))}
+    else{await beam(col);pulse('n-site');await travel(TGT[o.t].wire,col,false,560)}
+    pulse(TGT[o.t].node);
+    let status=CODE[o.m];
+    if(o.wait){status=await o.wait}
+    if(o.from!=='dyn'&&(o.m==='GET'||o.wait))await travel(TGT[o.t].wire,col,true,420);
+    addRow(o,status,o.wait?Math.round(performance.now()-t0):ms);
+  });
+  return qTail;
+}
+
+/* ---------- booking assistant (same flow as the deck, slide 09) ---------- */
+const msgs=$('msgs'),chips=$('chips'),form=$('form'),inp=$('inp'),send=$('send');
+const FL={
+  LY315:{al:'El Al',o:'TLV',d:'LHR',t:'07:10',a:'11:05',term:'3',dir:'dep',delay:0},
+  LY001:{al:'El Al',o:'TLV',d:'JFK',t:'23:45',a:'04:50',term:'3',dir:'dep',delay:0},
+  LY323:{al:'El Al',o:'TLV',d:'CDG',t:'06:30',a:'10:35',term:'3',dir:'dep',delay:0},
+  BA165:{al:'British Airways',o:'LHR',d:'TLV',t:'14:05',a:'20:20',term:'3',dir:'arr',delay:25},
+  LY008:{al:'El Al',o:'JFK',d:'TLV',t:'17:30',a:'11:10',term:'3',dir:'arr',delay:0}
+};
+/* SMS demo endpoint (Cloudflare Worker). It answers only pages on the allowed origin. */
+const SMS_ENDPOINT='https://flowvip-sms.flowvip-demo.workers.dev/';
+let S,busy=false;
+function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
+function add(el){msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight}
+function bubble(cls,text){const m=document.createElement('div');m.className='m '+cls;m.textContent=text;add(m);return m}
+function lock(v){busy=v;inp.disabled=v;send.disabled=v}
+function botSay(items,cb){
+  lock(true);let i=0;
+  (function next(){
+    if(i>=items.length){lock(false);if(cb)cb();return}
+    const it=items[i++];const t=document.createElement('div');t.className='m bot typing';t.innerHTML='<i></i><i></i><i></i>';add(t);
+    setTimeout(()=>{t.remove();if(typeof it==='function')it();else bubble('bot',it);setTimeout(next,260)},650);
+  })();
+}
+function setChips(list){
+  chips.innerHTML='';
+  list.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=()=>{if(!busy)handle(c)};chips.appendChild(b)});
+  requestAnimationFrame(()=>{msgs.scrollTop=msgs.scrollHeight});
+}
+function flightCard(f,code){
+  const c=document.createElement('div');c.className='fcard';const late=f.delay>0;
+  c.innerHTML='<div class="row"><span class="a"></span><span class="pill"></span></div><div class="big"><span class="o"></span><em>→</em><span class="d"></span></div><div class="row"><span class="b"></span><span class="c"></span></div>';
+  c.querySelector('.a').textContent=code+' · '+f.al+' · '+tomorrow();
+  const p=c.querySelector('.pill');p.className='pill '+(late?'late':'ok');p.textContent=late?('עיכוב '+f.delay+' דק׳'):'בזמן';
+  c.querySelector('.o').textContent=f.o;c.querySelector('.d').textContent=f.d;
+  c.querySelector('.b').textContent=(f.dir==='dep'?'המראה ':'נחיתה ')+(f.dir==='dep'?f.t:f.a);
+  c.querySelector('.c').textContent='טרמינל '+f.term;
+  add(c);
+}
+function timeShift(t,mins){const p=t.split(':');let x=(+p[0])*60+(+p[1])+mins;x=((x%1440)+1440)%1440;return pad(Math.floor(x/60))+':'+pad(x%60)}
+function parseNum(s){
+  const m=s.match(/\d+/);if(m)return Math.min(+m[0],12);
+  const w={'אחד':1,'אחת':1,'יחיד':1,'שניים':2,'שנים':2,'שתיים':2,'זוג':2,'שלושה':3,'שלוש':3,'ארבעה':4,'ארבע':4,'חמישה':5,'חמש':5,'שישה':6,'שש':6};
+  for(const k in w){if(s.indexOf(k)>-1)return w[k]}
+  return 0;
+}
+function price(){
+  const f=S.f,per=f.dir==='dep'?95:85,lines=[];
+  lines.push(['VIP '+(f.dir==='dep'?'המראה':'נחיתה')+' × '+S.pax,per*S.pax]);
+  if(S.transfer)lines.push(['הסעה פרטית',60]);
+  if(S.lounge)lines.push(['טרקלין × '+S.pax,45*S.pax]);
+  let tot=0;lines.forEach(l=>{tot+=l[1]});return {lines,total:tot};
+}
+function quoteCard(q){
+  const c=document.createElement('div');c.className='qcard';
+  const h=document.createElement('div');h.className='h';const hb=document.createElement('b');hb.textContent='הצעת מחיר';const hp=document.createElement('span');hp.className='pill blue';hp.textContent='מחושב במערכת';h.appendChild(hb);h.appendChild(hp);c.appendChild(h);
+  q.lines.forEach(l=>{const r=document.createElement('div');r.className='l';const a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent='$'+l[1];b.dir='ltr';b.className='num';r.appendChild(a);r.appendChild(b);c.appendChild(r)});
+  const t=document.createElement('div');t.className='t';const a=document.createElement('span'),b=document.createElement('b');a.textContent='סה״כ (מחיר לדוגמה)';b.textContent='$'+q.total;b.dir='ltr';t.appendChild(a);t.appendChild(b);c.appendChild(t);add(c);
+}
+function start(){
+  S={step:0,f:null,code:'',pax:0,transfer:false,lounge:false,name:'',phone:''};
+  msgs.innerHTML='';chips.innerHTML='';
+  botSay(['שלום, אני העוזר הדיגיטלי של Flow.','ספרו לי על הטיסה שלכם. מספר טיסה מספיק, את השאר אבדוק.'],()=>setChips(['LY315','BA165','LY001']));
+}
+function handle(text){
+  text=(text||'').trim();if(!text||busy)return;bubble('me',text);inp.value='';chips.innerHTML='';
+  openTrace();
+  if(S.step===0){
+    const m=text.toUpperCase().replace(/[\s\-]/g,'').match(/([A-Z0-9]{2})(\d{1,4})/);
+    const code=m?m[1]+m[2]:'';const f=FL[code];
+    if(!f){botSay(['לא מצאתי את הטיסה הזו בנתוני ההדגמה. בגרסה האמיתית הייתי מבקש גם תאריך ויעד.','נסו אחת מהטיסות: LY315, LY001, LY323, BA165 או LY008.'],()=>setChips(['LY315','BA165','LY001']));return}
+    S.f=f;S.code=code;S.step=1;
+    const arr=f.dir==='arr';const meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);S.meet=meet;
+    botSay([
+      ()=>{call({t:'oag',m:'GET',e:'טיסה',a:'שליפת נתוני טיסה',f:'מספר טיסה: '+code+' · תאריך: '+tomorrow()});
+           call({t:'dyn',m:'POST',e:'טיסה',a:'יצירת פריט טיסה',f:'כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':'')})},
+      ()=>flightCard(f,code),
+      (arr?'מצאתי את הטיסה. זו נחיתה בנתב״ג, אז אפגוש אתכם ביציאה מהמטוס.':'מצאתי את הטיסה. זו המראה מנתב״ג, אז אפגוש אתכם בכניסה לטרמינל.')+(f.delay?(' שימו לב שהטיסה מתעכבת ב-'+f.delay+' דקות. כבר עדכנתי את שעת המפגש.'):''),
+      ()=>{call({t:'dyn',m:'GET',e:'מועד מפגש',a:'חישוב לפי כללי העסק',f:'טיסה: '+code+' · מועד מפגש: '+meet});bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
+    ],()=>setChips(['2','4','משפחה, חמישה']));
+    return;
+  }
+  if(S.step===1){
+    const n=parseNum(text);
+    if(!n){botSay(['לא הצלחתי להבין את מספר הנוסעים. כמה אנשים נוסעים?'],()=>setChips(['1','2','3']));return}
+    S.pax=n;S.step=2;
+    botSay([
+      ()=>call({t:'dyn',m:'GET',e:'זמינות',a:'בדיקת מכסות ולוח שיבוצים',f:'נוסעים: '+n+' · משמרת: פנויה'}),
+      n+(n===1?' נוסע, מצוין.':' נוסעים, מצוין.')+' אפשר להוסיף הסעה פרטית אל הטרמינל או ממנו, וכניסה לטרקלין. מה מתאים לכם?'
+    ],()=>setChips(['הסעה','טרקלין','שניהם','בלי תוספות']));
+    return;
+  }
+  if(S.step===2){
+    const t=text;S.transfer=/הסע|שניהם|נהג/.test(t);S.lounge=/טרקלין|לאונג|שניהם/.test(t);
+    if(/בלי|לא|אין/.test(t)&&!/הסע|טרקלין|שניהם/.test(t)){S.transfer=false;S.lounge=false}
+    S.step=3;const q=price();S.q=q;
+    const addons=[S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא';
+    botSay([
+      ()=>call({t:'dyn',m:'POST',e:'פעולת חישוב מחיר',a:'מחירון + הנחות + שער חליפין',f:'נוסעים: '+S.pax+' · תוספות: '+addons+' → סכום בדולר: $'+q.total}),
+      'הנה הצעת המחיר, כפי שחושבה במערכת:',
+      ()=>quoteCard(q),
+      'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
+    ],()=>setChips(['זיו גולן 0544224666']));
+    return;
+  }
+  if(S.step===3){
+    const digits=text.replace(/\D/g,'');const name=text.replace(/[\d\-+()]/g,'').trim();
+    if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666']);return}
+    S.name=name;S.phone=digits;S.step=4;
+    botSay([
+      ()=>call({t:'dyn',m:'POST',e:'לקוח',a:'יצירה או זיהוי',f:'שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx'}),
+      ()=>call({t:'dyn',m:'POST',e:'פנייה',a:'יצירה במעבר לתשלום',f:'סטטוס: חדש · סכום בדולר: $'+S.q.total}),
+      'תודה '+name.split(' ')[0]+'. הכול מוכן, נשאר התשלום המאובטח.',
+      ()=>{const b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=()=>{b.disabled=true;pay()};add(b)}
+    ]);
+    return;
+  }
+  if(S.step===5){botSay(['ההזמנה כבר אושרה. אפשר להתחיל שיחה חדשה בכפתור "התחל מחדש".'])}
+}
+function smsSend(){
+  const body={phone:S.phone,name:S.name,flight:S.code,ref:S.ref,terminal:S.f.term,meet:S.meet};
+  const wait=fetch(SMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.json().catch(()=>({status:'UNAVAILABLE'})))
+    .catch(()=>({status:'OFFLINE'}));
+  const label=wait.then(j=>{
+    if(j.status==='SENT')bubble('bot','שלחתי אישור ב-SMS לטלפון שהזנתם.');
+    else if(j.status==='THROTTLED')bubble('bot','לא שלחתי SMS: הגעתם למגבלת ההדגמה להיום.');
+    return j.status==='SENT'?'200 SENT':(j.status||'UNAVAILABLE');
+  });
+  call({t:'sms',m:'POST',e:'SMS',a:'אישור הזמנה ללקוח',f:'טלפון: '+S.phone.slice(0,3)+'xxxxxxx · הזמנה: '+S.ref+' · מפגש: '+S.meet,wait:label});
+}
+function pay(){
+  S.step=5;lock(true);
+  S.ref='FL-'+Math.floor(10000+Math.random()*89999);
+  const lines=1+(S.transfer?1:0)+(S.lounge?1:0);
+  call({t:'pay',m:'POST',e:'תשלום',a:'העבר לתשלום → שולם',f:'סכום בדולר: $'+S.q.total+' · מספר אישור התקבל'});
+  call({t:'dyn',m:'PATCH',e:'תשלום',a:'רישום מספר האישור',f:'סטטוס: שולם · ללא פרטי אשראי'});
+  call({t:'dyn',m:'POST',e:'הזמנה',a:'יצירה אחרי תשלום מאושר',f:'מספר הזמנה: '+S.ref+' · שורות הזמנה: '+lines+' · טיסה: '+S.code});
+  call({t:'dyn',m:'PATCH',e:'פנייה',a:'סטטוס → מאושר',f:'קושרה ללקוח ולהזמנה'});
+  call({t:'dyn',m:'AUTO',e:'שיבוץ',a:'יצירה אוטומטית (Stand By)',f:'מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש',from:'dyn'});
+  call({t:'sap',m:'SYNC',e:'SAP (SBO)',a:'העברת נתוני התחשבנות',f:'סטטוס: עודכן',from:'dyn'});
+  call({t:'dyn',m:'AUTO',e:'דואר אלקטרוני',a:'אישור הזמנה אוטומטי',f:'תבנית: לקוח פרטי',from:'dyn'});
+  smsSend();
+  qTail.then(()=>{
+    lock(false);
+    botSay(['ההזמנה אושרה ואישור נשלח אליכם. נוצר שיבוץ, והדייל יוגדר לפני המפגש. אתם רואים את הסטטוס כאן, ישירות מהמערכת.',()=>{
+      const t=document.createElement('div');t.className='track';
+      ['התקבלה','שולמה','שיבוץ נוצר','דייל בדרך','הושלם'].forEach((s,i)=>{const x=document.createElement('span');x.textContent=s;if(i<3)x.className='on';t.appendChild(x)});add(t);
+    }]);
+  });
+}
+form.addEventListener('submit',e=>{e.preventDefault();handle(inp.value)});
+$('reset').onclick=()=>{qTail.then(()=>{log.innerHTML='<div class="empty">הבקשות למערכות יופיעו כאן</div>';calls=0;$('tcount').textContent='0 calls';$('tlast').textContent='idle';start()})};
+$('ctaStart').addEventListener('click',e=>{e.preventDefault();$('asst').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>inp.focus({preventScroll:true}),400)});
+start();
+}
+</script>
+</body>
+</html>
