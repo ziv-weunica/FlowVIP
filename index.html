@@ -751,7 +751,7 @@ td b{color:var(--text)}
   }
   function setChips(list){
     chips.innerHTML='';
-    list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){if(!busy)handle(c)};chips.appendChild(b)});
+    list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){if(!busy)handle(c)};chips.appendChild(b)});msgs.scrollTop=msgs.scrollHeight;requestAnimationFrame(function(){msgs.scrollTop=msgs.scrollHeight});
   }
   function flightCard(f,code){
     var c=document.createElement('div');c.className='fcard';
