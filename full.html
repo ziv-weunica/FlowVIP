@@ -1,0 +1,868 @@
+<title>Flow VIP Platform</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Rubik:wght@400;500;600;700&family=Inter:wght@500;600;700&display=swap">
+<style>
+/* Layout concept: horizontal deck on a deep-navy "departures board" ground; amber mono for live data, Flow blue/red for brand */
+:root{
+  --ink:#F3F6FD; --panel:#FFFFFF; --panel2:#E9EFFB; --dark:#0E2260; --line:rgba(26,60,140,.16);
+  --text:#0E1F4B; --mute:#4D5F8C; --blue:#1A3C8C; --blue-d:#1A3C8C; --red:#C4060D;
+  --amber:#F6B93B; --green:#4CD39A; --green-d:#0B8A5F;
+  --f-body:'Heebo','Assistant','Arial',sans-serif; --f-mono:'IBM Plex Mono','Menlo','Consolas',monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.6;direction:rtl;overflow:hidden}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mono{font-family:var(--f-mono)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.4rem,5.4vw,4.6rem);line-height:1.05;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.15;font-weight:800;text-wrap:balance;max-width:24ch}
+h3{font-size:1.1rem;font-weight:700}
+.kicker{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px;direction:ltr;text-align:right}
+.lead{color:var(--mute);font-size:1.15rem;max-width:62ch;margin-top:14px}
+.muted{color:var(--mute)}
+em{font-style:normal;color:var(--red)}
+
+/* deck chrome */
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;height:100%;overflow-y:auto;padding-block:76px 96px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.inner{max-width:1180px;margin-inline:auto;min-width:0}
+.topbar{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));background:linear-gradient(var(--ink) 60%,transparent);pointer-events:none}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand b{color:var(--red)}
+.brand span{display:inline-block;color:var(--mute);font-weight:400;margin-inline-start:14px;font-size:.85rem}
+.count{font-family:var(--f-mono);font-size:.8rem;color:var(--mute);direction:ltr}
+.nav{position:fixed;inset:auto 0 env(safe-area-inset-bottom,0px) 0;z-index:20;display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 20px 18px;background:linear-gradient(transparent,var(--ink) 55%)}
+.nav button{font:inherit;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer;min-width:84px}
+.nav button:hover{border-color:var(--blue)}
+.nav button:focus-visible,.chip:focus-visible,.send:focus-visible,input:focus-visible,.pay:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bar{position:relative;flex:1;max-width:340px;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);transition:width .3s}
+.bar{direction:ltr}
+
+/* blocks */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.bl{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.93rem;color:var(--mute)}
+.bl li{padding-inline-start:14px;position:relative}
+.bl li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:7px;border-top:2px solid var(--red)}
+.bl b{color:var(--text)}
+.dl{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.dl:hover,.dl:focus-visible{transform:translateY(-2px);border-color:var(--blue);outline:none}
+.dl .tag{align-self:flex-start}
+.dl .sw{display:flex;gap:6px}.dl .sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:block}
+.dl h3{margin:4px 0 0}.dl .he{color:var(--mute);font-size:.9rem}.dl .go{margin-top:auto;color:var(--blue);font-weight:700;font-size:.92rem}
+.btn-big{display:inline-block;margin-top:4px;background:var(--red);color:#fff;font-weight:700;border-radius:8px;padding:12px 26px;text-decoration:none;font-size:1rem;box-shadow:0 2px 8px rgba(196,6,13,.25)}
+.btn-big:hover,.btn-big:focus-visible{filter:brightness(1.08);outline:2px solid var(--blue);outline-offset:2px}
+.card{box-shadow:0 1px 2px rgba(14,31,75,.06);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.card h3{margin-bottom:6px}
+.card p{color:var(--mute);font-size:.97rem}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--blue);margin-bottom:10px;direction:ltr}
+.tag.red{color:#fff;background:var(--red);border-color:var(--red)}
+.tag.blue{color:#fff;background:var(--blue-d);border-color:var(--blue-d)}
+.tbl{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.95rem}
+th,td{padding:12px 14px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);font-weight:700;font-size:.85rem;color:var(--mute);letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td b{color:var(--text)}
+.rule{border-inline-start:3px solid var(--red);padding:4px 16px;margin-top:22px;max-width:70ch}
+.note{font-size:.82rem;color:var(--mute);margin-top:14px}
+
+/* cover FIDS */
+.cover{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;min-height:100%}
+@media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr)}}
+.fids{background:var(--dark);border:1px solid var(--line);border-radius:10px;padding:14px;font-family:var(--f-mono);direction:ltr;font-size:.85rem;min-width:0;overflow-x:auto}
+.fids .row{display:grid;grid-template-columns:58px 1fr 54px 136px;gap:10px;padding:9px 8px;border-bottom:1px solid rgba(160,185,255,.1);color:var(--amber);white-space:nowrap}
+.fids .row:last-child{border:0}
+.fids .hd{color:#9FB0D8;font-size:.7rem;letter-spacing:.12em}
+.fids .ok{color:var(--green)} .fids .late{color:#FF6B72}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.15fr) 44px minmax(0,1fr);gap:8px;align-items:stretch;margin-top:26px}
+@media(max-width:900px){.arch{grid-template-columns:minmax(0,1fr)}.arch .arrow{transform:rotate(90deg);padding:4px 0}}
+.arch .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.arch .box.mid{background:var(--panel2);border-color:var(--blue)}
+.arch .box h3{margin-bottom:8px}
+.arch ul{margin:0;padding:0 18px 0 0;color:var(--mute);font-size:.93rem}
+.arch li{margin-bottom:4px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--red);font-family:var(--f-mono);font-size:1.4rem}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:22px}
+.step{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+@media(max-width:760px){.step{grid-template-columns:36px minmax(0,1fr)}.step .dyn{grid-column:1/-1}}
+.step .n{font-family:var(--f-mono);color:var(--red);font-size:1.2rem;font-weight:600}
+.step .dyn{font-family:var(--f-body);font-size:.82rem;line-height:1.5;color:var(--amber);direction:rtl;text-align:right;background:var(--dark);border-radius:6px;padding:8px 10px;overflow-x:auto}
+.step p{color:var(--mute);font-size:.95rem}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:20px;align-items:stretch}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+.chat,.dynp{background:var(--panel);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0;height:560px;overflow:hidden}
+.phead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+.phead b{color:var(--text)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green-d);margin-inline-end:8px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:86%;padding:10px 14px;border-radius:12px;font-size:.97rem;line-height:1.55;overflow-wrap:anywhere}
+.m.bot{background:var(--panel2);align-self:flex-start;border-top-right-radius:3px}
+.m.me{background:var(--blue-d);color:#fff;align-self:flex-end;border-top-left-radius:3px}
+.typing{display:flex;gap:4px;padding:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.fcard{align-self:flex-start;width:min(92%,380px);background:var(--dark);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:var(--f-mono);direction:ltr;color:var(--amber);font-size:.82rem}
+.fcard .big{display:flex;justify-content:space-between;font-size:1.5rem;font-weight:600;letter-spacing:.04em;margin:4px 0 8px}
+.fcard .sub{display:flex;justify-content:space-between;color:#9FB0D8;font-size:.74rem}
+.fcard .st{margin-top:8px;font-size:.76rem}
+.fcard .st.ok{color:var(--green)}.fcard .st.late{color:#FF6B72}
+.qcard{align-self:flex-start;width:min(92%,380px);background:var(--panel2);border:1px solid var(--blue);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.qcard .l{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:var(--mute)}
+.qcard .t{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
+.chip{font:inherit;font-size:.85rem;background:transparent;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:5px 14px;cursor:pointer}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.inrow{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.inrow input{flex:1;min-width:0;font:inherit;background:var(--ink);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.send,.pay{font:inherit;font-weight:700;background:var(--red);color:#fff;border:0;border-radius:8px;padding:0 18px;cursor:pointer}
+.pay{align-self:flex-start;padding:9px 18px}
+.send:disabled,.inrow input:disabled{opacity:.5;cursor:not-allowed}
+.events{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.ev{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:var(--f-body);font-size:.8rem;line-height:1.5;direction:rtl;text-align:right;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ev .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
+.ev .e{color:var(--amber);font-weight:600}
+.ev .a{color:var(--green)}
+.ev .k{color:#9FB0D8}
+.empty{margin:auto;text-align:center;color:var(--mute);font-size:.9rem;padding:20px}
+.track{display:flex;gap:6px;align-self:stretch;margin-top:4px}
+.track span{flex:1;font-size:.72rem;text-align:center;padding:6px 2px;border-radius:6px;background:var(--ink);border:1px solid var(--line);color:var(--mute)}
+.track span.on{color:var(--green-d);border-color:var(--green-d)}
+.reset{font:inherit;font-size:.8rem;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer}
+
+/* gantt */
+.gantt{display:grid;grid-template-columns:200px repeat(21,minmax(18px,1fr));gap:4px 2px;margin-top:22px;direction:rtl;min-width:720px;align-items:center}
+.gw{overflow-x:auto}
+.gantt .lbl{font-size:.9rem;padding-inline-end:10px}
+.gantt .wk{font-family:var(--f-mono);font-size:.62rem;color:var(--mute);text-align:center;direction:ltr}
+.gantt .b{height:26px;border-radius:5px;background:var(--blue-d);border:1px solid var(--blue)}
+.gantt .b.x{background:rgba(196,6,13,.14);border-color:var(--red)}
+.gantt .b.o{background:transparent;border:1px dashed var(--mute)}
+.ms{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.ms span{font-size:.85rem;border:1px solid var(--line);border-radius:999px;padding:5px 14px;color:var(--mute)}
+.ms b{color:var(--red);font-family:var(--f-mono);font-weight:500;margin-inline-start:6px}
+.big-q{font-size:clamp(1.6rem,3.6vw,3rem);font-weight:800;line-height:1.2;max-width:26ch;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}.ev{animation:none}.typing i{animation:none}}
+/* mock site + floating AI button */
+.site{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;height:600px;overflow:hidden;min-width:0;box-shadow:0 6px 24px rgba(14,31,75,.10);display:flex;flex-direction:column}
+.chromebar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.chromebar i{width:9px;height:9px;border-radius:50%;background:rgba(26,60,140,.25)}
+.chromebar .url{margin-inline-start:12px;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);background:#fff;border-radius:6px;padding:3px 12px;direction:ltr}
+.sbody{flex:1;overflow:hidden}
+.snav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line);gap:12px}
+.snav .logo{font-weight:800;font-size:1.3rem;color:var(--blue);letter-spacing:.02em}
+.snav .logo small{color:var(--red);font-size:.6rem;font-weight:700;margin-inline-start:6px;letter-spacing:.12em}
+.snav ul{display:flex;gap:16px;margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--mute)}
+@media(max-width:620px){.snav ul li:nth-child(n+3){display:none}}
+.shero{background:linear-gradient(135deg,var(--blue) 0%,#2B57C0 100%);color:#fff;padding:34px 22px 30px}
+.shero h4{margin:0 0 6px;font-size:1.6rem;font-weight:800}
+.shero p{margin:0;opacity:.9;max-width:34ch}
+.shero .cta{display:inline-block;margin-top:16px;background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:8px 18px;font-size:.9rem}
+.stiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:18px 20px}
+@media(max-width:620px){.stiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stiles div{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:.85rem;font-weight:700;color:var(--blue)}
+.stiles span{display:block;font-weight:400;color:var(--mute);font-size:.75rem;margin-top:2px}
+.fab{position:absolute;left:18px;bottom:18px;z-index:5;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;font:inherit;flex-direction:row-reverse}
+.fab .orb{position:relative;width:62px;height:62px;border-radius:50%;background:conic-gradient(from 200deg,#1A3C8C,#3F6BE0,#C4060D,#1A3C8C);display:grid;place-items:center;box-shadow:0 8px 22px rgba(26,60,140,.45);animation:float 3.4s ease-in-out infinite}
+.fab .orb::before,.fab .orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--blue);animation:ring 2.4s ease-out infinite}
+.fab .orb::after{animation-delay:1.2s}
+.fab .orb svg{width:28px;height:28px;fill:#fff;animation:spin 8s linear infinite}
+.fab .bub{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:.88rem;font-weight:700;box-shadow:0 4px 14px rgba(14,31,75,.12);max-width:190px;animation:pop 1.2s .6s both}
+.fab:focus-visible .orb{outline:3px solid var(--red);outline-offset:3px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.pop{position:absolute;left:14px;bottom:14px;z-index:6;width:min(400px,calc(100% - 28px));height:calc(100% - 28px);max-height:520px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 48px rgba(14,31,75,.28);display:flex;flex-direction:column;overflow:hidden;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.pop .phead{background:var(--blue);color:#fff;border-bottom:0}
+.pop .phead b{color:#fff}
+.pop .phead .reset,.pop .x{color:#fff;opacity:.85}
+.pop .x{font:inherit;font-size:1.3rem;line-height:1;background:none;border:0;cursor:pointer;padding:0 4px}
+.pop .msgs{min-height:0}
+.hint{margin-top:14px;font-size:.9rem;color:var(--blue);font-weight:700}
+.demo .dynp{height:600px}
+/* site tree */
+.tree{margin-top:26px}
+.root{display:flex;justify-content:center;align-items:center;gap:12px;background:var(--blue);color:#fff;border-radius:10px;padding:12px 20px;width:max-content;max-width:100%;margin-inline:auto;font-weight:800;position:relative}
+.root span{font-family:var(--f-mono);font-size:.72rem;opacity:.8;direction:ltr}
+.root::after{content:"";position:absolute;bottom:-26px;left:50%;height:26px;border-inline-start:2px solid var(--blue)}
+.branches{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:26px;margin-top:26px}
+.branches::before{content:"";position:absolute;top:0;inset-inline:16%;border-top:2px solid var(--blue)}
+@media(max-width:900px){.branches{grid-template-columns:repeat(2,minmax(0,1fr))}.branches::before,.root::after,.br::before{display:none}.branches{padding-top:0;margin-top:18px}}
+@media(max-width:620px){.branches{grid-template-columns:minmax(0,1fr)}}
+.br{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;box-shadow:0 1px 2px rgba(14,31,75,.06)}
+.br::before{content:"";position:absolute;top:-26px;left:50%;height:26px;border-inline-start:2px solid var(--blue)}
+.br h3{margin-bottom:8px}
+.br:nth-child(n+4)::before{display:none}
+.br ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:.92rem;color:var(--text)}
+.br li{padding-inline-start:14px;position:relative}
+.br li::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:7px;border-top:2px solid var(--mute)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--mute)}
+.pill.d{background:var(--red);border-color:var(--red);color:#fff}
+.pill.b{background:var(--blue);border-color:var(--blue);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;font-size:.88rem;color:var(--mute);align-items:center}
+@media(max-width:600px){
+  body{font-size:16px}
+  .topbar .brand span{display:none}
+  .nav{gap:10px;padding:12px 14px 14px}.nav button{min-width:76px;padding:8px 12px}
+  .slide{padding-block:62px 84px}
+  .lead{font-size:1.02rem}
+  .site{height:640px}.demo .dynp{height:420px}
+  .fab .bub{max-width:140px;font-size:.8rem}
+  .card{padding:16px}
+  .big-q{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){.fab .orb,.fab .orb::before,.fab .orb::after,.fab .orb svg,.fab .bub,.pop{animation:none}}
+
+/* ===== Slide 08 demo: Live Product direction (design/#live-product) ===== */
+.demo{--lp-f:"Rubik","Heebo",system-ui,sans-serif;--lp-n:"Inter","Rubik",sans-serif;--lp-bg:#F2F4F8;--lp-surface:#fff;--lp-ink:#0B1430;--lp-mute:#596276;--lp-line:#E3E7EF;--lp-primary:#1F47A8;--lp-soft:#E6ECFA;--lp-dark:#07112B;--lp-sky:#8FB0FF;--lp-ok:#1E7A46;--lp-sh:0 1px 2px rgba(11,20,48,.04),0 8px 24px rgba(11,20,48,.06);font-family:var(--lp-f);color:var(--lp-ink)}
+.demo .site{background:var(--lp-bg);border:1px solid var(--lp-line);border-radius:24px;box-shadow:var(--lp-sh)}
+.demo .chromebar{background:#fff;border-bottom:1px solid var(--lp-line)}
+.demo .chromebar .url{font-family:var(--lp-n);background:var(--lp-bg);color:var(--lp-mute)}
+.demo .snav{background:#fff;border-bottom:1px solid var(--lp-line)}
+.demo .snav .logo{color:var(--lp-ink);font-weight:700;letter-spacing:-.01em}
+.demo .snav .logo small{color:#C4060D}
+.demo .snav ul{color:var(--lp-mute)}
+.demo .shero{background:linear-gradient(160deg,#1A3C8C 0%,var(--lp-dark) 85%);padding:38px 24px 34px}
+.demo .shero{position:relative;overflow:hidden;min-height:190px;display:flex;align-items:flex-end}
+.demo .shero .shv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo .shero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,43,.25) 0%,rgba(7,17,43,.82) 100%)}
+.demo .shero .shx{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.demo .shero .shv{display:none}}
+.demo .shero h4{font-weight:600;letter-spacing:-.025em;font-size:1.75rem}
+.demo .shero .cta{background:var(--lp-sky);color:var(--lp-dark);border-radius:14px;padding:10px 20px;font-weight:600}
+.demo .stiles div{background:#fff;border:0;border-radius:20px;box-shadow:var(--lp-sh);color:var(--lp-ink);font-weight:600;padding:14px}
+.demo .stiles span{color:var(--lp-mute)}
+.demo .fab .orb{width:64px;height:64px;border-radius:22px;background:linear-gradient(145deg,#2F5FD0,#1F47A8 55%,#12307A);box-shadow:0 10px 28px rgba(31,71,168,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.demo .fab .orb::before,.demo .fab .orb::after{border-radius:22px;border:2px solid var(--lp-sky)}
+.demo .fab .bub{background:#fff;color:var(--lp-ink);border:0;border-radius:20px;font-weight:500;box-shadow:var(--lp-sh)}
+.demo .fab:focus-visible .orb{outline:3px solid var(--lp-sky)}
+.demo .pop{background:rgba(255,255,255,.96);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.7);border-radius:24px;box-shadow:0 24px 60px rgba(7,17,43,.35)}
+.demo .pop .phead{background:var(--lp-dark);color:#fff;padding:14px 18px}
+.demo .pop .phead b{font-weight:600}
+.demo .dot{background:#4CD39A;box-shadow:0 0 0 3px rgba(76,211,154,.25)}
+.demo .msgs{background:var(--lp-bg)}
+.demo .m{border-radius:20px;font-size:.95rem}
+.demo .m.bot{background:#fff;color:var(--lp-ink);border-top-right-radius:6px;box-shadow:0 1px 2px rgba(11,20,48,.06)}
+.demo .m.me{background:var(--lp-primary);color:#fff;border-top-left-radius:6px}
+.demo .typing i{background:var(--lp-primary)}
+.demo .fcard{background:#fff;color:var(--lp-ink);border:0;border-radius:20px;box-shadow:var(--lp-sh);font-family:var(--lp-n);padding:14px 16px}
+.demo .fcard .big{font-weight:600;letter-spacing:.02em;color:var(--lp-ink)}
+.demo .fcard .sub{color:var(--lp-mute)}
+.demo .fcard .st.ok{color:var(--lp-ok)}.demo .fcard .st.late{color:#C4060D}
+.demo .fcard .st{font-weight:600}
+.demo .qcard{background:#fff;border:1px solid var(--lp-soft);border-radius:20px;box-shadow:var(--lp-sh);padding:14px 16px}
+.demo .qcard .l{color:var(--lp-mute)}
+.demo .qcard .t{border-top:1px solid var(--lp-line);color:var(--lp-ink);font-family:var(--lp-n)}
+.demo .qcard .t span:last-child{color:var(--lp-primary)}
+.demo .chips{background:var(--lp-bg)}
+.demo .chip{background:var(--lp-soft);border:0;color:var(--lp-primary);border-radius:999px;font-weight:500;padding:6px 16px}
+.demo .chip:hover{background:var(--lp-primary);color:#fff}
+.demo .inrow{background:#fff;border-top:1px solid var(--lp-line)}
+.demo .inrow input{background:var(--lp-bg);border:1px solid var(--lp-line);border-radius:14px;color:var(--lp-ink);font-family:var(--lp-f)}
+.demo .inrow input:focus{outline:2px solid rgba(31,71,168,.3);border-color:var(--lp-primary)}
+.demo .send,.demo .pay{background:var(--lp-primary);border-radius:14px;font-weight:600}
+.demo .send:hover,.demo .pay:hover{background:#183A8C}
+.demo .track span{background:#fff;border:1px solid var(--lp-line);border-radius:999px;color:var(--lp-mute)}
+.demo .track span.on{background:#E8F4EC;border-color:#E8F4EC;color:#17633A;font-weight:600}
+.demo .reset{color:var(--lp-sky)}
+.demo .dynp{background:var(--lp-dark);border:0;border-radius:24px;box-shadow:var(--lp-sh);color:#C5CBD8}
+.demo .dynp .phead{border-bottom:1px solid #1C2A55;color:#8FA0C8}
+.demo .dynp .phead b{color:#fff;font-weight:600}
+.demo .dynp .phead .mono{font-family:var(--lp-n)}
+.demo .ev{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;font-family:var(--lp-f)}
+.demo .ev .e{color:var(--lp-sky);font-weight:600}
+.demo .ev .a{color:#4CD39A}
+.demo .ev .k{color:#8FA0C8}
+.demo .empty{color:#8FA0C8}
+@media (prefers-reduced-motion:reduce){.demo .fab .orb::before,.demo .fab .orb::after{animation:none}}
+</style>
+
+<div class="topbar"><div class="brand"><b>FLOW</b> VIP<span>WeUnica · תוכנית עבודה</span></div><div class="count" id="count">01 / 16</div></div>
+
+<main class="deck" id="deck">
+
+<!-- 1 COVER -->
+<section class="slide"><div class="inner cover">
+  <div>
+    <div class="kicker">Work plan · December 2026</div>
+    <h1>האתר שמדבר עם המערכת</h1>
+    <p class="lead">פלטפורמת הזמנות VIP ל-Flow by QAS: אתר ללקוחות פרטיים, פורטל לסוכני נסיעות, ושיחת הזמנה חכמה. הכול מחובר בזמן אמת ל-Dynamics 365 שכבר מנהל את העסק.</p>
+    <p class="note">מוגש למנכ״ל Flow by QAS · WeUnica</p>
+  </div>
+  <div class="fids" aria-label="לוח המראות לדוגמה">
+    <div class="row hd"><span>FLIGHT</span><span>DESTINATION</span><span>TERM</span><span>FLOW VIP</span></div>
+    <div class="row"><span>LY315</span><span>LONDON</span><span>3</span><span class="ok">CONFIRMED</span></div>
+    <div class="row"><span>LY001</span><span>NEW YORK</span><span>3</span><span class="ok">AGENT ASSIGNED</span></div>
+    <div class="row"><span>LY323</span><span>PARIS</span><span>3</span><span>QUOTE SENT</span></div>
+    <div class="row"><span>BA165</span><span>TEL AVIV</span><span>3</span><span class="late">DELAY +25</span></div>
+    <div class="row"><span>LY008</span><span>TEL AVIV</span><span>3</span><span>NEW LEAD</span></div>
+  </div>
+</div></section>
+
+<!-- 2 THESIS -->
+<section class="slide"><div class="inner">
+  <div class="kicker">The idea</div>
+  <p class="big-q">כל מה שקורה ב-Dynamics, הלקוח והסוכן רואים באתר. כל מה שהם עושים באתר, נרשם ב-Dynamics.</p>
+  <p class="lead">היום האתר מציג את השירות. אנחנו מציעים שהאתר יהיה שכבת ההזמנה והשקיפות של הארגון, בלי מערכת חדשה שמתחרה במערכת הקיימת.</p>
+  <div class="grid g3" style="margin-top:34px">
+    <div class="card"><span class="tag">PRINCIPLE 1</span><h3>מקור אמת אחד</h3><p>Dynamics נשאר ה-System of Record. האתר קורא ממנו וכותב אליו. אין מסד נתונים מקביל שצריך לסנכרן ידנית.</p></div>
+    <div class="card"><span class="tag">PRINCIPLE 2</span><h3>אפס הקלדה כפולה</h3><p>ליד, איש קשר, הצעת מחיר והזמנה נוצרים אוטומטית מההזמנה באתר. הצוות מקבל הזמנה מוכנה לשיבוץ.</p></div>
+    <div class="card"><span class="tag">PRINCIPLE 3</span><h3>שקיפות ללקוח ולסוכן</h3><p>סטטוס הזמנה, שיבוץ סוכן שטח ושינוי בשעת הטיסה מגיעים מהמערכת ישירות למסך הלקוח.</p></div>
+  </div>
+</div></section>
+
+<!-- 3 CURRENT STATE -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Where we start</div>
+  <h2>האתר הנוכחי עושה את העבודה הבסיסית, ומשאיר פער גדול</h2>
+  <p class="lead">מה שנראה מהאתר הציבורי flowbyqas.com. לא בדקנו את צד הניהול הפנימי.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:32%">מה קיים היום</th><th>המשמעות</th><th style="width:30%">מה נשנה</th></tr>
+    <tr><td><b>אתר WordPress + Elementor</b> עם דפי שירות: המראה, נחיתה, טרקלינים, הסעות</td><td>תוכן תקין, חוויה ישנה, אין מסלול הזמנה שלם בתוך האתר</td><td>אתר Wix חדש עם דפי מידע מודרניים</td></tr>
+    <tr><td><b>ההזמנה מתבצעת בדומיין חיצוני</b> (booking.flowbyqas.com)</td><td>הלקוח עובר בין אתרים, קשה למדוד נטישה ולקשר לקמפיינים</td><td>הזמנה בתוך האתר, מחוברת ל-Dynamics</td></tr>
+    <tr><td><b>טופס צור קשר, WhatsApp וטלפון *2350</b></td><td>כל פנייה מחכה לנציג. פניות בלילה או בסוף שבוע נעצרות</td><td>שיחת הזמנה 24/7 שמסיימת בהצעת מחיר</td></tr>
+    <tr><td><b>לא זיהינו אזור אישי או מעקב הזמנה</b></td><td>הלקוח שואל טלפונית "מה הסטטוס?"</td><td>סטטוס חי מתוך Dynamics</td></tr>
+    <tr><td><b>לא זיהינו ערוץ לסוכני נסיעות</b></td><td>סוכנים מזמינים בטלפון או במייל, והצוות מקליד</td><td>פורטל B2B עם תהליך ייעודי</td></tr>
+  </table></div>
+  <div class="rule">שפת העיצוב של האתר החדש נשענת על צבעי Flow הקיימים: כחול ואדום מהלוגו.</div>
+</div></section>
+
+<!-- 4 MARKET -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Market research</div>
+  <h2>איך השחקנים הגדולים בעולם מוכרים שירותי VIP בשדה התעופה</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:18%">שחקן</th><th style="width:30%">המודל</th><th>מה עובד להם</th><th style="width:26%">הפער</th></tr>
+    <tr><td><b>Marhaba</b><br><span class="muted">דובאי</span></td><td>מפגש בדלת המטוס, מעבר מהיר בגבולות ובמכס, טרקלין</td><td>שירות ממוסגר לפי שלב במסע. קבוצות של עד 5 נוסעים</td><td>גיאוגרפיה אחת, אין פורטל סוכנים גלוי</td></tr>
+    <tr><td><b>Plaza Premium</b><br><span class="muted">רשת טרקלינים</span></td><td>כניסה לטרקלין וכרטיסיית כניסות</td><td>כרטיסייה עם תוקף 12 חודשים, הנחה של עד 50% ושיתוף עם אחרים</td><td>מוצר, פחות שירות אישי</td></tr>
+    <tr><td><b>Priority Pass</b><br><span class="muted">מועדון חברים</span></td><td>מנוי + אפליקציה, יותר מ-1,900 טרקלינים וחוויות</td><td>חברות, אפליקציה וקהילה סביב מנוי שנתי</td><td>אין מפגש אישי או ליווי</td></tr>
+    <tr><td><b>Blacklane</b><br><span class="muted">נהגים</span></td><td>הסעה ושירותי VIP בשדה</td><td>הסעה ושירות בשדה באותה חוויית הזמנה</td><td>המשקל על הנסיעה, לא על הטרמינל</td></tr>
+    <tr><td><b>Laufer</b><br><span class="muted">מתחרה מקומי</span></td><td>VIP והסעות ביותר מ-130 יעדים, דרך ספקי משנה</td><td>מחיר פתיחה בכל יעד ("החל מ-$180"), טופס עם מספר טיסה, הסעה כתוספת</td><td>הצעת מחיר ידנית בטופס, אין תשלום מיידי שנראה מהאתר</td></tr>
+  </table></div>
+  <p class="note">מקורות: האתרים הציבוריים של Plaza Premium, Priority Pass, Marhaba, Blacklane ו-vip-pages.co.il, נבדקו בדצמבר 2026. מחירים וקבוצות כפי שפורסמו באתרים.</p>
+</div></section>
+
+<!-- 5 PATTERNS -->
+<section class="slide"><div class="inner">
+  <div class="kicker">What we take from them</div>
+  <h2>ששה דפוסים שחוזרים אצל המובילים, ופער אחד שאף אחד לא סוגר</h2>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><span class="tag">LAUFER</span><h3>"החל מ" שקוף</h3><p>מחיר פתיחה לכל יעד ושירות. מוריד חיכוך ומסנן פניות לא רלוונטיות.</p></div>
+    <div class="card"><span class="tag">MARHABA</span><h3>שירות לפי שלב במסע</h3><p>המראה, נחיתה, קונקשן. כל שלב עם תיאור ברור של מה הנוסע מקבל ומתי.</p></div>
+    <div class="card"><span class="tag">BLACKLANE</span><h3>הכול בהזמנה אחת</h3><p>הסעה, טרקלין וליווי באותו סל. הלקוח לא מנהל שלושה ספקים.</p></div>
+    <div class="card"><span class="tag">PLAZA PREMIUM</span><h3>כרטיסייה ושיתוף</h3><p>נוסע חוזר קונה כמה שירותים בהנחה ומחלק לבני משפחה או עובדים.</p></div>
+    <div class="card"><span class="tag">PRIORITY PASS</span><h3>אזור אישי ואפליקציה</h3><p>היסטוריה, כרטיס דיגיטלי ותזכורות. הלקוח חוזר כי הכול שם.</p></div>
+    <div class="card" style="border-color:var(--red)"><span class="tag red">THE GAP</span><h3>פורטל ייעודי לסוכנים</h3><p>לא מצאנו אצל המתחרים שנבדקו תהליך מקוון לסוכני נסיעות עם מחירון, הזמנה קבוצתית וסטטוס. כאן Flow יכולה לפתוח פער.</p></div>
+  </div>
+</div></section>
+
+<!-- 6 ARCHITECTURE -->
+<section class="slide"><div class="inner">
+  <div class="kicker">The platform</div>
+  <h2>שלוש שכבות, ושכבת חיבור אחת שאנחנו אחראים עליה</h2>
+  <p class="lead">האתר לא מחזיק לוגיקה עסקית. הוא מציג ושולח. Dynamics מחליט.</p>
+  <div class="arch">
+    <div class="box"><span class="tag blue">WIX + VELO</span><h3>האתר</h3>
+      <ul><li>דפי מידע ו-SEO</li><li>הזמנת VIP ללקוח פרטי</li><li>אזור אישי: הזמנות וסטטוס</li><li>פורטל סוכנים B2B</li></ul></div>
+    <div class="arrow">⇄</div>
+    <div class="box mid"><span class="tag">INTEGRATION LAYER</span><h3>שכבת האינטגרציה</h3>
+      <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>חיבור ל-OAG (נתוני טיסות)</li><li>סליקה מהאתר מול PeleCard (Hosted Page או טוקן), מחוץ ל-Dynamics</li></ul></div>
+    <div class="arrow">⇄</div>
+    <div class="box"><span class="tag red">DYNAMICS 365</span><h3>המערכת הקיימת</h3>
+      <ul><li>פנייה, לקוח, גורם עסקי</li><li>הזמנה, שורות הזמנה, מוצר ומחירון</li><li>טיסה, שיבוץ, נקודת מפגש, דייל</li><li>רישום התשלום ומספר האישור, שער חליפין ותהליכים אוטומטיים</li><li>סנכרון התחשבנות ל-SAP (SBO)</li></ul></div>
+  </div>
+  <div class="rule">השכבה האמצעית מחברת את האתר ואת פורטל הסוכנים ל-Dynamics ולנתוני טיסה חיים (OAG), ומבצעת את הסליקה מול PeleCard. Dynamics מקבל רק את אישור התשלום, בלי פרטי אשראי.</div>
+</div></section>
+
+<!-- SOLUTION PRINCIPLES -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Solution principles</div>
+  <h2>חוויית הזמנה אחת לפרטיים ולסוכנים, על ליבה יציבה אחת</h2>
+  <p class="lead">מסלול דיגיטלי מהיר וברור ללקוח פרטי ולסוכן או גורם עסקי: חיפוש טיסה מול OAG, מחירון מותאם והזמנה מרוכזת. שלושה עקרונות מחזיקים אותו.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag blue">PRINCIPLE 1</span><h3>Dynamics כמקור אמת יחיד</h3><ul class="bl"><li>הישענות על הישויות, המחירונים, השיבוצים והסנכרון הקיים מול SBO ו-SAP</li><li>מניעת כפילויות</li><li>עבודה ידנית של המוקד נשמרת, בלי דריסת נתונים</li></ul></div>
+    <div class="card"><span class="tag blue">PRINCIPLE 2</span><h3>רצף קשיח, זמינות וסליקה מאובטחת</h3><ul class="bl"><li>הזמנה נפתחת רק אחרי תשלום מאושר ובדיקת זמינות ומשמרות בזמן אמת</li><li>סליקת PeleCard מאובטחת (Hosted Page או טוקן)</li><li>אין שמירת פרטי אשראי במערכות</li></ul></div>
+    <div class="card"><span class="tag blue">PRINCIPLE 3</span><h3>עמידות בכשלים והוכחת היתכנות</h3><ul class="bl"><li>מניעת כפילויות, לוגים והתראות בזמן אמת לטיפול בחריגים</li><li>POC מוקדם מקצה לקצה</li><li>תיאום הדוק מול BizAid ו-QAS לפני הפעלה מלאה</li></ul></div>
+  </div>
+  <div class="rule"><b>המשמעות הארכיטקטונית:</b> הפרדה נקייה בין ערוץ הזמנות דיגיטלי גמיש ומהיר לבין ליבת Dynamics תפעולית-פיננסית יציבה, המחוברות בשכבת אינטגרציה מבוקרת עם מניעת כפילויות ושקיפות מלאה למוקד.</div>
+</div></section>
+
+<!-- 7 B2C JOURNEY -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Customer journey · B2C</div>
+  <h2>כל צעד של הלקוח משאיר סימן ב-Dynamics</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מזין מספר טיסה באתר. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: שליפה מ-OAG ויצירת פריט טיסה<br>מועד מפגש: חישוב לפי כללי העסק</div></div>
+    <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">זמינות: בדיקת מכסות ולוח שיבוצים<br>מוצרים: הסעה, טרקלין</div></div>
+    <div class="step"><div class="n">3</div><div><h3>הצעת מחיר מיידית</h3><p>המחיר מחושב ב-Dynamics לפי המחירון וההנחות, לא באתר ולא במודל השפה.</p></div><div class="dyn">פעולת חישוב מחיר (חדשה)<br>סכום בדולר · שער חליפין · סכום בש״ח</div></div>
+    <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון ותשלום מאובטח ב-PeleCard. ההזמנה נפתחת רק אחרי תשלום מאושר.</p></div><div class="dyn">לקוח: יצירה או זיהוי · פנייה: נפתחת במעבר לתשלום<br>תשלום: PeleCard בדולרים, מספר אישור</div></div>
+    <div class="step"><div class="n">5</div><div><h3>שיבוץ וליווי</h3><p>נוצרת הזמנה ושיבוץ, והאחמ״ש מגדיר דייל. הלקוח רואה את הסטטוס.</p></div><div class="dyn">הזמנה ושורות הזמנה · שיבוץ Stand By<br>התחשבנות ל-SAP (SBO) → סטטוס "עודכן"</div></div>
+    <div class="step"><div class="n">6</div><div><h3>שינויים בטיסה</h3><p>עיכוב מזיז את שעת המפגש ומעדכן את הלקוח והצוות.</p></div><div class="dyn">טיסה: זמן עדכני השתנה<br>הזמנה ושיבוץ: דגל "השתנה מועד טיסה"</div></div>
+  </div>
+  <p class="note">שמות הישויות והשדות לקוחים ממסמך האפיון של Dynamics (Biz Aid, גרסה 3, אפריל 2019). הם יאומתו מול המערכת החיה בשלב Discovery. פעולת חישוב המחיר היא רכיב חדש שיתווסף.</p>
+</div></section>
+
+<!-- 8 DEMO -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Optional · AI concierge</div>
+  <h2>אפשרות להמשך: הזמנה בשיחה</h2>
+  <p class="lead" style="margin-top:8px">הדגמה בלבד. עוזר הזמנה בשיחה אינו חלק מהתכולה של ההצעה, ומוצג כאן כאפשרות להרחבה בעתיד. לחצו על הכפתור הצף בפינת האתר שלמטה, ונסו להזמין שירות. בצד מוצג מה נרשם ב-Dynamics בכל צעד, לפי הישויות שבאפיון.</p>
+  <p class="hint" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">← לחצו על הכפתור הצף באתר ההדגמה <a href="demo/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border-radius:999px;padding:8px 18px;text-decoration:none;font-weight:700;min-height:40px">לדמו המלא, כאתר חי ↗</a></p>
+  <div class="demo">
+    <div class="site" id="site">
+      <div class="chromebar"><i></i><i></i><i></i><span class="url">flowbyqas.com</span></div>
+      <div class="sbody">
+        <div class="snav"><div class="logo">FLOW<small>BY QAS</small></div><ul><li>שירותים</li><li>טרקלינים</li><li>סוכנים</li><li>צור קשר</li></ul></div>
+        <div class="shero"><video class="shv" autoplay muted loop playsinline preload="metadata" poster="design/assets/hero-poster.jpg" aria-hidden="true"><source src="design/assets/flow-hero.mp4" type="video/mp4"></video><div class="shx"><h4>The easy way to fly</h4><p>שירותי VIP בנתב״ג: בלי תורים ובלי המתנה</p><span class="cta">להזמנת שירות</span></div></div>
+        <div class="stiles"><div>VIP בהמראה<span>החל מ-$95</span></div><div>VIP בנחיתה<span>החל מ-$85</span></div><div>טרקלינים<span>כניסה מהירה</span></div><div>הסעות<span>רכב פרטי</span></div></div>
+      </div>
+      <button class="fab" id="fab" type="button" aria-label="פתיחת עוזר ההזמנה"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/><path d="M19 15l1 2.6 2.6 1-2.6 1L19 23l-1-2.6-2.6-1 2.6-1z" opacity=".8"/></svg></span><span class="bub">שלום! אפשר להזמין VIP בשיחה</span></button>
+      <div class="pop" id="pop" hidden role="dialog" aria-label="עוזר ההזמנה של Flow">
+        <div class="phead"><span><i class="dot"></i><b>עוזר ההזמנה של Flow</b></span><span><button class="reset" id="reset" type="button">התחל מחדש</button> <button class="x" id="close" type="button" aria-label="סגירה">×</button></span></div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+        <form class="inrow" id="form"><input id="inp" type="text" autocomplete="off" placeholder="כתבו כאן…" aria-label="הודעה"><button class="send" type="submit" id="send">שלח</button></form>
+      </div>
+    </div>
+    <div class="dynp">
+      <div class="phead"><span><b>Dynamics 365</b> · אירועים בזמן אמת</span><span class="mono" id="evn" style="direction:ltr">0 events</span></div>
+      <div class="events" id="events"><div class="empty">ברגע שהשיחה מתחילה, כל פעולה תופיע כאן כרשומה במערכת.</div></div>
+    </div>
+  </div>
+  <p class="note">הדגמה מדומה: נתוני הטיסה והמחירים הם דוגמה. אם יוחלט לפתח את העוזר, השיחה תפעל מול Dynamics ומול מקור נתוני טיסה. שמות הישויות והשדות לקוחים מאפיון Dynamics (גרסה 3, 2019) ויאומתו ב-Discovery.</p>
+</div></section>
+
+<!-- SITE TREE -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Site map</div>
+  <h2>מבנה האתר החדש</h2>
+  <p class="lead">דפי מידע ושיווק שנערכים בקלות על ידי הצוות, לצד אזורים שמחוברים ל-Dynamics. האתר דו-לשוני: עברית ואנגלית.</p>
+  <div class="tree">
+    <div class="root">דף הבית <span>HE · EN</span></div>
+    <div class="branches">
+      <div class="br"><span class="pill">מידע</span><h3>שירותים</h3><ul><li>VIP בהמראה</li><li>VIP בנחיתה</li><li>טרקלינים</li><li>הסעות יוקרה</li><li>מחירי פתיחה ("החל מ")</li></ul></div>
+      <div class="br"><span class="pill">מידע</span><h3>מידע לנוסע</h3><ul><li>איך זה עובד</li><li>מדריך טרמינל 3 ונקודות מפגש</li><li>שאלות נפוצות</li><li>ביטולים ושינויים</li></ul></div>
+      <div class="br"><span class="pill d">הזמנה · מחובר Dynamics</span><h3>הזמנת שירות</h3><ul><li>פרטי טיסה ונוסעים</li><li>הצעת מחיר</li><li>תשלום מאובטח</li><li>אישור הזמנה</li></ul></div>
+      <div class="br"><span class="pill d">אזור אישי · מחובר Dynamics</span><h3>החשבון שלי</h3><ul><li>ההזמנות שלי</li><li>סטטוס ושיבוץ סוכן</li><li>שוברים ומסמכים</li><li>פרטים אישיים</li></ul></div>
+      <div class="br"><span class="pill b">B2B · מחובר Dynamics</span><h3>לסוכני נסיעות</h3><ul><li>הרשמת סוכנות</li><li>מחירון סוכן</li><li>הזמנה חדשה (כולל קבוצות)</li><li>הזמנות וסטטוס</li><li>חשבון ומשתמשי הסוכנות</li></ul></div>
+      <div class="br"><span class="pill">מידע</span><h3>אודות ויצירת קשר</h3><ul><li>על Flow ועל QAS</li><li>צור קשר: טופס, WhatsApp, *2350</li><li>הצהרת נגישות</li><li>תנאי שימוש ופרטיות</li></ul></div>
+    </div>
+    <div class="legend"><span><span class="pill">מידע</span> תוכן שהצוות עורך ב-Wix, עם SEO</span><span><span class="pill d">B2C</span> אזורים מחוברים ל-Dynamics</span><span><span class="pill b">B2B</span> פורטל סוכנים</span></div>
+  </div>
+</div></section>
+
+<!-- 9 FLIGHT DATA -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Flight data</div>
+  <h2>מספר טיסה אחד מחליף חמש שאלות</h2>
+  <p class="lead">מהמספר והתאריך אפשר לדעת שדה מוצא ויעד, כיוון השירות, שעות מתוכננות ובפועל וטרמינל. כך הלקוח לא ממלא, והצוות לא מנחש. חלק מזה כבר קיים ב-Dynamics.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:22%">מקור נתונים</th><th>מה הוא נותן</th><th style="width:30%">הערכה ראשונית</th></tr>
+    <tr><td><b>ישות "טיסה" ב-Dynamics (קיים)</b></td><td>קובץ מרשות שדות התעופה נקלט ב-FTP כל 2 דקות: מספר טיסה, חברה, כיוון, טרמינל, שעה עדכנית, סטטוס. כולל דגל "השתנה מועד טיסה" והזזת שעת המפגש</td><td>מקור ראשי לטיסות של 24 השעות הקרובות. אין צורך בספק חדש עבורן</td></tr>
+    <tr><td><b>OAG</b> (הספק המוצע בהצעה המסחרית)</td><td>שליפת פרטי טיסה בזמן אמת, כולל שעות המראה ונחיתה, ויצירת פריט טיסה</td><td>הספק שנבחר להצעה. ה-POC יאשר כיסוי, דיוק ועלות. חשבון ותשלום על QAS</td></tr>
+    <tr><td><b>AeroDataBox</b></td><td>סטטוס טיסה לפי מספר ותאריך, לוחות המראות ונחיתות לפי שדה, שעות מקומיות</td><td>חלופה להשוואה: API ישיר, תמחור מתון. נדרש לוודא כיסוי טרמינל בנתב״ג</td></tr>
+    <tr><td><b>FlightAware AeroAPI</b></td><td>נתוני טיסה ומעקב, ברמות מנוי</td><td>עומק גבוה ואמינות ארגונית, עלות גבוהה יותר</td></tr>
+    <tr><td><b>Aviationstack</b></td><td>סטטוס טיסות בזמן אמת, שכבת חינם</td><td>מתאים ל-PoC. עומק הנתונים בנתב״ג לבדיקה</td></tr>
+    <tr><td><b>לוח טיסות עתידי של רשות שדות התעופה</b></td><td>לוחות טיסות בנתב״ג מעבר ל-24 שעות</td><td>מקור משלים, בכפוף לבדיקת זמינות ותנאי שימוש</td></tr>
+  </table></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מטופס ההזמנה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את OAG. התשובה מנורמלת ונשמרת על הפנייה וההזמנה.</p></div>
+    <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי טיסות עתידיות בנתב״ג, דיוק שעות, זמן תגובה ועלות לשאילתה, והתאמה לישות הטיסה הקיימת. אם OAG לא עומד בדרישות, עוברים לחלופה.</p></div>
+  </div>
+</div></section>
+
+<!-- 10 B2B -->
+<section class="slide"><div class="inner">
+  <div class="kicker">B2B · travel agents</div>
+  <h2>פורטל לסוכנים: אותו Dynamics, תהליך אחר</h2>
+  <p class="lead">סוכן לא עובר את תהליך הלקוח הפרטי. הוא רוצה מחירון, הזמנה לקבוצה, סטטוס ומסמכים. הכול על רשומת הגורם העסקי שלו ב-Dynamics.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>הרשמה ואישור</h3><p>הסוכנות נרשמת באתר. מנהל ב-Flow מאשר, ונפתחת לה רשומה ב-Dynamics.</p></div><div class="dyn">פנייה: סוג=עסקי<br>גורם עסקי: סוג=סוכן נסיעות, ח.פ</div></div>
+    <div class="step"><div class="n">2</div><div><h3>מחירון סוכן</h3><p>מחירים ותנאים לפי הסכם הסוכנות, בלי שיעלו לדף ציבורי.</p></div><div class="dyn">גורם עסקי ← מחירון<br>תאריכי תוקף ורשימת הנחות</div></div>
+    <div class="step"><div class="n">3</div><div><h3>חבילה ללקוחות הסוכן</h3><p>טיסה, מספר נוסעים, שמות ותוספות בהזמנה אחת, כולל קבוצות.</p></div><div class="dyn">הזמנה: גורם מפנה=הסוכנות<br>שורות הזמנה, מספר נוסעים</div></div>
+    <div class="step"><div class="n">4</div><div><h3>מעקב ומסמכים</h3><p>רשימת הזמנות, סטטוס, שוברים לנוסעים ושינויים.</p></div><div class="dyn">הזמנה: סטטוס<br>שיבוץ: מצב מפגש → פורטל</div></div>
+    <div class="step"><div class="n">5</div><div><h3>יתרה וחיוב</h3><p>ללא חיוב של לקוח הקצה. הסוכנות מחויבת בסוף החודש דרך הנהלת החשבונות.</p></div><div class="dyn">הזמנה עסקית: ללא חיוב לקוח קצה<br>חיוב חודשי לגורם העסקי (SBO)</div></div>
+  </div>
+</div></section>
+
+<!-- 11 BACKEND EXPOSED -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Exposing the backend</div>
+  <h2>מה שהצוות רואה במערכת, הלקוח רואה באתר</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">ב-Dynamics</th><th style="width:34%">באתר ללקוח</th><th>באתר לסוכן</th></tr>
+    <tr><td><b>פנייה</b></td><td>"קיבלנו את פנייתך" וסטטוס הטיפול</td><td>בקשת הצעה לקבוצה</td></tr>
+    <tr><td><b>מחירון והנחות</b></td><td>מחיר בדולר ובש״ח לפי שער חליפין</td><td>מחירון והנחות של הסוכנות</td></tr>
+    <tr><td><b>הזמנה</b></td><td>סטטוס ההזמנה, פרטי טיסה ואישורים</td><td>רשימת הזמנות לפי טיסה ותאריך</td></tr>
+    <tr><td><b>תשלום</b></td><td>אישור תשלום ומספר אישור</td><td>חיוב חודשי לסוכנות</td></tr>
+    <tr><td><b>שיבוץ ונקודת מפגש</b></td><td>הדייל ונקודת המפגש</td><td>אישור שיבוץ</td></tr>
+    <tr><td><b>טיסה</b></td><td>שינויי זמן ועיכובים</td><td>שינויי זמן ועיכובים</td></tr>
+  </table></div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card"><h3>עקרון הסנכרון</h3><p>קריאות חיות עבור נתונים שמשתנים (סטטוס, שעת טיסה), Cache לנתונים יציבים (מחירונים, תיאורי שירות), webhooks מ-Dynamics כשיש שינוי, ו-job מתוזמן שמתאים פערים.</p></div>
+    <div class="card"><h3>מה זה נותן לארגון</h3><p>פחות שיחות סטטוס, פחות הקלדה בצוות, ונתונים עקביים בין מה שהלקוח ראה לבין מה שהצוות ראה.</p></div>
+  </div>
+</div></section>
+
+<!-- INTERFACE MAP -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Interface map</div>
+  <h2>מפת ממשקים וגבולות אחריות</h2>
+  <p class="lead">שבעה שלבים מהזיהוי ועד האישור: מה עובר, בין מי למי, ובאיזה ממשק.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:20%">שלב וממשק</th><th>מה עובר</th><th style="width:19%">מקור</th><th style="width:15%">יעד</th></tr>
+    <tr><td><b>1. הזדהות ואימות</b></td><td>אימות כניסה (OTP), זיהוי לקוח קיים או שיוך סוכן לגורם עסקי ומחירון</td><td>Wix ↔ SMS / Dynamics 365</td><td>Wix</td></tr>
+    <tr><td><b>2. נתוני טיסות</b></td><td>שליפת פרטי טיסה בזמן אמת (שעות המראה ונחיתה) ויצירת פריט טיסה</td><td>OAG</td><td>Wix / Dynamics 365</td></tr>
+    <tr><td><b>3. בדיקת זמינות ופתיחת פנייה</b></td><td>בדיקת מכסות ולוח שיבוצים פעיל, ופתיחת פנייה במעבר לתשלום</td><td>Wix ↔ Dynamics 365</td><td>Dynamics 365</td></tr>
+    <tr><td><b>4. סליקה ואישור תשלום</b></td><td>סליקה מאובטחת בדולרים וקבלת מספר אישור או טוקן. סוכן בחיוב חודשי או בשובר מדלג על הסליקה</td><td>Wix ↔ PeleCard</td><td>Dynamics 365</td></tr>
+    <tr><td><b>5. פתיחת הזמנה ושיבוץ</b></td><td>אישור פנייה אוטומטי, יצירת הזמנה ושורות מוצר, ופתיחת שיבוץ Stand By (צוות VIP או נהג פתאל)</td><td>Wix / אינטגרציה</td><td>Dynamics 365</td></tr>
+    <tr><td><b>6. סנכרון פיננסי</b></td><td>העברת נתוני התחשבנות ל-SAP ואימות סטטוס "עודכן" לסגירה</td><td>Dynamics 365 ↔ SAP (SBO)</td><td>Dynamics 365</td></tr>
+    <tr><td><b>7. אישור והמשך</b></td><td>מספר הזמנה, אישור במייל או בהודעה, עדכון סטטוס באזור האישי, ובסיום סקר שביעות רצון</td><td>מערכת / Dynamics 365</td><td>לקוח או סוכן (Wix, מייל, SMS)</td></tr>
+  </table></div>
+  <p class="note" style="margin-top:14px"><b>שכבת החיבור:</b> ברירת המחדל היא שכבה ייעודית מותאמת ללא עלות רישוי נוספת, או לחלופין פלטפורמת אינטגרציה לבחירת QAS וברישוי שלה. <b>ניטור:</b> לוגים, מניעת כפילויות והתראות כשל טכני כלולים. חריגים עסקיים ונתוניים (CRM, SBO, שיבוץ) מטופלים על ידי תפעול FLOW ו-BizAid.</p>
+</div></section>
+
+<!-- 12 IDEAS: HIDDEN for now. To restore, remove the "HIDDEN-START" and "HIDDEN-END" markers around the section below.
+HIDDEN-START
+<section class="slide"><div class="inner">
+  <div class="kicker">Ideas for improvement</div>
+  <h2>רעיונות שמעבר לאתר רגיל</h2>
+  <div class="grid g4" style="margin-top:26px">
+    <div class="card"><span class="tag blue">BASE</span><h3>מעקב טיסה אוטומטי</h3><p>ב-Dynamics כבר קיים דגל "השתנה מועד טיסה". האתר מציג אותו ללקוח ולסוכן.</p></div>
+    <div class="card"><span class="tag blue">BASE</span><h3>הצעת מחיר מיידית</h3><p>הצעה באתר, מחושבת ב-Dynamics לפי המחירון.</p></div>
+    <div class="card"><span class="tag">PHASE 2</span><h3>הודעות ב-WhatsApp</h3><p>אישור, פרטי המפגש ועדכונים באותו ערוץ שהלקוחות משתמשים בו כבר.</p></div>
+    <div class="card"><span class="tag">PHASE 2</span><h3>כרטיס דיגיטלי עם QR</h3><p>הסוכן בשטח סורק ומאשר פגישה. מצב המפגש "הושלם" נכתב ל-Dynamics.</p></div>
+    <div class="card"><span class="tag">PHASE 2</span><h3>הצעה חכמה לתוספות</h3><p>טיסה לילית? הצעת הסעה. קבוצה? הצעת טרקלין. נקבע בכללי עסק.</p></div>
+    <div class="card"><span class="tag">PHASE 2</span><h3>כרטיסייה לנוסעים חוזרים</h3><p>חבילת שירותים עם הנחה ותוקף, בהשראת Plaza Premium.</p></div>
+    <div class="card"><span class="tag">PHASE 3</span><h3>ווידג׳ט הזמנה לסוכנים</h3><p>רכיב שסוכנות מטמיעה באתר שלה, מחובר למחירון שלה.</p></div>
+    <div class="card"><span class="tag">PHASE 3</span><h3>משוב אחרי השירות</h3><p>שאלון קצר אחרי הנחיתה, נרשם ב-Dynamics על ההזמנה.</p></div>
+  </div>
+</div></section>
+HIDDEN-END -->
+
+<!-- POC AND RESPONSIBILITY -->
+<section class="slide"><div class="inner">
+  <div class="kicker">POC · responsibility</div>
+  <h2>מי עושה מה, ומה מוכיחים לפני שמפתחים</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag">RESPONSIBILITY</span><h3>חלוקת אחריות</h3><ul class="bl"><li><b>WeUnica:</b> אתר, פורטל סוכנים ואזור אישי ב-Wix, שכבת החיבור, ניטור וטיפול בשגיאות</li><li><b>BizAid:</b> מיפוי שמות טכניים, הרשאות, אוטומציות והתאמות ב-Dynamics</li><li><b>QAS ו-FLOW:</b> בעלות על סביבות, מפתחות וקוד (QAS). הגדרת כללי שירות, טיוב נתונים וקבלה (FLOW)</li></ul></div>
+    <div class="card"><span class="tag blue">POC FIRST</span><h3>POC לפני פיתוח</h3><ul class="bl"><li>זרימת E2E מלאה: זיהוי לקוח או סוכן, מחירון, OAG, זמינות, הזמנה, PeleCard ו-SAP</li><li>בדיקת שיבוץ ומשמרות, כולל צוותים ונהג פתאל</li><li>מניעת כפילויות, טיפול בכשלים ו-Timeout, ושינויי טיסה</li></ul></div>
+    <div class="card"><span class="tag red">TO CLARIFY</span><h3>הבהרות לפני נעילה</h3><ul class="bl"><li>יצירת פריט טיסה מתוך OAG מול פתיחה ידנית</li><li>שיוך גורם עסקי ותנאי תשלום של סוכן: אשראי, חיוב חודשי או שובר</li><li>קופונים ומבצעים, וביטול או שינוי הזמנה באתר: לשלב הבא</li></ul></div>
+  </div>
+  <div class="rule"><b>המלצה:</b> שלב א׳ עם עלייה מהירה לאוויר ותמיכה בתהליכי הליבה.</div>
+</div></section>
+
+<!-- ABOUT WEUNICA -->
+<section class="slide"><div class="inner">
+  <div class="kicker">About WeUnica</div>
+  <h2>מי יבנה את זה</h2>
+  <p class="lead">בית תוכנה ישראלי לבניית אתרים, אפליקציות ומערכות דיגיטליות לארגונים ולעסקים, מ-Wix Enterprise ועד פיתוח מואץ ב-Base44 וקוד מותאם.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>פיתוח מהיר ו-Vibe Coding</h3><p>שילוב כלי AI ו-Vibe Coding ליצירת MVP במהירות ובעלות תחרותית, ואימות מהיר של לוגיקה וחוויית משתמש.</p></div>
+    <div class="card"><h3>גמישות טכנולוגית מלאה</h3><p>שליטה עמוקה כשותף רשמי של Wix, לצד בניית מערכות ואפליקציות ב-Base44, חיבורי API וקוד.</p></div>
+    <div class="card"><h3>פתרונות מקצה לקצה</h3><p>אפיון, עיצוב UX, פיתוח, העלאה לאוויר ושקט תפעולי שוטף תחת קורת גג אחת, עם הובלה וליווי מלא מרעיון לעלייה לאוויר.</p></div>
+  </div>
+  <div class="rule"><b>לקוחות נבחרים בענפים:</b> פיננסים וביטוח · תעשייה, טכנולוגיה ורכב · נדל"ן ותשתיות · קמעונאות, מזון ותקשורת · מלכר״ים</div>
+</div></section>
+
+<!-- 14 PLAN -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Work plan · proposal for discussion</div>
+  <h2>כ-21 שבועות מחתימה לעלייה לאוויר</h2>
+  <p class="lead">עד 4 חודשים (כ-18 שבועות) להקמה לפי ההצעה המסחרית.</p>
+  <div class="gw"><div class="gantt" id="gantt"></div></div>
+  <div class="ms">
+    <span>חוזה והתחלה<b>W1</b></span><span>תשתית אינטגרציה מוכחת<b>W6</b></span><span>הזמנה B2C מקצה לקצה ב-Staging<b>W12</b></span><span>כל הפונקציונליות ב-Staging<b>W18</b></span><span>Go-Live<b>W21</b></span>
+  </div>
+  <p class="note">ההצעה המסחרית (₪320,000 + מע״מ, עד 4 חודשים להקמה) מפורטת בשקפים הבאים. הלוח מבוסס על זמינות שותף Dynamics ו-Sandbox.</p>
+</div></section>
+
+<!-- COMMERCIAL -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Commercial summary</div>
+  <h2>סיכום מסחרי, אחריות ותנאים</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag blue">SETUP</span><h3>הקמה מלאה</h3><p style="font-size:1.7rem;font-weight:800;color:var(--blue);margin:6px 0 2px">₪320,000 <small style="font-size:.9rem;font-weight:500;color:var(--mute)">+ מע"מ</small></p><p class="note" style="margin:0 0 8px">אחרי הנחת ערך מוסף של ₪75K מ-₪395K ברוטו</p><ul class="bl"><li>אתר, פורטל סוכנים ואזור אישי ב-Wix</li><li>חיבור Dynamics, SAP, ממשק OAG, סליקה ושיבוץ</li><li>שינוי וביטול הזמנה באתר, לוגים, POC וקבלה</li><li>עיצוב UX/UI פנימי בתיאום פיתוח, ללא ספק חיצוני</li><li>לוח זמנים משוער להקמה: עד 4 חודשים</li></ul></div>
+    <div class="card"><span class="tag">AFTER LAUNCH</span><h3>תחזוקה והרחבות</h3><ul class="bl"><li>30 ימי ייצוב מ-Go-Live כלולים, לטיפול בתקלות בלבד</li><li>תחזוקה שוטפת אחרי הייצוב, בתשלום נוסף: חבילה של עד 20 שעות בחודש, ללא ניטור</li><li>הרחבות ודרישות עתידיות מבוצעות כ-Change Request (CR)</li></ul></div>
+    <div class="card"><span class="tag red">THIRD PARTY</span><h3>צד שלישי ותנאים</h3><ul class="bl"><li>Wix Studio מוקם ומנוהל על ידינו, והתשלום ישירות על ידי QAS</li><li>ספקי צד ג' בבעלות ותשלום QAS: OAG, PeleCard, SMS/OTP וניטור</li><li>התאמות בצד Dynamics באחריות והתקשרות QAS מול BizAid</li><li>תשלום לפי אבני דרך. תוקף ההצעה: 30 יום</li></ul></div>
+  </div>
+</div></section>
+
+<!-- MILESTONES -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Milestones · payments</div>
+  <h2>אבני דרך ופריסת תשלומים</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:21%">אבן דרך</th><th>תכולה ותוצרים עיקריים</th><th style="width:25%">תנאי לאישור ותשלום</th><th style="width:8%">%</th><th style="width:12%">לפני מע"מ</th></tr>
+    <tr><td><b>1. חתימה והתנעה</b></td><td>פתיחת פרויקט, הקמת סביבות Wix Studio, תיאום ממשקים ו-Kick-off</td><td>חתימה על הסכם או הזמנת עבודה</td><td>25%</td><td>₪80,000</td></tr>
+    <tr><td><b>2. סיום אפיון, UX ו-POC</b></td><td>מסמך אפיון ותהליכים, עיצוב UX/UI פנימי למסכים, ו-POC מקצה לקצה מול סביבת בדיקות</td><td>אישור אפיון ועיצוב, או 7 ימי עסקים מהגשה ללא הערות מהותיות</td><td>20%</td><td>₪64,000</td></tr>
+    <tr><td><b>3. יציאה לבדיקות E2E</b></td><td>השלמת פיתוח אתר, פורטל סוכנים, אזור אישי, OAG, PeleCard, שיבוץ ולוגים</td><td>מסירת מערכת לבדיקות E2E ו-UAT בסביבת Staging</td><td>30%</td><td>₪96,000</td></tr>
+    <tr><td><b>4. השקה (Go-Live)</b></td><td>השלמת תיקוני UAT, מוכנות ייצור ועלייה לאוויר</td><td>עלייה לאוויר, או מוכנות מלאה של WeUnica אם קיימת תלות בצד QAS או BizAid</td><td>15%</td><td>₪48,000</td></tr>
+    <tr><td><b>5. סיום תקופת ייצוב</b></td><td>30 ימי ייצוב מ-Go-Live לטיפול בדיפקטים בלבד</td><td>תום 30 ימים מההשקה, ומעבר לתחזוקה שוטפת</td><td>10%</td><td>₪32,000</td></tr>
+    <tr><td><b>סה"כ</b></td><td></td><td></td><td><b>100%</b></td><td><b>₪320,000</b></td></tr>
+  </table></div>
+</div></section>
+
+<!-- 15 DESIGN DIRECTIONS -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Design proposals</div>
+  <h2>הצעות עיצוב: 3 כיוונים</h2>
+  <p class="lead">דוגמא לספר מותג כאשר אנחנו בונים את העיצוב - מצורף מטה שלוש דוגמאות, כל אחת עם ספר מותג, טיפוגרפיה, רכיבים ומסכי דסקטופ ומובייל.</p>
+  <div class="grid g3" style="margin-top:26px">
+    <a class="card dl" href="design/index.html#quiet-luxury" target="_blank" rel="noopener"><span class="sw"><i style="background:#F6F3EE"></i><i style="background:#0A1E47"></i><i style="background:#C4060D"></i></span><span class="tag">כיוון א</span><h3>Quiet Luxury</h3><span class="he">יוקרה שקטה</span><p>מגזין נסיעות: צילום גדול, כותרות סריף ומעט מאוד אלמנטים.</p><span class="go">לספר המותג והמסכים ←</span></a>
+    <a class="card dl" href="design/index.html#live-product" target="_blank" rel="noopener"><span class="sw"><i style="background:#07112B"></i><i style="background:#1F47A8"></i><i style="background:#8FB0FF"></i></span><span class="tag blue">כיוון ב</span><h3>Live Product</h3><span class="he">מוצר חי</span><p>ההזמנה כמוצר חי: הזמנה מהירה כבר בדף הבית.</p><span class="go">לספר המותג והמסכים ←</span></a>
+    <a class="card dl" href="design/index.html#wayfinding" target="_blank" rel="noopener"><span class="sw"><i style="background:#0A1E47"></i><i style="background:#D7141B"></i><i style="background:#FFC23D"></i></span><span class="tag red">כיוון ג</span><h3>Wayfinding</h3><span class="he">שילוט נמל תעופה</span><p>שפה גרפית של שילוט ולוחות טיסות, חדה ומותגית.</p><span class="go">לספר המותג והמסכים ←</span></a>
+  </div>
+</div></section>
+
+<!-- 16 DECISIONS -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Next steps</div>
+  <h2>ארבע החלטות שמאפשרות להתחיל</h2>
+  <div class="grid g2" style="margin-top:26px">
+    <div class="card"><span class="tag">DECISION 1</span><h3>היקף: B2C ו-B2B יחד או בשני שלבים?</h3><p>המלצתנו: B2C קודם, ופורטל הסוכנים מיד אחריו, כדי להוכיח ערך בלי לדחות את הפער מול המתחרים.</p></div>
+    <div class="card"><span class="tag">DECISION 2</span><h3>שותף Dynamics ושיתוף פעולה</h3><p>איש קשר טכני, Sandbox עם נתונים מציאותיים, ואישור שהאפיון מ-2019 עדיין משקף את המערכת.</p></div>
+    <div class="card"><span class="tag">DECISION 3</span><h3>מחירון ותנאי סוכנים</h3><p>מי מקבל מחירון, אילו הנחות, ואיך מאשרים סוכנות.</p></div>
+    <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה</h3><p>אישור OAG כספק הטיסות, ו-PoC של שבוע אחד שיאשר כיסוי, דיוק ועלות.</p></div>
+  </div>
+  <div class="rule"><b>הצעד הבא:</b> סדנת Discovery של יומיים עם צוות Dynamics, ובסופה מסמך אפיון טכני מפורט והצעת מחיר סופית.</div>
+  <p style="margin:14px 0 0"><a class="btn-big" href="design/index.html" target="_blank" rel="noopener">הצעות עיצוב: 3 כיוונים ←</a></p>
+  <p class="note" style="margin-top:12px;padding-bottom:70px">WeUnica · מצגת זו כוללת הדגמה מדומה. נתוני טיסה, מחירים ולוחות זמנים הם הצעה לדיון.</p>
+</div></section>
+
+</main>
+
+<div class="nav">
+  <button type="button" id="prev" aria-label="השקופית הקודמת">→ הקודם</button>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <button type="button" id="next" aria-label="השקופית הבאה">הבא ←</button>
+</div>
+
+<script>
+(function(){
+  /* ---------- deck ---------- */
+  var deck=document.getElementById('deck'),slides=[].slice.call(deck.querySelectorAll('.slide')),cur=0;
+  var cnt=document.getElementById('count'),prog=document.getElementById('prog');
+  function pad(n){return (n<10?'0':'')+n}
+  function upd(){
+    var w=deck.clientWidth||1;cur=Math.max(0,Math.min(slides.length-1,Math.round(Math.abs(deck.scrollLeft)/w)));
+    cnt.textContent=pad(cur+1)+' / '+pad(slides.length);prog.style.width=((cur+1)/slides.length*100)+'%';
+  }
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
+  deck.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.addEventListener('keydown',function(e){
+    var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+    if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(slides.length-1)}
+  });
+  upd();
+
+  /* ---------- gantt ---------- */
+  var rows=[['שלב 0 · Discovery',1,2,''],['שלב 1 · תשתית אינטגרציה',3,6,''],['שלב 2 · הזמנת B2C + תשתית B2B',7,12,''],['שלב 3 · אזור אישי + פורטל B2B',13,18,''],['שלב 4 · ייצוב, UAT והשקה',19,21,'']];
+  var g=document.getElementById('gantt'),h='<div></div>';
+  for(var w=1;w<=21;w++)h+='<div class="wk">'+w+'</div>';
+  rows.forEach(function(r){
+    h+='<div class="lbl">'+r[0]+'</div>';
+    // RTL grid: column 1 is label; week 1 should sit at the start (right)
+    h+='<div class="b '+r[3]+'" style="grid-column:'+(r[1]+1)+' / span '+(r[2]-r[1]+1)+'"></div>';
+  });
+  g.innerHTML=h;
+  // each bar needs its own row: place explicitly
+  [].slice.call(g.querySelectorAll('.b')).forEach(function(b,i){b.style.gridRow=String(i+2)});
+  [].slice.call(g.querySelectorAll('.lbl')).forEach(function(b,i){b.style.gridRow=String(i+2);b.style.gridColumn='1'});
+
+  /* ---------- demo ---------- */
+  var fab=document.getElementById('fab'),pop=document.getElementById('pop'),started=false;
+  var msgs=document.getElementById('msgs'),chips=document.getElementById('chips'),form=document.getElementById('form'),inp=document.getElementById('inp'),send=document.getElementById('send');
+  var evBox=document.getElementById('events'),evn=document.getElementById('evn'),evCount=0;
+  var FL={
+    LY315:{al:'El Al',o:'TLV',d:'LHR',on:'תל אביב',dn:'לונדון',t:'07:10',a:'11:05',term:'3',dir:'dep',st:'on',delay:0},
+    LY001:{al:'El Al',o:'TLV',d:'JFK',on:'תל אביב',dn:'ניו יורק',t:'23:45',a:'04:50',term:'3',dir:'dep',st:'on',delay:0},
+    LY323:{al:'El Al',o:'TLV',d:'CDG',on:'תל אביב',dn:'פריז',t:'06:30',a:'10:35',term:'3',dir:'dep',st:'on',delay:0},
+    BA165:{al:'British Airways',o:'LHR',d:'TLV',on:'לונדון',dn:'תל אביב',t:'14:05',a:'20:20',term:'3',dir:'arr',st:'late',delay:25},
+    LY008:{al:'El Al',o:'JFK',d:'TLV',on:'ניו יורק',dn:'תל אביב',t:'17:30',a:'11:10',term:'3',dir:'arr',st:'on',delay:0}
+  };
+  /* SMS demo endpoint: the deployed Cloudflare Worker URL. Empty = SMS step is skipped. */
+  var SMS_ENDPOINT='https://flowvip-sms.flowvip-demo.workers.dev/';
+  var S,busy;
+  function now(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+  function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
+  function add(el){msgs.appendChild(el);msgs.scrollTop=msgs.scrollHeight}
+  function bubble(cls,text){var m=document.createElement('div');m.className='m '+cls;m.textContent=text;add(m);return m}
+  function ev(entity,action,fields){
+    if(evCount===0)evBox.innerHTML='';evCount++;evn.textContent=evCount+' events';
+    var e=document.createElement('div');e.className='ev';
+    e.innerHTML='<div class="h"><span class="e"></span><span class="k"></span></div><div class="a"></div><div class="k f"></div>';
+    e.querySelector('.e').textContent=entity;e.querySelector('.k').textContent=now();
+    e.querySelector('.a').textContent=action;e.querySelector('.f').textContent=fields||'';
+    evBox.appendChild(e);evBox.scrollTop=evBox.scrollHeight;
+  }
+  function lock(v){busy=v;inp.disabled=v;send.disabled=v}
+  function botSay(items,cb){
+    lock(true);var i=0;
+    (function next(){
+      if(i>=items.length){lock(false);if(cb)cb();inp.focus({preventScroll:true});return}
+      var it=items[i++];var t=document.createElement('div');t.className='m bot typing';t.innerHTML='<i></i><i></i><i></i>';add(t);
+      setTimeout(function(){t.remove();
+        if(typeof it==='function'){it()}else{bubble('bot',it)}
+        setTimeout(next,260);
+      },650);
+    })();
+  }
+  function setChips(list){
+    chips.innerHTML='';
+    list.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c;b.onclick=function(){if(!busy)handle(c)};chips.appendChild(b)});msgs.scrollTop=msgs.scrollHeight;requestAnimationFrame(function(){msgs.scrollTop=msgs.scrollHeight});
+  }
+  function flightCard(f,code){
+    var c=document.createElement('div');c.className='fcard';
+    var late=f.delay>0;
+    c.innerHTML='<div class="sub"><span></span><span></span></div><div class="big"><span></span><span>→</span><span></span></div><div class="sub"><span></span><span></span></div><div class="st"></div>';
+    var sp=c.querySelectorAll('.sub span');
+    sp[0].textContent=code+' · '+f.al;sp[1].textContent=tomorrow()+' · '+(f.dir==='dep'?'DEPARTURE':'ARRIVAL');
+    var bg=c.querySelectorAll('.big span');bg[0].textContent=f.o;bg[2].textContent=f.d;
+    sp[2].textContent='SCHEDULED '+(f.dir==='dep'?f.t:f.a);sp[3].textContent='TERMINAL '+f.term;
+    var st=c.querySelector('.st');st.className='st '+(late?'late':'ok');
+    st.textContent=late?('DELAYED +'+f.delay+' MIN'):'ON TIME';
+    add(c);
+  }
+  function timeShift(t,mins){var p=t.split(':');var x=(+p[0])*60+(+p[1])+mins;x=((x%1440)+1440)%1440;return pad(Math.floor(x/60))+':'+pad(x%60)}
+  function parseNum(s){
+    var m=s.match(/\d+/);if(m)return Math.min(+m[0],12);
+    var w={'אחד':1,'אחת':1,'יחיד':1,'שניים':2,'שנים':2,'שתיים':2,'זוג':2,'שלושה':3,'שלוש':3,'ארבעה':4,'ארבע':4,'חמישה':5,'חמש':5,'שישה':6,'שש':6};
+    for(var k in w){if(s.indexOf(k)>-1)return w[k]}
+    return 0;
+  }
+  function price(){
+    var f=S.f,per=f.dir==='dep'?95:85,lines=[];
+    lines.push(['VIP '+(f.dir==='dep'?'המראה':'נחיתה')+' × '+S.pax,per*S.pax]);
+    if(S.transfer)lines.push(['הסעה פרטית',60]);
+    if(S.lounge)lines.push(['טרקלין × '+S.pax,45*S.pax]);
+    var tot=0;lines.forEach(function(l){tot+=l[1]});return {lines:lines,total:tot};
+  }
+  function quoteCard(q){
+    var c=document.createElement('div');c.className='qcard';
+    q.lines.forEach(function(l){var r=document.createElement('div');r.className='l';var a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent='$'+l[1];b.dir='ltr';r.appendChild(a);r.appendChild(b);c.appendChild(r)});
+    var t=document.createElement('div');t.className='t';var a=document.createElement('span'),b=document.createElement('span');a.textContent='סה״כ (מחיר לדוגמה)';b.textContent='$'+q.total;b.dir='ltr';t.appendChild(a);t.appendChild(b);c.appendChild(t);add(c);
+  }
+  function start(){
+    S={step:0,f:null,code:'',pax:0,transfer:false,lounge:false,name:'',phone:''};
+    msgs.innerHTML='';chips.innerHTML='';evBox.innerHTML='<div class="empty">ברגע שהשיחה מתחילה, כל פעולה תופיע כאן כרשומה במערכת.</div>';evCount=0;evn.textContent='0 events';
+    botSay(['שלום, אני העוזר הדיגיטלי של Flow.','ספרו לי על הטיסה שלכם. מספר טיסה מספיק, את השאר אבדוק.'],function(){setChips(['LY315','BA165','LY001'])});
+  }
+  function handle(text){
+    text=(text||'').trim();if(!text||busy)return;bubble('me',text);inp.value='';chips.innerHTML='';
+    if(S.step===0){
+      var m=text.toUpperCase().replace(/[\s\-]/g,'').match(/([A-Z0-9]{2})(\d{1,4})/);
+      var code=m?m[1]+m[2]:'';
+      var f=FL[code];
+      if(!f){
+        botSay(['לא מצאתי את הטיסה הזו בנתוני ההדגמה. בגרסה האמיתית הייתי מבקש גם תאריך ויעד.','נסו אחת מהטיסות: LY315, LY001, LY323, BA165 או LY008.'],function(){setChips(['LY315','BA165','LY001'])});return;
+      }
+      S.f=f;S.code=code;S.step=1;
+      var arr=f.dir==='arr';
+      var meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);S.meet=meet;
+      botSay([
+        function(){ev('טיסה','שליפה מ-OAG ויצירת פריט טיסה','מספר טיסה: '+code+' · כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':''))},
+        function(){flightCard(f,code)},
+        (arr?'מצאתי את הטיסה. זו נחיתה בנתב״ג, אז אפגוש אתכם ביציאה מהמטוס.':'מצאתי את הטיסה. זו המראה מנתב״ג, אז אפגוש אתכם בכניסה לטרמינל.')+(f.delay?(' שימו לב שהטיסה מתעכבת ב-'+f.delay+' דקות. כבר עדכנתי את שעת המפגש.'):''),
+        function(){ev('מועד מפגש','חישוב לפי כללי העסק','טיסה: '+code+' · מועד מפגש: '+meet);bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
+      ],function(){setChips(['2','4','משפחה, חמישה'])});
+      return;
+    }
+    if(S.step===1){
+      var n=parseNum(text);
+      if(!n){botSay(['לא הצלחתי להבין את מספר הנוסעים. כמה אנשים נוסעים?'],function(){setChips(['1','2','3'])});return}
+      S.pax=n;S.step=2;
+      botSay([
+        function(){ev('זמינות','בדיקת מכסות ולוח שיבוצים','נוסעים: '+n+' · משמרת: פנויה')},
+        n+(n===1?' נוסע, מצוין.':' נוסעים, מצוין.')+' אפשר להוסיף הסעה פרטית אל הטרמינל או ממנו, וכניסה לטרקלין. מה מתאים לכם?'
+      ],function(){setChips(['הסעה','טרקלין','שניהם','בלי תוספות'])});
+      return;
+    }
+    if(S.step===2){
+      var t=text;S.transfer=/הסע|שניהם|נהג/.test(t);S.lounge=/טרקלין|לאונג|שניהם/.test(t);
+      if(/בלי|לא|אין/.test(t)&&!/הסע|טרקלין|שניהם/.test(t)){S.transfer=false;S.lounge=false}
+      S.step=3;var q=price();S.q=q;
+      var addons=[S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא';
+      botSay([
+        function(){ev('פעולת חישוב מחיר','מחירון + הנחות + שער חליפין','נוסעים: '+S.pax+' · תוספות: '+addons+' → סכום בדולר: $'+q.total)},
+        'הנה הצעת המחיר, כפי שחושבה במערכת:',
+        function(){quoteCard(q)},
+        'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
+      ],function(){setChips(['זיו גולן 0544224666'])});
+      return;
+    }
+    if(S.step===3){
+      var digits=text.replace(/\D/g,'');
+      var name=text.replace(/[\d\-+()]/g,'').trim();
+      if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666']);return}
+      S.name=name;S.phone=digits;S.step=4;
+      botSay([
+        function(){ev('לקוח','יצירה או זיהוי','שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx')},
+        function(){ev('פנייה','יצירה במעבר לתשלום','סטטוס: חדש · סכום בדולר: $'+S.q.total)},
+        'תודה '+name.split(' ')[0]+'. הכול מוכן, נשאר התשלום המאובטח.',
+        function(){var b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=function(){b.disabled=true;pay()};add(b)}
+      ]);
+      return;
+    }
+    if(S.step===5){botSay(['ההזמנה כבר אושרה. אפשר להתחיל שיחה חדשה בכפתור "התחל מחדש".'])}
+  }
+  function smsSend(){
+    if(!SMS_ENDPOINT){ev('SMS','לא פעיל בגרסה זו','שליחה אמיתית זמינה באתר המאוחסן בלבד');return}
+    var phone=S.phone,ref=S.ref,term=S.f.term,meet=S.meet,flight=S.code,name=S.name;
+    fetch(SMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,name:name,flight:flight,ref:ref,terminal:term,meet:meet})})
+      .then(function(r){return r.json().catch(function(){return {status:'UNAVAILABLE'}})})
+      .then(function(j){
+        ev('SMS',j.status==='SENT'?'נשלח':'לא נשלח','סטטוס: '+(j.status||'UNAVAILABLE'));
+        if(j.status==='SENT')bubble('bot','שלחתי אישור ב-SMS לטלפון שהזנתם.');
+        else if(j.status==='THROTTLED')bubble('bot','לא שלחתי SMS: הגעתם למגבלת ההדגמה להיום.');
+      })
+      .catch(function(){ev('SMS','לא נשלח','אין חיבור לשירות ה-SMS')});
+  }
+  function pay(){
+    S.step=5;lock(true);
+    ev('תשלום','PeleCard: העבר לתשלום → שולם','סכום בדולר: $'+S.q.total+' · מספר אישור התקבל');
+    S.ref='FL-'+Math.floor(10000+Math.random()*89999);
+    var lines=1+(S.transfer?1:0)+(S.lounge?1:0);
+    setTimeout(function(){ev('הזמנה','יצירה אחרי תשלום מאושר','מספר הזמנה: '+S.ref+' · שורות הזמנה: '+lines+' · טיסה: '+S.code)},700);
+    setTimeout(function(){ev('פנייה','סטטוס → מאושר','קושרה ללקוח ולהזמנה')},1400);
+    setTimeout(function(){ev('שיבוץ','יצירה אוטומטית (Stand By)','מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש')},2100);
+    setTimeout(function(){ev('SAP (SBO)','העברת נתוני התחשבנות','סטטוס: עודכן')},2800);
+    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי');smsSend()},3500);
+    setTimeout(function(){
+      lock(false);
+      botSay(['ההזמנה אושרה ואישור נשלח אליכם. נוצר שיבוץ, והדייל יוגדר לפני המפגש. אתם רואים את הסטטוס כאן, ישירות מהמערכת.',function(){
+        var t=document.createElement('div');t.className='track';
+        ['התקבלה','שולמה','שיבוץ נוצר','דייל בדרך','הושלם'].forEach(function(s,i){var x=document.createElement('span');x.textContent=s;if(i<3)x.className='on';t.appendChild(x)});add(t);
+      }]);
+    },4200);
+  }
+  form.addEventListener('submit',function(e){e.preventDefault();handle(inp.value)});
+  document.getElementById('reset').onclick=function(){start()};
+  fab.onclick=function(){pop.hidden=false;fab.hidden=true;if(!started){started=true;start()}else{inp.focus({preventScroll:true})}};
+  document.getElementById('close').onclick=function(){pop.hidden=true;fab.hidden=false};
+})();
+</script>
