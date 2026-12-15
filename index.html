@@ -326,7 +326,7 @@ td b{color:var(--text)}
   <p class="lead">היום האתר מציג את השירות. אנחנו מציעים שהאתר יהיה שכבת ההזמנה והשקיפות של הארגון, בלי מערכת חדשה שמתחרה במערכת הקיימת.</p>
   <div class="grid g3" style="margin-top:34px">
     <div class="card"><span class="tag">PRINCIPLE 1</span><h3>מקור אמת אחד</h3><p>Dynamics נשאר ה-System of Record. האתר קורא ממנו וכותב אליו. אין מסד נתונים מקביל שצריך לסנכרן ידנית.</p></div>
-    <div class="card"><span class="tag">PRINCIPLE 2</span><h3>אפס הקלדה כפולה</h3><p>ליד, איש קשר, הצעת מחיר והזמנה נוצרים אוטומטית מהשיחה באתר. הצוות מקבל הזמנה מוכנה לשיבוץ.</p></div>
+    <div class="card"><span class="tag">PRINCIPLE 2</span><h3>אפס הקלדה כפולה</h3><p>ליד, איש קשר, הצעת מחיר והזמנה נוצרים אוטומטית מההזמנה באתר. הצוות מקבל הזמנה מוכנה לשיבוץ.</p></div>
     <div class="card"><span class="tag">PRINCIPLE 3</span><h3>שקיפות ללקוח ולסוכן</h3><p>סטטוס הזמנה, שיבוץ סוכן שטח ושינוי בשעת הטיסה מגיעים מהמערכת ישירות למסך הלקוח.</p></div>
   </div>
 </div></section>
@@ -386,12 +386,12 @@ td b{color:var(--text)}
       <ul><li>דפי מידע ו-SEO</li><li>הזמנת VIP ללקוח פרטי</li><li>אזור אישי: הזמנות וסטטוס</li><li>פורטל סוכנים B2B</li></ul></div>
     <div class="arrow">⇄</div>
     <div class="box mid"><span class="tag">INTEGRATION LAYER</span><h3>שכבת האינטגרציה</h3>
-      <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>עוזר ההזמנה (LLM) עם סכמה קשיחה</li><li>חיבור ל-OAG (נתוני טיסות)</li><li>סליקה מאובטחת דרך PeleCard (Hosted Page או טוקן)</li></ul></div>
+      <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>חיבור ל-OAG (נתוני טיסות)</li><li>סליקה מאובטחת דרך PeleCard (Hosted Page או טוקן)</li></ul></div>
     <div class="arrow">⇄</div>
     <div class="box"><span class="tag red">DYNAMICS 365</span><h3>המערכת הקיימת</h3>
       <ul><li>פנייה, לקוח, גורם עסקי</li><li>הזמנה, שורות הזמנה, מוצר ומחירון</li><li>טיסה, שיבוץ, נקודת מפגש, דייל</li><li>תשלום (סליקה), שער חליפין ותהליכים אוטומטיים</li><li>סנכרון התחשבנות ל-SAP (SBO)</li></ul></div>
   </div>
-  <div class="rule">הדבר החדש בהצעה הזו: השכבה האמצעית כוללת עוזר הזמנה מבוסס LLM ונתוני טיסה חיים, מעבר למה שהוגדר בהצעה הקודמת.</div>
+  <div class="rule">השכבה האמצעית מחברת את האתר ואת פורטל הסוכנים ל-Dynamics, לנתוני טיסה חיים (OAG) ולסליקה, עם לוג וטיפול בשגיאות.</div>
 </div></section>
 
 <!-- SOLUTION PRINCIPLES -->
@@ -412,7 +412,7 @@ td b{color:var(--text)}
   <div class="kicker">Customer journey · B2C</div>
   <h2>כל צעד של הלקוח משאיר סימן ב-Dynamics</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מספר טיסה בשיחה. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: שליפה מ-OAG ויצירת פריט טיסה<br>מועד מפגש: חישוב לפי כללי העסק</div></div>
+    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מזין מספר טיסה באתר. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: שליפה מ-OAG ויצירת פריט טיסה<br>מועד מפגש: חישוב לפי כללי העסק</div></div>
     <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">זמינות: בדיקת מכסות ולוח שיבוצים<br>מוצרים: הסעה, טרקלין</div></div>
     <div class="step"><div class="n">3</div><div><h3>הצעת מחיר מיידית</h3><p>המחיר מחושב ב-Dynamics לפי המחירון וההנחות, לא באתר ולא במודל השפה.</p></div><div class="dyn">פעולת חישוב מחיר (חדשה)<br>סכום בדולר · שער חליפין · סכום בש״ח</div></div>
     <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון ותשלום מאובטח ב-PeleCard. ההזמנה נפתחת רק אחרי תשלום מאושר.</p></div><div class="dyn">לקוח: יצירה או זיהוי · פנייה: נפתחת במעבר לתשלום<br>תשלום: PeleCard בדולרים, מספר אישור</div></div>
@@ -424,9 +424,9 @@ td b{color:var(--text)}
 
 <!-- 8 DEMO -->
 <section class="slide"><div class="inner">
-  <div class="kicker">The AI concierge</div>
-  <h2>כפתור אחד באתר, ושיחה שמסתיימת בהזמנה</h2>
-  <p class="lead" style="margin-top:8px">כך זה ייראה באתר החדש. לחצו על הכפתור הצף בפינת האתר שלמטה, ונסו להזמין שירות. בצד מוצג מה נרשם ב-Dynamics בכל צעד, לפי הישויות שבאפיון.</p>
+  <div class="kicker">Optional · AI concierge</div>
+  <h2>אפשרות להמשך: הזמנה בשיחה</h2>
+  <p class="lead" style="margin-top:8px">הדגמה בלבד. עוזר הזמנה בשיחה אינו חלק מהתכולה של ההצעה, ומוצג כאן כאפשרות להרחבה בעתיד. לחצו על הכפתור הצף בפינת האתר שלמטה, ונסו להזמין שירות. בצד מוצג מה נרשם ב-Dynamics בכל צעד, לפי הישויות שבאפיון.</p>
   <p class="hint">← לחצו על הכפתור הצף באתר ההדגמה</p>
   <div class="demo">
     <div class="site" id="site">
@@ -449,7 +449,7 @@ td b{color:var(--text)}
       <div class="events" id="events"><div class="empty">ברגע שהשיחה מתחילה, כל פעולה תופיע כאן כרשומה במערכת.</div></div>
     </div>
   </div>
-  <p class="note">הדגמה מדומה: נתוני הטיסה והמחירים הם דוגמה. בגרסה האמיתית השיחה פועלת מול Dynamics ומול מקור נתוני טיסה. שמות הישויות והשדות לקוחים מאפיון Dynamics (גרסה 3, 2019) ויאומתו ב-Discovery.</p>
+  <p class="note">הדגמה מדומה: נתוני הטיסה והמחירים הם דוגמה. אם יוחלט לפתח את העוזר, השיחה תפעל מול Dynamics ומול מקור נתוני טיסה. שמות הישויות והשדות לקוחים מאפיון Dynamics (גרסה 3, 2019) ויאומתו ב-Discovery.</p>
 </div></section>
 
 <!-- SITE TREE -->
@@ -462,7 +462,7 @@ td b{color:var(--text)}
     <div class="branches">
       <div class="br"><span class="pill">מידע</span><h3>שירותים</h3><ul><li>VIP בהמראה</li><li>VIP בנחיתה</li><li>טרקלינים</li><li>הסעות יוקרה</li><li>מחירי פתיחה ("החל מ")</li></ul></div>
       <div class="br"><span class="pill">מידע</span><h3>מידע לנוסע</h3><ul><li>איך זה עובד</li><li>מדריך טרמינל 3 ונקודות מפגש</li><li>שאלות נפוצות</li><li>ביטולים ושינויים</li></ul></div>
-      <div class="br"><span class="pill d">הזמנה · מחובר Dynamics</span><h3>הזמנת שירות</h3><ul><li>עוזר ההזמנה (שיחה)</li><li>פרטי טיסה ונוסעים</li><li>הצעת מחיר</li><li>תשלום מאובטח</li><li>אישור הזמנה</li></ul></div>
+      <div class="br"><span class="pill d">הזמנה · מחובר Dynamics</span><h3>הזמנת שירות</h3><ul><li>פרטי טיסה ונוסעים</li><li>הצעת מחיר</li><li>תשלום מאובטח</li><li>אישור הזמנה</li></ul></div>
       <div class="br"><span class="pill d">אזור אישי · מחובר Dynamics</span><h3>החשבון שלי</h3><ul><li>ההזמנות שלי</li><li>סטטוס ושיבוץ סוכן</li><li>שוברים ומסמכים</li><li>פרטים אישיים</li></ul></div>
       <div class="br"><span class="pill b">B2B · מחובר Dynamics</span><h3>לסוכני נסיעות</h3><ul><li>הרשמת סוכנות</li><li>מחירון סוכן</li><li>הזמנה חדשה (כולל קבוצות)</li><li>הזמנות וסטטוס</li><li>חשבון ומשתמשי הסוכנות</li></ul></div>
       <div class="br"><span class="pill">מידע</span><h3>אודות ויצירת קשר</h3><ul><li>על Flow ועל QAS</li><li>צור קשר: טופס, WhatsApp, *2350</li><li>הצהרת נגישות</li><li>תנאי שימוש ופרטיות</li></ul></div>
@@ -486,7 +486,7 @@ td b{color:var(--text)}
     <tr><td><b>לוח טיסות עתידי של רשות שדות התעופה</b></td><td>לוחות טיסות בנתב״ג מעבר ל-24 שעות</td><td>מקור משלים, בכפוף לבדיקת זמינות ותנאי שימוש</td></tr>
   </table></div>
   <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מהשיחה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את OAG. התשובה מנורמלת ונשמרת על הפנייה וההזמנה. ה-LLM אף פעם לא "יודע" טיסה בעצמו.</p></div>
+    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מטופס ההזמנה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את OAG. התשובה מנורמלת ונשמרת על הפנייה וההזמנה.</p></div>
     <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי טיסות עתידיות בנתב״ג, דיוק שעות, זמן תגובה ועלות לשאילתה, והתאמה לישות הטיסה הקיימת. אם OAG לא עומד בדרישות, עוברים לחלופה.</p></div>
   </div>
 </div></section>
@@ -495,7 +495,7 @@ td b{color:var(--text)}
 <section class="slide"><div class="inner">
   <div class="kicker">B2B · travel agents</div>
   <h2>פורטל לסוכנים: אותו Dynamics, תהליך אחר</h2>
-  <p class="lead">סוכן לא מחפש שיחה. הוא רוצה מחירון, הזמנה לקבוצה, סטטוס ומסמכים. הכול על רשומת הגורם העסקי שלו ב-Dynamics.</p>
+  <p class="lead">סוכן לא עובר את תהליך הלקוח הפרטי. הוא רוצה מחירון, הזמנה לקבוצה, סטטוס ומסמכים. הכול על רשומת הגורם העסקי שלו ב-Dynamics.</p>
   <div class="steps">
     <div class="step"><div class="n">1</div><div><h3>הרשמה ואישור</h3><p>הסוכנות נרשמת באתר. מנהל ב-Flow מאשר, ונפתחת לה רשומה ב-Dynamics.</p></div><div class="dyn">פנייה: סוג=עסקי<br>גורם עסקי: סוג=סוכן נסיעות, ח.פ</div></div>
     <div class="step"><div class="n">2</div><div><h3>מחירון סוכן</h3><p>מחירים ותנאים לפי הסכם הסוכנות, בלי שיעלו לדף ציבורי.</p></div><div class="dyn">גורם עסקי ← מחירון<br>תאריכי תוקף ורשימת הנחות</div></div>
@@ -549,7 +549,7 @@ HIDDEN-START
   <h2>רעיונות שמעבר לאתר רגיל</h2>
   <div class="grid g4" style="margin-top:26px">
     <div class="card"><span class="tag blue">BASE</span><h3>מעקב טיסה אוטומטי</h3><p>ב-Dynamics כבר קיים דגל "השתנה מועד טיסה". האתר מציג אותו ללקוח ולסוכן.</p></div>
-    <div class="card"><span class="tag blue">BASE</span><h3>הצעת מחיר מיידית</h3><p>הצעה בתוך השיחה, מחושבת ב-Dynamics לפי המחירון.</p></div>
+    <div class="card"><span class="tag blue">BASE</span><h3>הצעת מחיר מיידית</h3><p>הצעה באתר, מחושבת ב-Dynamics לפי המחירון.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>הודעות ב-WhatsApp</h3><p>אישור, פרטי המפגש ועדכונים באותו ערוץ שהלקוחות משתמשים בו כבר.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>כרטיס דיגיטלי עם QR</h3><p>הסוכן בשטח סורק ומאשר פגישה. מצב המפגש "הושלם" נכתב ל-Dynamics.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>הצעה חכמה לתוספות</h3><p>טיסה לילית? הצעת הסעה. קבוצה? הצעת טרקלין. נקבע בכללי עסק.</p></div>
@@ -559,25 +559,6 @@ HIDDEN-START
   </div>
 </div></section>
 HIDDEN-END -->
-
-<!-- 13 AI GUARDRAILS & RISKS -->
-<section class="slide"><div class="inner">
-  <div class="kicker">Trust & risk</div>
-  <h2>עוזר שמדבר חופשי, מערכת שלא מנחשת</h2>
-  <p class="lead">מודל שפה שולט בשיחה בלבד. כל מה שנוגע בכסף, בזמנים ובנתונים עובר דרך מערכות שלנו.</p>
-  <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>המודל אוסף, המערכת מחליטה</h3><p>העוזר ממלא סכמה קשיחה: טיסה, נוסעים, תוספות, פרטי קשר. השרת מאמת כל שדה לפני כתיבה ל-Dynamics.</p></div>
-    <div class="card"><h3>מחיר רק מ-Dynamics</h3><p>המודל לא מציין מחיר. הוא מציג את מה שחושב ב-Dynamics לפי המחירון.</p></div>
-    <div class="card"><h3>העברה לנציג אנושי</h3><p>בקשה חריגה, תסכול או חוסר ודאות עוברים לנציג, עם תמלול השיחה על הפנייה.</p></div>
-  </div>
-  <div class="tbl"><table>
-    <tr><th style="width:30%">סיכון</th><th>טיפול</th></tr>
-    <tr><td><b>פרטיות ונתוני נוסעים</b></td><td>שליחה למודל של שדות הכרחיים בלבד, הסכמה לתנאים בתחילת השיחה, ללא פרטי תשלום בשיחה</td></tr>
-    <tr><td><b>נפילה של שירות חיצוני</b></td><td>Circuit breaker, ירידה שקטה לטופס רגיל ופנייה ב-Dynamics</td></tr>
-    <tr><td><b>שינויי סכמה ב-Dynamics</b></td><td>האפיון שבידינו הוא מ-2019 (גרסה 3). שלב Discovery יאמת אותו מול המערכת החיה, עם סביבת Sandbox ושותף Dynamics מלווה</td></tr>
-    <tr><td><b>עלות שימוש חיצוני</b></td><td>עלויות מודל שפה, נתוני טיסה, SMS ו-WhatsApp הן על חשבון Flow, ונמדדות מהשבוע הראשון</td></tr>
-  </table></div>
-</div></section>
 
 <!-- POC AND RESPONSIBILITY -->
 <section class="slide"><div class="inner">
@@ -608,12 +589,12 @@ HIDDEN-END -->
 <section class="slide"><div class="inner">
   <div class="kicker">Work plan · proposal for discussion</div>
   <h2>כ-21 שבועות מחתימה לעלייה לאוויר</h2>
-  <p class="lead">עד 4 חודשים (כ-18 שבועות) להקמה לפי ההצעה המסחרית, ועוד כ-3 שבועות לעוזר ההזמנה המבוסס LLM.</p>
+  <p class="lead">עד 4 חודשים (כ-18 שבועות) להקמה לפי ההצעה המסחרית.</p>
   <div class="gw"><div class="gantt" id="gantt"></div></div>
   <div class="ms">
     <span>חוזה והתחלה<b>W1</b></span><span>תשתית אינטגרציה מוכחת<b>W6</b></span><span>הזמנה B2C מקצה לקצה ב-Staging<b>W12</b></span><span>כל הפונקציונליות ב-Staging<b>W18</b></span><span>Go-Live<b>W21</b></span>
   </div>
-  <p class="note">ההצעה המסחרית (₪320,000 + מע״מ, עד 4 חודשים להקמה) מפורטת בשקפים הבאים. עוזר ההזמנה (LLM) אינו מופיע בתכולה שבהצעה ויתומחר בנפרד. הלוח מבוסס על זמינות שותף Dynamics ו-Sandbox.</p>
+  <p class="note">ההצעה המסחרית (₪320,000 + מע״מ, עד 4 חודשים להקמה) מפורטת בשקפים הבאים. הלוח מבוסס על זמינות שותף Dynamics ו-Sandbox.</p>
 </div></section>
 
 <!-- COMMERCIAL -->
@@ -649,7 +630,7 @@ HIDDEN-END -->
   <p class="lead">דוגמא לספר מותג כאשר אנחנו בונים את העיצוב - מצורף מטה שלוש דוגמאות, כל אחת עם ספר מותג, טיפוגרפיה, רכיבים ומסכי דסקטופ ומובייל.</p>
   <div class="grid g3" style="margin-top:26px">
     <a class="card dl" href="design/index.html#quiet-luxury" target="_blank" rel="noopener"><span class="sw"><i style="background:#F6F3EE"></i><i style="background:#0A1E47"></i><i style="background:#C4060D"></i></span><span class="tag">כיוון א</span><h3>Quiet Luxury</h3><span class="he">יוקרה שקטה</span><p>מגזין נסיעות: צילום גדול, כותרות סריף ומעט מאוד אלמנטים.</p><span class="go">לספר המותג והמסכים ←</span></a>
-    <a class="card dl" href="design/index.html#live-product" target="_blank" rel="noopener"><span class="sw"><i style="background:#07112B"></i><i style="background:#1F47A8"></i><i style="background:#8FB0FF"></i></span><span class="tag blue">כיוון ב</span><h3>Live Product</h3><span class="he">מוצר חי</span><p>ההזמנה כמוצר חי: עוזר ההזמנה כבר בדף הבית.</p><span class="go">לספר המותג והמסכים ←</span></a>
+    <a class="card dl" href="design/index.html#live-product" target="_blank" rel="noopener"><span class="sw"><i style="background:#07112B"></i><i style="background:#1F47A8"></i><i style="background:#8FB0FF"></i></span><span class="tag blue">כיוון ב</span><h3>Live Product</h3><span class="he">מוצר חי</span><p>ההזמנה כמוצר חי: הזמנה מהירה כבר בדף הבית.</p><span class="go">לספר המותג והמסכים ←</span></a>
     <a class="card dl" href="design/index.html#wayfinding" target="_blank" rel="noopener"><span class="sw"><i style="background:#0A1E47"></i><i style="background:#D7141B"></i><i style="background:#FFC23D"></i></span><span class="tag red">כיוון ג</span><h3>Wayfinding</h3><span class="he">שילוט נמל תעופה</span><p>שפה גרפית של שילוט ולוחות טיסות, חדה ומותגית.</p><span class="go">לספר המותג והמסכים ←</span></a>
   </div>
 </div></section>
@@ -659,10 +640,10 @@ HIDDEN-END -->
   <div class="kicker">Next steps</div>
   <h2>ארבע החלטות שמאפשרות להתחיל</h2>
   <div class="grid g2" style="margin-top:26px">
-    <div class="card"><span class="tag">DECISION 1</span><h3>היקף: B2C ו-B2B יחד או בשני שלבים?</h3><p>המלצתנו: B2C עם העוזר קודם, ופורטל הסוכנים מיד אחריו, כדי להוכיח ערך בלי לדחות את הפער מול המתחרים.</p></div>
+    <div class="card"><span class="tag">DECISION 1</span><h3>היקף: B2C ו-B2B יחד או בשני שלבים?</h3><p>המלצתנו: B2C קודם, ופורטל הסוכנים מיד אחריו, כדי להוכיח ערך בלי לדחות את הפער מול המתחרים.</p></div>
     <div class="card"><span class="tag">DECISION 2</span><h3>שותף Dynamics ושיתוף פעולה</h3><p>איש קשר טכני, Sandbox עם נתונים מציאותיים, ואישור שהאפיון מ-2019 עדיין משקף את המערכת.</p></div>
     <div class="card"><span class="tag">DECISION 3</span><h3>מחירון ותנאי סוכנים</h3><p>מי מקבל מחירון, אילו הנחות, ואיך מאשרים סוכנות.</p></div>
-    <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה ועוזר השפה</h3><p>אישור OAG כספק הטיסות, ו-PoC של שבוע אחד שיאשר כיסוי, דיוק ועלות.</p></div>
+    <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה</h3><p>אישור OAG כספק הטיסות, ו-PoC של שבוע אחד שיאשר כיסוי, דיוק ועלות.</p></div>
   </div>
   <div class="rule"><b>הצעד הבא:</b> סדנת Discovery של יומיים עם צוות Dynamics, ובסופה מסמך אפיון טכני מפורט והצעת מחיר סופית.</div>
   <p style="margin:14px 0 0"><a class="btn-big" href="design/index.html" target="_blank" rel="noopener">הצעות עיצוב: 3 כיוונים ←</a></p>
@@ -700,7 +681,7 @@ HIDDEN-END -->
   upd();
 
   /* ---------- gantt ---------- */
-  var rows=[['שלב 0 · Discovery',1,2,''],['שלב 1 · תשתית אינטגרציה',3,6,''],['שלב 2 · הזמנת B2C + תשתית B2B',7,12,''],['עוזר הזמנה (LLM) + נתוני טיסה',8,14,'x'],['שלב 3 · אזור אישי + פורטל B2B',13,18,''],['שלב 4 · ייצוב, UAT והשקה',19,21,'']];
+  var rows=[['שלב 0 · Discovery',1,2,''],['שלב 1 · תשתית אינטגרציה',3,6,''],['שלב 2 · הזמנת B2C + תשתית B2B',7,12,''],['שלב 3 · אזור אישי + פורטל B2B',13,18,''],['שלב 4 · ייצוב, UAT והשקה',19,21,'']];
   var g=document.getElementById('gantt'),h='<div></div>';
   for(var w=1;w<=21;w++)h+='<div class="wk">'+w+'</div>';
   rows.forEach(function(r){
