@@ -90,7 +90,7 @@ td b{color:var(--text)}
 .step{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
 @media(max-width:760px){.step{grid-template-columns:36px minmax(0,1fr)}.step .dyn{grid-column:1/-1}}
 .step .n{font-family:var(--f-mono);color:var(--red);font-size:1.2rem;font-weight:600}
-.step .dyn{font-family:var(--f-mono);font-size:.8rem;color:var(--amber);direction:ltr;text-align:left;background:var(--dark);border-radius:6px;padding:8px 10px;overflow-x:auto}
+.step .dyn{font-family:var(--f-body);font-size:.82rem;line-height:1.5;color:var(--amber);direction:rtl;text-align:right;background:var(--dark);border-radius:6px;padding:8px 10px;overflow-x:auto}
 .step p{color:var(--mute);font-size:.95rem}
 
 /* demo */
@@ -125,7 +125,7 @@ td b{color:var(--text)}
 .pay{align-self:flex-start;padding:9px 18px}
 .send:disabled,.inrow input:disabled{opacity:.5;cursor:not-allowed}
 .events{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
-.ev{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:var(--f-mono);font-size:.76rem;direction:ltr;text-align:left;animation:in .35s ease}
+.ev{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:var(--f-body);font-size:.8rem;line-height:1.5;direction:rtl;text-align:right;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ev .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}
 .ev .e{color:var(--amber);font-weight:600}
@@ -315,7 +315,7 @@ td b{color:var(--text)}
       <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>עוזר ההזמנה (LLM) עם סכמה קשיחה</li><li>חיבור לשירות נתוני טיסות</li><li>סליקה דרך PeleCard</li></ul></div>
     <div class="arrow">⇄</div>
     <div class="box"><span class="tag red">DYNAMICS 365</span><h3>המערכת הקיימת</h3>
-      <ul><li>Lead, Contact, Account</li><li>Opportunity ו-Quote (qas_CalculateQuote)</li><li>Order וסטטוס שיבוץ</li><li>מחירונים, כללי עסק ו-workflows</li></ul></div>
+      <ul><li>פנייה, לקוח, גורם עסקי</li><li>הזמנה, שורות הזמנה, מוצר ומחירון</li><li>טיסה, שיבוץ, נקודת מפגש, דייל</li><li>תשלום (סליקה), שער חליפין ותהליכים אוטומטיים</li></ul></div>
   </div>
   <div class="rule">הדבר החדש בהצעה הזו: השכבה האמצעית כוללת עוזר הזמנה מבוסס LLM ונתוני טיסה חיים, מעבר למה שהוגדר בהצעה הקודמת.</div>
 </div></section>
@@ -325,20 +325,21 @@ td b{color:var(--text)}
   <div class="kicker">Customer journey · B2C</div>
   <h2>כל צעד של הלקוח משאיר סימן ב-Dynamics</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מספר טיסה בשיחה. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">Lead.create<br>source=web, flight=LY315</div></div>
-    <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">Opportunity.update<br>pax=2, addons=[transfer]</div></div>
-    <div class="step"><div class="n">3</div><div><h3>הצעת מחיר מיידית</h3><p>המחיר מחושב ב-Dynamics לפי המחירון, לא באתר ולא במודל השפה.</p></div><div class="dyn">Quote.create<br>qas_CalculateQuote(...)</div></div>
-    <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון, תשלום מאובטח ב-PeleCard.</p></div><div class="dyn">Contact.upsert<br>Order.create (paid)</div></div>
-    <div class="step"><div class="n">5</div><div><h3>שיבוץ וליווי</h3><p>הצוות משבץ סוכן שטח. הלקוח רואה את השיבוץ.</p></div><div class="dyn">Task.assign → status=Assigned<br>webhook → site</div></div>
-    <div class="step"><div class="n">6</div><div><h3>שינויים בטיסה</h3><p>עיכוב מזיז את שעת המפגש אוטומטית ומעדכן את הלקוח והסוכן.</p></div><div class="dyn">Order.meetTime update<br>notify(customer, agent)</div></div>
+    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מספר טיסה בשיחה. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: איתור לפי מספר ותאריך<br>פנייה: יצירה (סוג=פרטי)</div></div>
+    <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">פנייה: עדכון, מספר נוסעים<br>מוצרים: הסעה, טרקלין</div></div>
+    <div class="step"><div class="n">3</div><div><h3>הצעת מחיר מיידית</h3><p>המחיר מחושב ב-Dynamics לפי המחירון וההנחות, לא באתר ולא במודל השפה.</p></div><div class="dyn">פעולת חישוב מחיר (חדשה)<br>סכום בדולר · שער חליפין · סכום בש״ח</div></div>
+    <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון, תשלום מאובטח ב-PeleCard.</p></div><div class="dyn">לקוח: יצירה או זיהוי לפי טלפון<br>תשלום: העבר לתשלום → שולם</div></div>
+    <div class="step"><div class="n">5</div><div><h3>שיבוץ וליווי</h3><p>נוצר שיבוץ, והאחמ״ש מגדיר דייל. הלקוח רואה את הסטטוס.</p></div><div class="dyn">שיבוץ: יצירה אוטומטית<br>מצב מפגש: מוקצה → מתבצע → הושלם</div></div>
+    <div class="step"><div class="n">6</div><div><h3>שינויים בטיסה</h3><p>עיכוב מזיז את שעת המפגש ומעדכן את הלקוח והצוות.</p></div><div class="dyn">טיסה: זמן עדכני השתנה<br>הזמנה ושיבוץ: דגל "השתנה מועד טיסה"</div></div>
   </div>
+  <p class="note">שמות הישויות והשדות לקוחים ממסמך האפיון של Dynamics (Biz Aid, גרסה 3, אפריל 2019). הם יאומתו מול המערכת החיה בשלב Discovery. פעולת חישוב המחיר היא רכיב חדש שיתווסף.</p>
 </div></section>
 
 <!-- 8 DEMO -->
 <section class="slide"><div class="inner">
   <div class="kicker">The AI concierge</div>
   <h2>כפתור אחד באתר, ושיחה שמסתיימת בהזמנה</h2>
-  <p class="lead" style="margin-top:8px">כך זה ייראה באתר החדש. לחצו על הכפתור הצף בפינת האתר שלמטה, ונסו להזמין שירות. בצד מוצג מה נרשם ב-Dynamics בכל צעד.</p>
+  <p class="lead" style="margin-top:8px">כך זה ייראה באתר החדש. לחצו על הכפתור הצף בפינת האתר שלמטה, ונסו להזמין שירות. בצד מוצג מה נרשם ב-Dynamics בכל צעד, לפי הישויות שבאפיון.</p>
   <p class="hint">← לחצו על הכפתור הצף באתר ההדגמה</p>
   <div class="demo">
     <div class="site" id="site">
@@ -361,7 +362,7 @@ td b{color:var(--text)}
       <div class="events" id="events"><div class="empty">ברגע שהשיחה מתחילה, כל פעולה תופיע כאן כרשומה במערכת.</div></div>
     </div>
   </div>
-  <p class="note">הדגמה מדומה: נתוני הטיסה והמחירים הם דוגמה. בגרסה האמיתית השיחה פועלת מול ספק נתוני טיסה ומול Dynamics.</p>
+  <p class="note">הדגמה מדומה: נתוני הטיסה והמחירים הם דוגמה. בגרסה האמיתית השיחה פועלת מול Dynamics ומול מקור נתוני טיסה. שמות הישויות והשדות לקוחים מאפיון Dynamics (גרסה 3, 2019) ויאומתו ב-Discovery.</p>
 </div></section>
 
 <!-- SITE TREE -->
@@ -387,17 +388,18 @@ td b{color:var(--text)}
 <section class="slide"><div class="inner">
   <div class="kicker">Flight data</div>
   <h2>מספר טיסה אחד מחליף חמש שאלות</h2>
-  <p class="lead">מהמספר והתאריך אפשר לדעת שדה מוצא ויעד, כיוון השירות, שעות מתוכננות ובפועל, טרמינל ולעיתים שער. כך הלקוח לא ממלא, והצוות לא מנחש.</p>
+  <p class="lead">מהמספר והתאריך אפשר לדעת שדה מוצא ויעד, כיוון השירות, שעות מתוכננות ובפועל וטרמינל. כך הלקוח לא ממלא, והצוות לא מנחש. חלק מזה כבר קיים ב-Dynamics.</p>
   <div class="tbl"><table>
-    <tr><th style="width:22%">ספק נתונים</th><th>מה הוא נותן</th><th style="width:30%">הערכה ראשונית</th></tr>
-    <tr><td><b>AeroDataBox</b></td><td>סטטוס טיסה לפי מספר ותאריך, לוחות המראות ונחיתות לפי שדה, שעות מקומיות</td><td>מועמד ראשי: API ישיר, תמחור מתון. נדרש לוודא כיסוי טרמינל ושער בנתב״ג</td></tr>
+    <tr><th style="width:22%">מקור נתונים</th><th>מה הוא נותן</th><th style="width:30%">הערכה ראשונית</th></tr>
+    <tr><td><b>ישות "טיסה" ב-Dynamics (קיים)</b></td><td>קובץ מרשות שדות התעופה נקלט ב-FTP כל 2 דקות: מספר טיסה, חברה, כיוון, טרמינל, שעה עדכנית, סטטוס. כולל דגל "השתנה מועד טיסה" והזזת שעת המפגש</td><td>מקור ראשי לטיסות של 24 השעות הקרובות. אין צורך בספק חדש עבורן</td></tr>
+    <tr><td><b>AeroDataBox</b></td><td>סטטוס טיסה לפי מספר ותאריך, לוחות המראות ונחיתות לפי שדה, שעות מקומיות</td><td>מועמד ללוח טיסות עתידי: API ישיר, תמחור מתון. נדרש לוודא כיסוי טרמינל בנתב״ג</td></tr>
     <tr><td><b>FlightAware AeroAPI</b></td><td>נתוני טיסה ומעקב, ברמות מנוי</td><td>עומק גבוה ואמינות ארגונית, עלות גבוהה יותר</td></tr>
     <tr><td><b>Aviationstack</b></td><td>סטטוס טיסות בזמן אמת, שכבת חינם</td><td>מתאים ל-PoC. עומק הנתונים בנתב״ג לבדיקה</td></tr>
-    <tr><td><b>נתונים פתוחים של רשות שדות התעופה</b></td><td>לוחות טיסות בנתב״ג</td><td>מקור משלים לאימות, בכפוף לבדיקת זמינות ותנאי שימוש</td></tr>
+    <tr><td><b>לוח טיסות עתידי של רשות שדות התעופה</b></td><td>לוחות טיסות בנתב״ג מעבר ל-24 שעות</td><td>מקור משלים, בכפוף לבדיקת זמינות ותנאי שימוש</td></tr>
   </table></div>
   <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מהשיחה, שכבת האינטגרציה שואלת את הספק, מנרמלת את התשובה לשדות קבועים ושומרת אותם על ה-Lead וה-Order. ה-LLM אף פעם לא "יודע" טיסה בעצמו.</p></div>
-    <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי בנתב״ג, דיוק שעות ועיכובים, זמינות שער וטרמינל, זמן תגובה ועלות לשאילתה. ההחלטה על הספק מתקבלת לפי התוצאות.</p></div>
+    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מהשיחה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את ספק הלוחות. התשובה מנורמלת ונשמרת על הפנייה וההזמנה. ה-LLM אף פעם לא "יודע" טיסה בעצמו.</p></div>
+    <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי טיסות עתידיות בנתב״ג, דיוק שעות, זמן תגובה ועלות לשאילתה, והתאמה לישות הטיסה הקיימת. ההחלטה על הספק מתקבלת לפי התוצאות.</p></div>
   </div>
 </div></section>
 
@@ -405,13 +407,13 @@ td b{color:var(--text)}
 <section class="slide"><div class="inner">
   <div class="kicker">B2B · travel agents</div>
   <h2>פורטל לסוכנים: אותו Dynamics, תהליך אחר</h2>
-  <p class="lead">סוכן לא מחפש שיחה. הוא רוצה מחירון, הזמנה לקבוצה, סטטוס ומסמכים. הכול על חשבון הסוכנות שלו ב-Dynamics.</p>
+  <p class="lead">סוכן לא מחפש שיחה. הוא רוצה מחירון, הזמנה לקבוצה, סטטוס ומסמכים. הכול על רשומת הגורם העסקי שלו ב-Dynamics.</p>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>הרשמה ואישור</h3><p>הסוכנות נרשמת באתר. מנהל ב-Flow מאשר ב-Dynamics והגישה נפתחת.</p></div><div class="dyn">Account.create (type=Agency)<br>approval workflow</div></div>
-    <div class="step"><div class="n">2</div><div><h3>מחירון סוכן</h3><p>מחירים ותנאים לפי הסכם הסוכנות, בלי שיעלו לדף ציבורי.</p></div><div class="dyn">PriceList by Account</div></div>
-    <div class="step"><div class="n">3</div><div><h3>חבילה ללקוחות הסוכן</h3><p>טיסה, מספר נוסעים, שמות ותוספות בהזמנה אחת, כולל קבוצות.</p></div><div class="dyn">Order + OrderLines (multi pax)</div></div>
-    <div class="step"><div class="n">4</div><div><h3>מעקב ומסמכים</h3><p>רשימת הזמנות, סטטוס, שוברים לנוסעים ושינויים.</p></div><div class="dyn">Order.status → portal</div></div>
-    <div class="step"><div class="n">5</div><div><h3>יתרה וחיוב</h3><p>הזמנה בחשבון הסוכנות או בתשלום מיידי, לפי ההסכם.</p></div><div class="dyn">Invoice / Payment terms</div></div>
+    <div class="step"><div class="n">1</div><div><h3>הרשמה ואישור</h3><p>הסוכנות נרשמת באתר. מנהל ב-Flow מאשר, ונפתחת לה רשומה ב-Dynamics.</p></div><div class="dyn">פנייה: סוג=עסקי<br>גורם עסקי: סוג=סוכן נסיעות, ח.פ</div></div>
+    <div class="step"><div class="n">2</div><div><h3>מחירון סוכן</h3><p>מחירים ותנאים לפי הסכם הסוכנות, בלי שיעלו לדף ציבורי.</p></div><div class="dyn">גורם עסקי ← מחירון<br>תאריכי תוקף ורשימת הנחות</div></div>
+    <div class="step"><div class="n">3</div><div><h3>חבילה ללקוחות הסוכן</h3><p>טיסה, מספר נוסעים, שמות ותוספות בהזמנה אחת, כולל קבוצות.</p></div><div class="dyn">הזמנה: גורם מפנה=הסוכנות<br>שורות הזמנה, מספר נוסעים</div></div>
+    <div class="step"><div class="n">4</div><div><h3>מעקב ומסמכים</h3><p>רשימת הזמנות, סטטוס, שוברים לנוסעים ושינויים.</p></div><div class="dyn">הזמנה: סטטוס<br>שיבוץ: מצב מפגש → פורטל</div></div>
+    <div class="step"><div class="n">5</div><div><h3>יתרה וחיוב</h3><p>ללא חיוב של לקוח הקצה. הסוכנות מחויבת בסוף החודש דרך הנהלת החשבונות.</p></div><div class="dyn">הזמנה עסקית: ללא חיוב לקוח קצה<br>חיוב חודשי לגורם העסקי (SBO)</div></div>
   </div>
 </div></section>
 
@@ -421,11 +423,12 @@ td b{color:var(--text)}
   <h2>מה שהצוות רואה במערכת, הלקוח רואה באתר</h2>
   <div class="tbl"><table>
     <tr><th style="width:24%">ב-Dynamics</th><th style="width:34%">באתר ללקוח</th><th>באתר לסוכן</th></tr>
-    <tr><td><b>Lead</b></td><td>"קיבלנו את פנייתך"</td><td>בקשת הצעה לקבוצה</td></tr>
-    <tr><td><b>Quote</b></td><td>הצעת מחיר עם תוקף ולינק לתשלום</td><td>הצעה לפי המחירון של הסוכנות</td></tr>
-    <tr><td><b>Order</b></td><td>הזמנה, פרטי טיסה, שוברים</td><td>רשימת הזמנות לפי נוסע ותאריך</td></tr>
-    <tr><td><b>Task / שיבוץ</b></td><td>שם סוכן השטח ונקודת המפגש</td><td>אישור שיבוץ</td></tr>
-    <tr><td><b>Case</b></td><td>פנייה לשירות עם מעקב</td><td>פנייה לגבי הזמנה</td></tr>
+    <tr><td><b>פנייה</b></td><td>"קיבלנו את פנייתך" וסטטוס הטיפול</td><td>בקשת הצעה לקבוצה</td></tr>
+    <tr><td><b>מחירון והנחות</b></td><td>מחיר בדולר ובש״ח לפי שער חליפין</td><td>מחירון והנחות של הסוכנות</td></tr>
+    <tr><td><b>הזמנה</b></td><td>סטטוס ההזמנה, פרטי טיסה ואישורים</td><td>רשימת הזמנות לפי טיסה ותאריך</td></tr>
+    <tr><td><b>תשלום</b></td><td>אישור תשלום ומספר אישור</td><td>חיוב חודשי לסוכנות</td></tr>
+    <tr><td><b>שיבוץ ונקודת מפגש</b></td><td>הדייל ונקודת המפגש</td><td>אישור שיבוץ</td></tr>
+    <tr><td><b>טיסה</b></td><td>שינויי זמן ועיכובים</td><td>שינויי זמן ועיכובים</td></tr>
   </table></div>
   <div class="grid g2" style="margin-top:22px">
     <div class="card"><h3>עקרון הסנכרון</h3><p>קריאות חיות עבור נתונים שמשתנים (סטטוס, שעת טיסה), Cache לנתונים יציבים (מחירונים, תיאורי שירות), webhooks מ-Dynamics כשיש שינוי, ו-job מתוזמן שמתאים פערים.</p></div>
@@ -438,14 +441,14 @@ td b{color:var(--text)}
   <div class="kicker">Ideas for improvement</div>
   <h2>רעיונות שמעבר לאתר רגיל</h2>
   <div class="grid g4" style="margin-top:26px">
-    <div class="card"><span class="tag blue">BASE</span><h3>מעקב טיסה אוטומטי</h3><p>עיכוב מזיז את שעת המפגש ומעדכן לקוח וסוכן.</p></div>
-    <div class="card"><span class="tag blue">BASE</span><h3>הצעת מחיר מיידית</h3><p>הצעה בתוך השיחה, מחושבת ב-Dynamics.</p></div>
+    <div class="card"><span class="tag blue">BASE</span><h3>מעקב טיסה אוטומטי</h3><p>ב-Dynamics כבר קיים דגל "השתנה מועד טיסה". האתר מציג אותו ללקוח ולסוכן.</p></div>
+    <div class="card"><span class="tag blue">BASE</span><h3>הצעת מחיר מיידית</h3><p>הצעה בתוך השיחה, מחושבת ב-Dynamics לפי המחירון.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>הודעות ב-WhatsApp</h3><p>אישור, פרטי המפגש ועדכונים באותו ערוץ שהלקוחות משתמשים בו כבר.</p></div>
-    <div class="card"><span class="tag">PHASE 2</span><h3>כרטיס דיגיטלי עם QR</h3><p>הסוכן בשטח סורק ומאשר פגישה. הסטטוס "בוצע" נכתב ל-Dynamics.</p></div>
+    <div class="card"><span class="tag">PHASE 2</span><h3>כרטיס דיגיטלי עם QR</h3><p>הסוכן בשטח סורק ומאשר פגישה. מצב המפגש "הושלם" נכתב ל-Dynamics.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>הצעה חכמה לתוספות</h3><p>טיסה לילית? הצעת הסעה. קבוצה? הצעת טרקלין. נקבע בכללי עסק.</p></div>
     <div class="card"><span class="tag">PHASE 2</span><h3>כרטיסייה לנוסעים חוזרים</h3><p>חבילת שירותים עם הנחה ותוקף, בהשראת Plaza Premium.</p></div>
     <div class="card"><span class="tag">PHASE 3</span><h3>ווידג׳ט הזמנה לסוכנים</h3><p>רכיב שסוכנות מטמיעה באתר שלה, מחובר למחירון שלה.</p></div>
-    <div class="card"><span class="tag">PHASE 3</span><h3>משוב אחרי השירות</h3><p>שאלון קצר אחרי הנחיתה, כתוב כ-Case ב-Dynamics.</p></div>
+    <div class="card"><span class="tag">PHASE 3</span><h3>משוב אחרי השירות</h3><p>שאלון קצר אחרי הנחיתה, נרשם ב-Dynamics על ההזמנה.</p></div>
   </div>
 </div></section>
 
@@ -456,14 +459,14 @@ td b{color:var(--text)}
   <p class="lead">מודל שפה שולט בשיחה בלבד. כל מה שנוגע בכסף, בזמנים ובנתונים עובר דרך מערכות שלנו.</p>
   <div class="grid g3" style="margin-top:26px">
     <div class="card"><h3>המודל אוסף, המערכת מחליטה</h3><p>העוזר ממלא סכמה קשיחה: טיסה, נוסעים, תוספות, פרטי קשר. השרת מאמת כל שדה לפני כתיבה ל-Dynamics.</p></div>
-    <div class="card"><h3>מחיר רק מ-Dynamics</h3><p>המודל לא מציין מחיר. הוא מציג את מה שחזר מ-qas_CalculateQuote.</p></div>
-    <div class="card"><h3>העברה לנציג אנושי</h3><p>בקשה חריגה, תסכול או חוסר ודאות עוברים לנציג, עם תמלול השיחה על ה-Lead.</p></div>
+    <div class="card"><h3>מחיר רק מ-Dynamics</h3><p>המודל לא מציין מחיר. הוא מציג את מה שחושב ב-Dynamics לפי המחירון.</p></div>
+    <div class="card"><h3>העברה לנציג אנושי</h3><p>בקשה חריגה, תסכול או חוסר ודאות עוברים לנציג, עם תמלול השיחה על הפנייה.</p></div>
   </div>
   <div class="tbl"><table>
     <tr><th style="width:30%">סיכון</th><th>טיפול</th></tr>
     <tr><td><b>פרטיות ונתוני נוסעים</b></td><td>שליחה למודל של שדות הכרחיים בלבד, הסכמה לתנאים בתחילת השיחה, ללא פרטי תשלום בשיחה</td></tr>
-    <tr><td><b>נפילה של שירות חיצוני</b></td><td>Circuit breaker, ירידה שקטה לטופס רגיל וליד ב-Dynamics</td></tr>
-    <tr><td><b>שינויי סכמה ב-Dynamics</b></td><td>שלב Discovery, סביבת Sandbox ושותף Dynamics מלווה</td></tr>
+    <tr><td><b>נפילה של שירות חיצוני</b></td><td>Circuit breaker, ירידה שקטה לטופס רגיל ופנייה ב-Dynamics</td></tr>
+    <tr><td><b>שינויי סכמה ב-Dynamics</b></td><td>האפיון שבידינו הוא מ-2019 (גרסה 3). שלב Discovery יאמת אותו מול המערכת החיה, עם סביבת Sandbox ושותף Dynamics מלווה</td></tr>
     <tr><td><b>עלות שימוש חיצוני</b></td><td>עלויות מודל שפה, נתוני טיסה, SMS ו-WhatsApp הן על חשבון Flow, ונמדדות מהשבוע הראשון</td></tr>
   </table></div>
 </div></section>
@@ -486,7 +489,7 @@ td b{color:var(--text)}
   <h2>ארבע החלטות שמאפשרות להתחיל</h2>
   <div class="grid g2" style="margin-top:26px">
     <div class="card"><span class="tag">DECISION 1</span><h3>היקף: B2C ו-B2B יחד או בשני שלבים?</h3><p>המלצתנו: B2C עם העוזר קודם, ופורטל הסוכנים מיד אחריו, כדי להוכיח ערך בלי לדחות את הפער מול המתחרים.</p></div>
-    <div class="card"><span class="tag">DECISION 2</span><h3>שותף Dynamics ושיתוף פעולה</h3><p>מינוי איש קשר טכני ו-Sandbox עם נתונים מציאותיים.</p></div>
+    <div class="card"><span class="tag">DECISION 2</span><h3>שותף Dynamics ושיתוף פעולה</h3><p>איש קשר טכני, Sandbox עם נתונים מציאותיים, ואישור שהאפיון מ-2019 עדיין משקף את המערכת.</p></div>
     <div class="card"><span class="tag">DECISION 3</span><h3>מחירון ותנאי סוכנים</h3><p>מי מקבל מחירון, אילו הנחות, ואיך מאשרים סוכנות.</p></div>
     <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה ועוזר השפה</h3><p>אישור לבצע PoC של שבוע אחד ולבחור לפי התוצאות.</p></div>
   </div>
@@ -625,12 +628,12 @@ td b{color:var(--text)}
       }
       S.f=f;S.code=code;S.step=1;
       var arr=f.dir==='arr';
-      var meet=arr?timeShift(f.a,f.delay):timeShift(f.t,-150);
+      var meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);
       botSay([
-        function(){ev('FlightAPI','GET /flights/'+code+'/'+tomorrow(),'→ '+f.o+' → '+f.d+', terminal '+f.term+', delay '+f.delay+'m')},
+        function(){ev('טיסה','איתור לפי מספר ותאריך','מספר טיסה: '+code+' · כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':''))},
         function(){flightCard(f,code)},
         (arr?'מצאתי את הטיסה. זו נחיתה בנתב״ג, אז אפגוש אתכם ביציאה מהמטוס.':'מצאתי את הטיסה. זו המראה מנתב״ג, אז אפגוש אתכם בכניסה לטרמינל.')+(f.delay?(' שימו לב שהטיסה מתעכבת ב-'+f.delay+' דקות. כבר עדכנתי את שעת המפגש.'):''),
-        function(){ev('Lead','create','source=web-assistant, flight='+code+', dir='+f.dir+', meet='+meet);bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
+        function(){ev('פנייה','יצירה','סוג: פרטי · מקור: אתר · טיסה: '+code+' · מועד מפגש: '+meet);bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
       ],function(){setChips(['2','4','משפחה, חמישה'])});
       return;
     }
@@ -639,7 +642,7 @@ td b{color:var(--text)}
       if(!n){botSay(['לא הצלחתי להבין את מספר הנוסעים. כמה אנשים נוסעים?'],function(){setChips(['1','2','3'])});return}
       S.pax=n;S.step=2;
       botSay([
-        function(){ev('Opportunity','update','pax='+n+', stage=Qualify')},
+        function(){ev('פנייה','עדכון','מספר נוסעים: '+n+' · סטטוס: בטיפול')},
         n+(n===1?' נוסע, מצוין.':' נוסעים, מצוין.')+' אפשר להוסיף הסעה פרטית אל הטרמינל או ממנו, וכניסה לטרקלין. מה מתאים לכם?'
       ],function(){setChips(['הסעה','טרקלין','שניהם','בלי תוספות'])});
       return;
@@ -648,10 +651,10 @@ td b{color:var(--text)}
       var t=text;S.transfer=/הסע|שניהם|נהג/.test(t);S.lounge=/טרקלין|לאונג|שניהם/.test(t);
       if(/בלי|לא|אין/.test(t)&&!/הסע|טרקלין|שניהם/.test(t)){S.transfer=false;S.lounge=false}
       S.step=3;var q=price();S.q=q;
-      var addons=[S.transfer?'transfer':null,S.lounge?'lounge':null].filter(Boolean).join(',')||'none';
+      var addons=[S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא';
       botSay([
-        function(){ev('Dynamics Action','qas_CalculateQuote','pax='+S.pax+', addons='+addons+' → total=$'+q.total)},
-        function(){ev('Quote','create','status=Draft, total=$'+q.total+', valid=48h')},
+        function(){ev('פעולת חישוב מחיר','מחירון + הנחות + שער חליפין','נוסעים: '+S.pax+' · תוספות: '+addons+' → סכום בדולר: $'+q.total)},
+        function(){ev('הזמנה','יצירה','סטטוס: ממתין לתשלום · סכום בדולר: $'+q.total)},
         'הנה הצעת המחיר, כפי שחושבה במערכת:',
         function(){quoteCard(q)},
         'על איזה שם ומספר טלפון לרשום את ההזמנה?'
@@ -664,8 +667,8 @@ td b{color:var(--text)}
       if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: דנה כהן 0501234567']);return}
       S.name=name;S.phone=digits;S.step=4;
       botSay([
-        function(){ev('Contact','upsert','name="'+name+'", mobile='+digits.slice(0,3)+'xxxxxxx')},
-        function(){ev('Quote','status → Won','linked contact')},
+        function(){ev('לקוח','יצירה או זיהוי','שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx')},
+        function(){ev('פנייה','סטטוס → מאושר','קושרה ללקוח ולהזמנה')},
         'תודה '+name.split(' ')[0]+'. הכול מוכן, נשאר התשלום המאובטח.',
         function(){var b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=function(){b.disabled=true;pay()};add(b)}
       ]);
@@ -675,15 +678,15 @@ td b{color:var(--text)}
   }
   function pay(){
     S.step=5;lock(true);
-    ev('PeleCard','payment.approved','amount=$'+S.q.total+', 3DS=ok');
-    setTimeout(function(){ev('Order','create','status=Paid, ref=FL-'+Math.floor(10000+Math.random()*89999)+', flight='+S.code)},700);
-    setTimeout(function(){ev('Task','assign','field_agent=Agent-07, meet_point=Terminal '+S.f.term)},1500);
-    setTimeout(function(){ev('Notification','queued','email + SMS to customer, webhook → site')},2200);
+    ev('תשלום','העבר לתשלום → שולם','אמצעי: כרטיס אשראי (סליקה) · סכום בדולר: $'+S.q.total);
+    setTimeout(function(){ev('הזמנה','סטטוס → הצלחה','מספר הזמנה: FL-'+Math.floor(10000+Math.random()*89999)+' · טיסה: '+S.code)},700);
+    setTimeout(function(){ev('שיבוץ','יצירה אוטומטית','מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש')},1500);
+    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי')},2200);
     setTimeout(function(){
       lock(false);
-      botSay(['ההזמנה אושרה ואישור נשלח אליכם. סוכן מטעם Flow שובץ, ואתם רואים את הסטטוס כאן, ישירות מהמערכת.',function(){
+      botSay(['ההזמנה אושרה ואישור נשלח אליכם. נוצר שיבוץ, והדייל יוגדר לפני המפגש. אתם רואים את הסטטוס כאן, ישירות מהמערכת.',function(){
         var t=document.createElement('div');t.className='track';
-        ['התקבלה','שולמה','סוכן שובץ','בדרך אליכם','בוצע'].forEach(function(s,i){var x=document.createElement('span');x.textContent=s;if(i<3)x.className='on';t.appendChild(x)});add(t);
+        ['התקבלה','שולמה','שיבוץ נוצר','דייל בדרך','הושלם'].forEach(function(s,i){var x=document.createElement('span');x.textContent=s;if(i<3)x.className='on';t.appendChild(x)});add(t);
       }]);
     },2800);
   }
