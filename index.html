@@ -586,23 +586,35 @@ HIDDEN-END -->
   [].slice.call(g.querySelectorAll('.lbl')).forEach(function(b,i){b.style.gridRow=String(i+2);b.style.gridColumn='1'});
 
 
-  /* ---------- end-to-end arrows ---------- */
+  /* ---------- end-to-end arrows (as drawn in the source diagram) ---------- */
   (function(){
     var box=document.querySelector('.e2e');if(!box)return;
-    var order=['1.1','1.2','2.1','2.2','3.1','3.2','4.1','4.2','5.2','5.1','5.3'];
-    var NS='http://www.w3.org/2000/svg';
+    var NS='http://www.w3.org/2000/svg',C='#1A3C8C';
     function draw(){
       var old=box.querySelector('.arrows');if(old)old.remove();
       if(window.innerWidth<=860)return;
       var R=box.getBoundingClientRect(),svg=document.createElementNS(NS,'svg');svg.setAttribute('class','arrows');svg.setAttribute('aria-hidden','true');
-      var defs=document.createElementNS(NS,'defs');defs.innerHTML='<marker id="e2ea" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1A3C8C"/></marker>';svg.appendChild(defs);
+      var defs=document.createElementNS(NS,'defs');
+      defs.innerHTML='<marker id="e2ea" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="'+C+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="e2eo" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="3.2" fill="#fff" stroke="'+C+'" stroke-width="1.4"/></marker>';
+      svg.appendChild(defs);
       function r(id){var b=box.querySelector('[data-id="'+id+'"]').getBoundingClientRect();return {l:b.left-R.left,r:b.right-R.left,t:b.top-R.top,b:b.bottom-R.top,cx:(b.left+b.right)/2-R.left,cy:(b.top+b.bottom)/2-R.top}}
-      for(var i=0;i<order.length-1;i++){
-        var A=r(order[i]),B=r(order[i+1]),d;
-        if(Math.abs(A.cx-B.cx)<6){d=B.cy>A.cy?'M'+A.cx+' '+A.b+' V'+B.t:'M'+A.cx+' '+A.t+' V'+B.b}
-        else{var gx=(A.l+B.r)/2;d=Math.abs(A.cy-B.cy)<6?'M'+A.l+' '+A.cy+' H'+B.r:'M'+A.l+' '+A.cy+' H'+gx+' V'+B.cy+' H'+B.r}
-        var pth=document.createElementNS(NS,'path');pth.setAttribute('d',d);pth.setAttribute('fill','none');pth.setAttribute('stroke','#1A3C8C');pth.setAttribute('stroke-width','1.6');pth.setAttribute('marker-end','url(#e2ea)');svg.appendChild(pth);
-      }
+      function path(d,noDot){var q=document.createElementNS(NS,'path');q.setAttribute('d',d);q.setAttribute('fill','none');q.setAttribute('stroke',C);q.setAttribute('stroke-width','1.5');if(!noDot)q.setAttribute('marker-start','url(#e2eo)');q.setAttribute('marker-end','url(#e2ea)');svg.appendChild(q)}
+      function down(a,b){var A=r(a),B=r(b);path('M'+A.cx+' '+A.b+' V'+B.t)}
+      /* from the right edge of a lower box up to the left edge of a box in the earlier column */
+      function back(a,b){var A=r(a),B=r(b),g=(A.r+B.l)/2;path('M'+A.r+' '+A.cy+' H'+g+' V'+B.cy+' H'+B.l)}
+      /* from the left edge of a box, down the gap, into the right edge of one or more boxes in the next column */
+      function fan(a,bs,noDot){var A=r(a),B0=r(bs[0]),g=(A.l+B0.r)/2;bs.forEach(function(id){var B=r(id);path('M'+A.l+' '+A.cy+' H'+g+' V'+B.cy+' H'+B.r,noDot)})}
+      down('1.1','1.2');
+      back('2.2','1.1');
+      down('2.1','2.2');
+      back('3.2','2.1');
+      down('3.1','3.2');
+      fan('3.1',['4.1','4.2'],true);
+      down('4.1','4.2');
+      fan('4.1',['5.1','5.2']);
+      down('5.1','5.2');
+      var A=r('5.1'),B=r('5.3'),gx=A.l-12,ym=(B.b+A.t)/2;
+      path('M'+A.l+' '+A.cy+' H'+gx+' V'+ym+' H'+B.cx+' V'+B.b);
       box.appendChild(svg);
     }
     window.addEventListener('resize',draw);
