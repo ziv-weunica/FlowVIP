@@ -243,6 +243,11 @@ td b{color:var(--text)}
 .demo .snav .logo small{color:#C4060D}
 .demo .snav ul{color:var(--lp-mute)}
 .demo .shero{background:linear-gradient(160deg,#1A3C8C 0%,var(--lp-dark) 85%);padding:38px 24px 34px}
+.demo .shero{position:relative;overflow:hidden;min-height:190px;display:flex;align-items:flex-end}
+.demo .shero .shv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo .shero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,43,.25) 0%,rgba(7,17,43,.82) 100%)}
+.demo .shero .shx{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.demo .shero .shv{display:none}}
 .demo .shero h4{font-weight:600;letter-spacing:-.025em;font-size:1.75rem}
 .demo .shero .cta{background:var(--lp-sky);color:var(--lp-dark);border-radius:14px;padding:10px 20px;font-weight:600}
 .demo .stiles div{background:#fff;border:0;border-radius:20px;box-shadow:var(--lp-sh);color:var(--lp-ink);font-weight:600;padding:14px}
@@ -428,7 +433,7 @@ td b{color:var(--text)}
       <div class="chromebar"><i></i><i></i><i></i><span class="url">flowbyqas.com</span></div>
       <div class="sbody">
         <div class="snav"><div class="logo">FLOW<small>BY QAS</small></div><ul><li>שירותים</li><li>טרקלינים</li><li>סוכנים</li><li>צור קשר</li></ul></div>
-        <div class="shero"><h4>The easy way to fly</h4><p>שירותי VIP בנתב״ג: בלי תורים ובלי המתנה</p><span class="cta">להזמנת שירות</span></div>
+        <div class="shero"><video class="shv" autoplay muted loop playsinline preload="metadata" poster="design/assets/hero-poster.jpg" aria-hidden="true"><source src="design/assets/flow-hero.mp4" type="video/mp4"></video><div class="shx"><h4>The easy way to fly</h4><p>שירותי VIP בנתב״ג: בלי תורים ובלי המתנה</p><span class="cta">להזמנת שירות</span></div></div>
         <div class="stiles"><div>VIP בהמראה<span>החל מ-$95</span></div><div>VIP בנחיתה<span>החל מ-$85</span></div><div>טרקלינים<span>כניסה מהירה</span></div><div>הסעות<span>רכב פרטי</span></div></div>
       </div>
       <button class="fab" id="fab" type="button" aria-label="פתיחת עוזר ההזמנה"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/><path d="M19 15l1 2.6 2.6 1-2.6 1L19 23l-1-2.6-2.6-1 2.6-1z" opacity=".8"/></svg></span><span class="bub">שלום! אפשר להזמין VIP בשיחה</span></button>
