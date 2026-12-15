@@ -51,6 +51,10 @@ em{font-style:normal;color:var(--red)}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.bl{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:.93rem;color:var(--mute)}
+.bl li{padding-inline-start:14px;position:relative}
+.bl li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:7px;border-top:2px solid var(--red)}
+.bl b{color:var(--text)}
 .dl{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
 .dl:hover,.dl:focus-visible{transform:translateY(-2px);border-color:var(--blue);outline:none}
 .dl .tag{align-self:flex-start}
@@ -377,12 +381,25 @@ td b{color:var(--text)}
       <ul><li>דפי מידע ו-SEO</li><li>הזמנת VIP ללקוח פרטי</li><li>אזור אישי: הזמנות וסטטוס</li><li>פורטל סוכנים B2B</li></ul></div>
     <div class="arrow">⇄</div>
     <div class="box mid"><span class="tag">INTEGRATION LAYER</span><h3>שכבת האינטגרציה</h3>
-      <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>עוזר ההזמנה (LLM) עם סכמה קשיחה</li><li>חיבור לשירות נתוני טיסות</li><li>סליקה דרך PeleCard</li></ul></div>
+      <ul><li>OAuth, retries, circuit breaker, לוג אינטגרציה</li><li>Cache וסנכרון מתוזמן, webhooks</li><li>עוזר ההזמנה (LLM) עם סכמה קשיחה</li><li>חיבור ל-OAG (נתוני טיסות)</li><li>סליקה מאובטחת דרך PeleCard (Hosted Page או טוקן)</li></ul></div>
     <div class="arrow">⇄</div>
     <div class="box"><span class="tag red">DYNAMICS 365</span><h3>המערכת הקיימת</h3>
-      <ul><li>פנייה, לקוח, גורם עסקי</li><li>הזמנה, שורות הזמנה, מוצר ומחירון</li><li>טיסה, שיבוץ, נקודת מפגש, דייל</li><li>תשלום (סליקה), שער חליפין ותהליכים אוטומטיים</li></ul></div>
+      <ul><li>פנייה, לקוח, גורם עסקי</li><li>הזמנה, שורות הזמנה, מוצר ומחירון</li><li>טיסה, שיבוץ, נקודת מפגש, דייל</li><li>תשלום (סליקה), שער חליפין ותהליכים אוטומטיים</li><li>סנכרון התחשבנות ל-SAP (SBO)</li></ul></div>
   </div>
   <div class="rule">הדבר החדש בהצעה הזו: השכבה האמצעית כוללת עוזר הזמנה מבוסס LLM ונתוני טיסה חיים, מעבר למה שהוגדר בהצעה הקודמת.</div>
+</div></section>
+
+<!-- SOLUTION PRINCIPLES -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Solution principles</div>
+  <h2>חוויית הזמנה אחת לפרטיים ולסוכנים, על ליבה יציבה אחת</h2>
+  <p class="lead">מסלול דיגיטלי מהיר וברור ללקוח פרטי ולסוכן או גורם עסקי: חיפוש טיסה מול OAG, מחירון מותאם והזמנה מרוכזת. שלושה עקרונות מחזיקים אותו.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag blue">PRINCIPLE 1</span><h3>Dynamics כמקור אמת יחיד</h3><ul class="bl"><li>הישענות על הישויות, המחירונים, השיבוצים והסנכרון הקיים מול SBO ו-SAP</li><li>מניעת כפילויות</li><li>עבודה ידנית של המוקד נשמרת, בלי דריסת נתונים</li></ul></div>
+    <div class="card"><span class="tag blue">PRINCIPLE 2</span><h3>רצף קשיח, זמינות וסליקה מאובטחת</h3><ul class="bl"><li>הזמנה נפתחת רק אחרי תשלום מאושר ובדיקת זמינות ומשמרות בזמן אמת</li><li>סליקת PeleCard מאובטחת (Hosted Page או טוקן)</li><li>אין שמירת פרטי אשראי במערכות</li></ul></div>
+    <div class="card"><span class="tag blue">PRINCIPLE 3</span><h3>עמידות בכשלים והוכחת היתכנות</h3><ul class="bl"><li>מניעת כפילויות, לוגים והתראות בזמן אמת לטיפול בחריגים</li><li>POC מוקדם מקצה לקצה</li><li>תיאום הדוק מול BizAid ו-QAS לפני הפעלה מלאה</li></ul></div>
+  </div>
+  <div class="rule"><b>המשמעות הארכיטקטונית:</b> הפרדה נקייה בין ערוץ הזמנות דיגיטלי גמיש ומהיר לבין ליבת Dynamics תפעולית-פיננסית יציבה, המחוברות בשכבת אינטגרציה מבוקרת עם מניעת כפילויות ושקיפות מלאה למוקד.</div>
 </div></section>
 
 <!-- 7 B2C JOURNEY -->
@@ -390,11 +407,11 @@ td b{color:var(--text)}
   <div class="kicker">Customer journey · B2C</div>
   <h2>כל צעד של הלקוח משאיר סימן ב-Dynamics</h2>
   <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מספר טיסה בשיחה. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: איתור לפי מספר ותאריך<br>פנייה: יצירה (סוג=פרטי)</div></div>
-    <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">פנייה: עדכון, מספר נוסעים<br>מוצרים: הסעה, טרקלין</div></div>
+    <div class="step"><div class="n">1</div><div><h3>הלקוח מספר על הטיסה</h3><p>מספר טיסה בשיחה. המערכת מזהה כיוון, טרמינל ושעה.</p></div><div class="dyn">טיסה: שליפה מ-OAG ויצירת פריט טיסה<br>מועד מפגש: חישוב לפי כללי העסק</div></div>
+    <div class="step"><div class="n">2</div><div><h3>מי נוסע ומה צריך</h3><p>כמות נוסעים, הסעה, טרקלין.</p></div><div class="dyn">זמינות: בדיקת מכסות ולוח שיבוצים<br>מוצרים: הסעה, טרקלין</div></div>
     <div class="step"><div class="n">3</div><div><h3>הצעת מחיר מיידית</h3><p>המחיר מחושב ב-Dynamics לפי המחירון וההנחות, לא באתר ולא במודל השפה.</p></div><div class="dyn">פעולת חישוב מחיר (חדשה)<br>סכום בדולר · שער חליפין · סכום בש״ח</div></div>
-    <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון, תשלום מאובטח ב-PeleCard.</p></div><div class="dyn">לקוח: יצירה או זיהוי לפי טלפון<br>תשלום: העבר לתשלום → שולם</div></div>
-    <div class="step"><div class="n">5</div><div><h3>שיבוץ וליווי</h3><p>נוצר שיבוץ, והאחמ״ש מגדיר דייל. הלקוח רואה את הסטטוס.</p></div><div class="dyn">שיבוץ: יצירה אוטומטית<br>מצב מפגש: מוקצה → מתבצע → הושלם</div></div>
+    <div class="step"><div class="n">4</div><div><h3>פרטים ותשלום</h3><p>שם וטלפון ותשלום מאובטח ב-PeleCard. ההזמנה נפתחת רק אחרי תשלום מאושר.</p></div><div class="dyn">לקוח: יצירה או זיהוי · פנייה: נפתחת במעבר לתשלום<br>תשלום: PeleCard בדולרים, מספר אישור</div></div>
+    <div class="step"><div class="n">5</div><div><h3>שיבוץ וליווי</h3><p>נוצרת הזמנה ושיבוץ, והאחמ״ש מגדיר דייל. הלקוח רואה את הסטטוס.</p></div><div class="dyn">הזמנה ושורות הזמנה · שיבוץ Stand By<br>התחשבנות ל-SAP (SBO) → סטטוס "עודכן"</div></div>
     <div class="step"><div class="n">6</div><div><h3>שינויים בטיסה</h3><p>עיכוב מזיז את שעת המפגש ומעדכן את הלקוח והצוות.</p></div><div class="dyn">טיסה: זמן עדכני השתנה<br>הזמנה ושיבוץ: דגל "השתנה מועד טיסה"</div></div>
   </div>
   <p class="note">שמות הישויות והשדות לקוחים ממסמך האפיון של Dynamics (Biz Aid, גרסה 3, אפריל 2019). הם יאומתו מול המערכת החיה בשלב Discovery. פעולת חישוב המחיר היא רכיב חדש שיתווסף.</p>
@@ -457,14 +474,15 @@ td b{color:var(--text)}
   <div class="tbl"><table>
     <tr><th style="width:22%">מקור נתונים</th><th>מה הוא נותן</th><th style="width:30%">הערכה ראשונית</th></tr>
     <tr><td><b>ישות "טיסה" ב-Dynamics (קיים)</b></td><td>קובץ מרשות שדות התעופה נקלט ב-FTP כל 2 דקות: מספר טיסה, חברה, כיוון, טרמינל, שעה עדכנית, סטטוס. כולל דגל "השתנה מועד טיסה" והזזת שעת המפגש</td><td>מקור ראשי לטיסות של 24 השעות הקרובות. אין צורך בספק חדש עבורן</td></tr>
-    <tr><td><b>AeroDataBox</b></td><td>סטטוס טיסה לפי מספר ותאריך, לוחות המראות ונחיתות לפי שדה, שעות מקומיות</td><td>מועמד ללוח טיסות עתידי: API ישיר, תמחור מתון. נדרש לוודא כיסוי טרמינל בנתב״ג</td></tr>
+    <tr><td><b>OAG</b> (הספק המוצע בהצעה המסחרית)</td><td>שליפת פרטי טיסה בזמן אמת, כולל שעות המראה ונחיתה, ויצירת פריט טיסה</td><td>הספק שנבחר להצעה. ה-POC יאשר כיסוי, דיוק ועלות. חשבון ותשלום על QAS</td></tr>
+    <tr><td><b>AeroDataBox</b></td><td>סטטוס טיסה לפי מספר ותאריך, לוחות המראות ונחיתות לפי שדה, שעות מקומיות</td><td>חלופה להשוואה: API ישיר, תמחור מתון. נדרש לוודא כיסוי טרמינל בנתב״ג</td></tr>
     <tr><td><b>FlightAware AeroAPI</b></td><td>נתוני טיסה ומעקב, ברמות מנוי</td><td>עומק גבוה ואמינות ארגונית, עלות גבוהה יותר</td></tr>
     <tr><td><b>Aviationstack</b></td><td>סטטוס טיסות בזמן אמת, שכבת חינם</td><td>מתאים ל-PoC. עומק הנתונים בנתב״ג לבדיקה</td></tr>
     <tr><td><b>לוח טיסות עתידי של רשות שדות התעופה</b></td><td>לוחות טיסות בנתב״ג מעבר ל-24 שעות</td><td>מקור משלים, בכפוף לבדיקת זמינות ותנאי שימוש</td></tr>
   </table></div>
   <div class="grid g2" style="margin-top:22px">
-    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מהשיחה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את ספק הלוחות. התשובה מנורמלת ונשמרת על הפנייה וההזמנה. ה-LLM אף פעם לא "יודע" טיסה בעצמו.</p></div>
-    <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי טיסות עתידיות בנתב״ג, דיוק שעות, זמן תגובה ועלות לשאילתה, והתאמה לישות הטיסה הקיימת. ההחלטה על הספק מתקבלת לפי התוצאות.</p></div>
+    <div class="card"><h3>איך זה עובד</h3><p>מספר הטיסה מגיע מהשיחה. שכבת האינטגרציה שואלת קודם את ישות הטיסה ב-Dynamics, ואם הטיסה רחוקה מ-24 שעות, את OAG. התשובה מנורמלת ונשמרת על הפנייה וההזמנה. ה-LLM אף פעם לא "יודע" טיסה בעצמו.</p></div>
+    <div class="card"><h3>מה בודקים ב-PoC (שבוע 1)</h3><p>כיסוי טיסות עתידיות בנתב״ג, דיוק שעות, זמן תגובה ועלות לשאילתה, והתאמה לישות הטיסה הקיימת. אם OAG לא עומד בדרישות, עוברים לחלופה.</p></div>
   </div>
 </div></section>
 
@@ -499,6 +517,24 @@ td b{color:var(--text)}
     <div class="card"><h3>עקרון הסנכרון</h3><p>קריאות חיות עבור נתונים שמשתנים (סטטוס, שעת טיסה), Cache לנתונים יציבים (מחירונים, תיאורי שירות), webhooks מ-Dynamics כשיש שינוי, ו-job מתוזמן שמתאים פערים.</p></div>
     <div class="card"><h3>מה זה נותן לארגון</h3><p>פחות שיחות סטטוס, פחות הקלדה בצוות, ונתונים עקביים בין מה שהלקוח ראה לבין מה שהצוות ראה.</p></div>
   </div>
+</div></section>
+
+<!-- INTERFACE MAP -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Interface map</div>
+  <h2>מפת ממשקים וגבולות אחריות</h2>
+  <p class="lead">שבעה שלבים מהזיהוי ועד האישור: מה עובר, בין מי למי, ובאיזה ממשק.</p>
+  <div class="tbl"><table>
+    <tr><th style="width:20%">שלב וממשק</th><th>מה עובר</th><th style="width:19%">מקור</th><th style="width:15%">יעד</th></tr>
+    <tr><td><b>1. הזדהות ואימות</b></td><td>אימות כניסה (OTP), זיהוי לקוח קיים או שיוך סוכן לגורם עסקי ומחירון</td><td>Wix ↔ SMS / Dynamics 365</td><td>Wix</td></tr>
+    <tr><td><b>2. נתוני טיסות</b></td><td>שליפת פרטי טיסה בזמן אמת (שעות המראה ונחיתה) ויצירת פריט טיסה</td><td>OAG</td><td>Wix / Dynamics 365</td></tr>
+    <tr><td><b>3. בדיקת זמינות ופתיחת פנייה</b></td><td>בדיקת מכסות ולוח שיבוצים פעיל, ופתיחת פנייה במעבר לתשלום</td><td>Wix ↔ Dynamics 365</td><td>Dynamics 365</td></tr>
+    <tr><td><b>4. סליקה ואישור תשלום</b></td><td>סליקה מאובטחת בדולרים וקבלת מספר אישור או טוקן. סוכן בחיוב חודשי או בשובר מדלג על הסליקה</td><td>Wix ↔ PeleCard</td><td>Dynamics 365</td></tr>
+    <tr><td><b>5. פתיחת הזמנה ושיבוץ</b></td><td>אישור פנייה אוטומטי, יצירת הזמנה ושורות מוצר, ופתיחת שיבוץ Stand By (צוות VIP או נהג פתאל)</td><td>Wix / אינטגרציה</td><td>Dynamics 365</td></tr>
+    <tr><td><b>6. סנכרון פיננסי</b></td><td>העברת נתוני התחשבנות ל-SAP ואימות סטטוס "עודכן" לסגירה</td><td>Dynamics 365 ↔ SAP (SBO)</td><td>Dynamics 365</td></tr>
+    <tr><td><b>7. אישור והמשך</b></td><td>מספר הזמנה, אישור במייל או בהודעה, עדכון סטטוס באזור האישי, ובסיום סקר שביעות רצון</td><td>מערכת / Dynamics 365</td><td>לקוח או סוכן (Wix, מייל, SMS)</td></tr>
+  </table></div>
+  <p class="note" style="margin-top:14px"><b>שכבת החיבור:</b> ברירת המחדל היא שכבה ייעודית מותאמת ללא עלות רישוי נוספת, או לחלופין פלטפורמת אינטגרציה לבחירת QAS וברישוי שלה. <b>ניטור:</b> לוגים, מניעת כפילויות והתראות כשל טכני כלולים. חריגים עסקיים ונתוניים (CRM, SBO, שיבוץ) מטופלים על ידי תפעול FLOW ו-BizAid.</p>
 </div></section>
 
 <!-- 12 IDEAS -->
@@ -536,16 +572,67 @@ td b{color:var(--text)}
   </table></div>
 </div></section>
 
+<!-- POC AND RESPONSIBILITY -->
+<section class="slide"><div class="inner">
+  <div class="kicker">POC · responsibility</div>
+  <h2>מי עושה מה, ומה מוכיחים לפני שמפתחים</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag">RESPONSIBILITY</span><h3>חלוקת אחריות</h3><ul class="bl"><li><b>WeUnica:</b> אתר, פורטל סוכנים ואזור אישי ב-Wix, שכבת החיבור, ניטור וטיפול בשגיאות</li><li><b>BizAid:</b> מיפוי שמות טכניים, הרשאות, אוטומציות והתאמות ב-Dynamics</li><li><b>QAS ו-FLOW:</b> בעלות על סביבות, מפתחות וקוד (QAS). הגדרת כללי שירות, טיוב נתונים וקבלה (FLOW)</li></ul></div>
+    <div class="card"><span class="tag blue">POC FIRST</span><h3>POC לפני פיתוח</h3><ul class="bl"><li>זרימת E2E מלאה: זיהוי לקוח או סוכן, מחירון, OAG, זמינות, הזמנה, PeleCard ו-SAP</li><li>בדיקת שיבוץ ומשמרות, כולל צוותים ונהג פתאל</li><li>מניעת כפילויות, טיפול בכשלים ו-Timeout, ושינויי טיסה</li></ul></div>
+    <div class="card"><span class="tag red">TO CLARIFY</span><h3>הבהרות לפני נעילה</h3><ul class="bl"><li>יצירת פריט טיסה מתוך OAG מול פתיחה ידנית</li><li>שיוך גורם עסקי ותנאי תשלום של סוכן: אשראי, חיוב חודשי או שובר</li><li>קופונים ומבצעים, וביטול או שינוי הזמנה באתר: לשלב הבא</li></ul></div>
+  </div>
+  <div class="rule"><b>המלצה:</b> שלב א׳ עם עלייה מהירה לאוויר ותמיכה בתהליכי הליבה.</div>
+</div></section>
+
+<!-- ABOUT WEUNICA -->
+<section class="slide"><div class="inner">
+  <div class="kicker">About WeUnica</div>
+  <h2>מי יבנה את זה</h2>
+  <p class="lead">בית תוכנה ישראלי לבניית אתרים, אפליקציות ומערכות דיגיטליות לארגונים ולעסקים, מ-Wix Enterprise ועד פיתוח מואץ ב-Base44 וקוד מותאם.</p>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><h3>פיתוח מהיר ו-Vibe Coding</h3><p>שילוב כלי AI ו-Vibe Coding ליצירת MVP במהירות ובעלות תחרותית, ואימות מהיר של לוגיקה וחוויית משתמש.</p></div>
+    <div class="card"><h3>גמישות טכנולוגית מלאה</h3><p>שליטה עמוקה כשותף רשמי של Wix, לצד בניית מערכות ואפליקציות ב-Base44, חיבורי API וקוד.</p></div>
+    <div class="card"><h3>פתרונות מקצה לקצה</h3><p>אפיון, עיצוב UX, פיתוח, העלאה לאוויר ושקט תפעולי שוטף תחת קורת גג אחת, עם הובלה וליווי מלא מרעיון לעלייה לאוויר.</p></div>
+  </div>
+  <div class="rule"><b>לקוחות נבחרים בענפים:</b> פיננסים וביטוח · תעשייה, טכנולוגיה ורכב · נדל"ן ותשתיות · קמעונאות, מזון ותקשורת · מלכר״ים</div>
+</div></section>
+
 <!-- 14 PLAN -->
 <section class="slide"><div class="inner">
   <div class="kicker">Work plan · proposal for discussion</div>
   <h2>כ-21 שבועות מחתימה לעלייה לאוויר</h2>
-  <p class="lead">18 שבועות לפי ההצעה הקודמת, ועוד כ-3 לשכבות החדשות: עוזר ההזמנה, נתוני הטיסה ופורטל סוכנים מורחב.</p>
+  <p class="lead">עד 4 חודשים (כ-18 שבועות) להקמה לפי ההצעה המסחרית, ועוד כ-3 שבועות לעוזר ההזמנה המבוסס LLM.</p>
   <div class="gw"><div class="gantt" id="gantt"></div></div>
   <div class="ms">
     <span>חוזה והתחלה<b>W1</b></span><span>תשתית אינטגרציה מוכחת<b>W6</b></span><span>הזמנה B2C מקצה לקצה ב-Staging<b>W12</b></span><span>כל הפונקציונליות ב-Staging<b>W18</b></span><span>Go-Live<b>W21</b></span>
   </div>
-  <p class="note">תמחור התוספות יוגש בנפרד. ההצעה הקודמת (₪291,000 + מע״מ) כללה B2C, פורטל B2B ואינטגרציה. הלוח מבוסס על ההנחות שבה, כולל זמינות שותף Dynamics ו-Sandbox.</p>
+  <p class="note">ההצעה המסחרית (₪320,000 + מע״מ, עד 4 חודשים להקמה) מפורטת בשקפים הבאים. עוזר ההזמנה (LLM) אינו מופיע בתכולה שבהצעה ויתומחר בנפרד. הלוח מבוסס על זמינות שותף Dynamics ו-Sandbox.</p>
+</div></section>
+
+<!-- COMMERCIAL -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Commercial summary</div>
+  <h2>סיכום מסחרי, אחריות ותנאים</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><span class="tag blue">SETUP</span><h3>הקמה מלאה</h3><p style="font-size:1.7rem;font-weight:800;color:var(--blue);margin:6px 0 2px">₪320,000 <small style="font-size:.9rem;font-weight:500;color:var(--mute)">+ מע"מ</small></p><p class="note" style="margin:0 0 8px">אחרי הנחת ערך מוסף של ₪75K מ-₪395K ברוטו</p><ul class="bl"><li>אתר, פורטל סוכנים ואזור אישי ב-Wix</li><li>חיבור Dynamics, SAP, ממשק OAG, סליקה ושיבוץ</li><li>שינוי וביטול הזמנה באתר, לוגים, POC וקבלה</li><li>עיצוב UX/UI פנימי בתיאום פיתוח, ללא ספק חיצוני</li><li>לוח זמנים משוער להקמה: עד 4 חודשים</li></ul></div>
+    <div class="card"><span class="tag">AFTER LAUNCH</span><h3>תחזוקה והרחבות</h3><ul class="bl"><li>30 ימי ייצוב מ-Go-Live כלולים, לטיפול בתקלות בלבד</li><li>תחזוקה שוטפת אחרי הייצוב, בתשלום נוסף: חבילה של עד 20 שעות בחודש, ללא ניטור</li><li>הרחבות ודרישות עתידיות מבוצעות כ-Change Request (CR)</li></ul></div>
+    <div class="card"><span class="tag red">THIRD PARTY</span><h3>צד שלישי ותנאים</h3><ul class="bl"><li>Wix Studio מוקם ומנוהל על ידינו, והתשלום ישירות על ידי QAS</li><li>ספקי צד ג' בבעלות ותשלום QAS: OAG, PeleCard, SMS/OTP וניטור</li><li>התאמות בצד Dynamics באחריות והתקשרות QAS מול BizAid</li><li>תשלום לפי אבני דרך. תוקף ההצעה: 30 יום</li></ul></div>
+  </div>
+</div></section>
+
+<!-- MILESTONES -->
+<section class="slide"><div class="inner">
+  <div class="kicker">Milestones · payments</div>
+  <h2>אבני דרך ופריסת תשלומים</h2>
+  <div class="tbl"><table>
+    <tr><th style="width:21%">אבן דרך</th><th>תכולה ותוצרים עיקריים</th><th style="width:25%">תנאי לאישור ותשלום</th><th style="width:8%">%</th><th style="width:12%">לפני מע"מ</th></tr>
+    <tr><td><b>1. חתימה והתנעה</b></td><td>פתיחת פרויקט, הקמת סביבות Wix Studio, תיאום ממשקים ו-Kick-off</td><td>חתימה על הסכם או הזמנת עבודה</td><td>25%</td><td>₪80,000</td></tr>
+    <tr><td><b>2. סיום אפיון, UX ו-POC</b></td><td>מסמך אפיון ותהליכים, עיצוב UX/UI פנימי למסכים, ו-POC מקצה לקצה מול סביבת בדיקות</td><td>אישור אפיון ועיצוב, או 7 ימי עסקים מהגשה ללא הערות מהותיות</td><td>20%</td><td>₪64,000</td></tr>
+    <tr><td><b>3. יציאה לבדיקות E2E</b></td><td>השלמת פיתוח אתר, פורטל סוכנים, אזור אישי, OAG, PeleCard, שיבוץ ולוגים</td><td>מסירת מערכת לבדיקות E2E ו-UAT בסביבת Staging</td><td>30%</td><td>₪96,000</td></tr>
+    <tr><td><b>4. השקה (Go-Live)</b></td><td>השלמת תיקוני UAT, מוכנות ייצור ועלייה לאוויר</td><td>עלייה לאוויר, או מוכנות מלאה של WeUnica אם קיימת תלות בצד QAS או BizAid</td><td>15%</td><td>₪48,000</td></tr>
+    <tr><td><b>5. סיום תקופת ייצוב</b></td><td>30 ימי ייצוב מ-Go-Live לטיפול בדיפקטים בלבד</td><td>תום 30 ימים מההשקה, ומעבר לתחזוקה שוטפת</td><td>10%</td><td>₪32,000</td></tr>
+    <tr><td><b>סה"כ</b></td><td></td><td></td><td><b>100%</b></td><td><b>₪320,000</b></td></tr>
+  </table></div>
 </div></section>
 
 <!-- 15 DESIGN DIRECTIONS -->
@@ -568,7 +655,7 @@ td b{color:var(--text)}
     <div class="card"><span class="tag">DECISION 1</span><h3>היקף: B2C ו-B2B יחד או בשני שלבים?</h3><p>המלצתנו: B2C עם העוזר קודם, ופורטל הסוכנים מיד אחריו, כדי להוכיח ערך בלי לדחות את הפער מול המתחרים.</p></div>
     <div class="card"><span class="tag">DECISION 2</span><h3>שותף Dynamics ושיתוף פעולה</h3><p>איש קשר טכני, Sandbox עם נתונים מציאותיים, ואישור שהאפיון מ-2019 עדיין משקף את המערכת.</p></div>
     <div class="card"><span class="tag">DECISION 3</span><h3>מחירון ותנאי סוכנים</h3><p>מי מקבל מחירון, אילו הנחות, ואיך מאשרים סוכנות.</p></div>
-    <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה ועוזר השפה</h3><p>אישור לבצע PoC של שבוע אחד ולבחור לפי התוצאות.</p></div>
+    <div class="card"><span class="tag">DECISION 4</span><h3>ספק נתוני טיסה ועוזר השפה</h3><p>אישור OAG כספק הטיסות, ו-PoC של שבוע אחד שיאשר כיסוי, דיוק ועלות.</p></div>
   </div>
   <div class="rule"><b>הצעד הבא:</b> סדנת Discovery של יומיים עם צוות Dynamics, ובסופה מסמך אפיון טכני מפורט והצעת מחיר סופית.</div>
   <p style="margin:14px 0 0"><a class="btn-big" href="design/index.html" target="_blank" rel="noopener">הצעות עיצוב: 3 כיוונים ←</a></p>
@@ -710,10 +797,10 @@ td b{color:var(--text)}
       var arr=f.dir==='arr';
       var meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);S.meet=meet;
       botSay([
-        function(){ev('טיסה','איתור לפי מספר ותאריך','מספר טיסה: '+code+' · כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':''))},
+        function(){ev('טיסה','שליפה מ-OAG ויצירת פריט טיסה','מספר טיסה: '+code+' · כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':''))},
         function(){flightCard(f,code)},
         (arr?'מצאתי את הטיסה. זו נחיתה בנתב״ג, אז אפגוש אתכם ביציאה מהמטוס.':'מצאתי את הטיסה. זו המראה מנתב״ג, אז אפגוש אתכם בכניסה לטרמינל.')+(f.delay?(' שימו לב שהטיסה מתעכבת ב-'+f.delay+' דקות. כבר עדכנתי את שעת המפגש.'):''),
-        function(){ev('פנייה','יצירה','סוג: פרטי · מקור: אתר · טיסה: '+code+' · מועד מפגש: '+meet);bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
+        function(){ev('מועד מפגש','חישוב לפי כללי העסק','טיסה: '+code+' · מועד מפגש: '+meet);bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
       ],function(){setChips(['2','4','משפחה, חמישה'])});
       return;
     }
@@ -722,7 +809,7 @@ td b{color:var(--text)}
       if(!n){botSay(['לא הצלחתי להבין את מספר הנוסעים. כמה אנשים נוסעים?'],function(){setChips(['1','2','3'])});return}
       S.pax=n;S.step=2;
       botSay([
-        function(){ev('פנייה','עדכון','מספר נוסעים: '+n+' · סטטוס: בטיפול')},
+        function(){ev('זמינות','בדיקת מכסות ולוח שיבוצים','נוסעים: '+n+' · משמרת: פנויה')},
         n+(n===1?' נוסע, מצוין.':' נוסעים, מצוין.')+' אפשר להוסיף הסעה פרטית אל הטרמינל או ממנו, וכניסה לטרקלין. מה מתאים לכם?'
       ],function(){setChips(['הסעה','טרקלין','שניהם','בלי תוספות'])});
       return;
@@ -734,7 +821,6 @@ td b{color:var(--text)}
       var addons=[S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא';
       botSay([
         function(){ev('פעולת חישוב מחיר','מחירון + הנחות + שער חליפין','נוסעים: '+S.pax+' · תוספות: '+addons+' → סכום בדולר: $'+q.total)},
-        function(){ev('הזמנה','יצירה','סטטוס: ממתין לתשלום · סכום בדולר: $'+q.total)},
         'הנה הצעת המחיר, כפי שחושבה במערכת:',
         function(){quoteCard(q)},
         'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
@@ -748,7 +834,7 @@ td b{color:var(--text)}
       S.name=name;S.phone=digits;S.step=4;
       botSay([
         function(){ev('לקוח','יצירה או זיהוי','שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx')},
-        function(){ev('פנייה','סטטוס → מאושר','קושרה ללקוח ולהזמנה')},
+        function(){ev('פנייה','יצירה במעבר לתשלום','סטטוס: חדש · סכום בדולר: $'+S.q.total)},
         'תודה '+name.split(' ')[0]+'. הכול מוכן, נשאר התשלום המאובטח.',
         function(){var b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=function(){b.disabled=true;pay()};add(b)}
       ]);
@@ -770,18 +856,21 @@ td b{color:var(--text)}
   }
   function pay(){
     S.step=5;lock(true);
-    ev('תשלום','העבר לתשלום → שולם','אמצעי: כרטיס אשראי (סליקה) · סכום בדולר: $'+S.q.total);
+    ev('תשלום','PeleCard: העבר לתשלום → שולם','סכום בדולר: $'+S.q.total+' · מספר אישור התקבל');
     S.ref='FL-'+Math.floor(10000+Math.random()*89999);
-    setTimeout(function(){ev('הזמנה','סטטוס → הצלחה','מספר הזמנה: '+S.ref+' · טיסה: '+S.code)},700);
-    setTimeout(function(){ev('שיבוץ','יצירה אוטומטית','מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש')},1500);
-    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי');smsSend()},2200);
+    var lines=1+(S.transfer?1:0)+(S.lounge?1:0);
+    setTimeout(function(){ev('הזמנה','יצירה אחרי תשלום מאושר','מספר הזמנה: '+S.ref+' · שורות הזמנה: '+lines+' · טיסה: '+S.code)},700);
+    setTimeout(function(){ev('פנייה','סטטוס → מאושר','קושרה ללקוח ולהזמנה')},1400);
+    setTimeout(function(){ev('שיבוץ','יצירה אוטומטית (Stand By)','מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש')},2100);
+    setTimeout(function(){ev('SAP (SBO)','העברת נתוני התחשבנות','סטטוס: עודכן')},2800);
+    setTimeout(function(){ev('דואר אלקטרוני','אישור הזמנה אוטומטי','תבנית: לקוח פרטי');smsSend()},3500);
     setTimeout(function(){
       lock(false);
       botSay(['ההזמנה אושרה ואישור נשלח אליכם. נוצר שיבוץ, והדייל יוגדר לפני המפגש. אתם רואים את הסטטוס כאן, ישירות מהמערכת.',function(){
         var t=document.createElement('div');t.className='track';
         ['התקבלה','שולמה','שיבוץ נוצר','דייל בדרך','הושלם'].forEach(function(s,i){var x=document.createElement('span');x.textContent=s;if(i<3)x.className='on';t.appendChild(x)});add(t);
       }]);
-    },2800);
+    },4200);
   }
   form.addEventListener('submit',function(e){e.preventDefault();handle(inp.value)});
   document.getElementById('reset').onclick=function(){start()};
