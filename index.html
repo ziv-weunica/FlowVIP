@@ -849,8 +849,8 @@ td b{color:var(--text)}
   }
   function smsSend(){
     if(!SMS_ENDPOINT){ev('SMS','לא פעיל בגרסה זו','שליחה אמיתית זמינה באתר המאוחסן בלבד');return}
-    var phone=S.phone,ref=S.ref,term=S.f.term,meet=S.meet;
-    fetch(SMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,ref:ref,terminal:term,meet:meet})})
+    var phone=S.phone,ref=S.ref,term=S.f.term,meet=S.meet,flight=S.code,name=S.name;
+    fetch(SMS_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,name:name,flight:flight,ref:ref,terminal:term,meet:meet})})
       .then(function(r){return r.json().catch(function(){return {status:'UNAVAILABLE'}})})
       .then(function(j){
         ev('SMS',j.status==='SENT'?'נשלח':'לא נשלח','סטטוס: '+(j.status||'UNAVAILABLE'));

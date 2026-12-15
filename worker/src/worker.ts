@@ -26,6 +26,14 @@ function json(body: unknown, status: number, headers: Record<string, string>) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 }
 
+const DEMO_FLIGHTS: Record<string, { code: string; airline: string; from: string; to: string; dep: string; arr: string }> = {
+  LY315: { code: 'LY315', airline: 'אל על', from: 'תל אביב', to: 'לונדון', dep: '07:10', arr: '11:05' },
+  LY001: { code: 'LY001', airline: 'אל על', from: 'תל אביב', to: 'ניו יורק', dep: '23:45', arr: '04:50' },
+  LY323: { code: 'LY323', airline: 'אל על', from: 'תל אביב', to: 'פריז', dep: '06:30', arr: '10:35' },
+  BA165: { code: 'BA165', airline: 'בריטיש איירווייז', from: 'לונדון', to: 'תל אביב', dep: '14:05', arr: '20:20' },
+  LY008: { code: 'LY008', airline: 'אל על', from: 'ניו יורק', to: 'תל אביב', dep: '17:30', arr: '11:10' },
+};
+
 export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const c = cors(env, req.headers.get('Origin'));
@@ -43,12 +51,18 @@ export default {
     const ref = String(b?.ref ?? '');
     const terminal = String(b?.terminal ?? '');
     const meet = String(b?.meet ?? '');
-    if (!phone || isDemoNumber(phone) || !/^FL-\d{5}$/.test(ref) || !/^[13]$/.test(terminal) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(meet)) {
+    const flight = DEMO_FLIGHTS[String(b?.flight ?? '').toUpperCase()];
+    // The name is shown as typed, limited to letters, spaces, apostrophe and hyphen.
+    const name = String(b?.name ?? '').replace(/[^\p{L}\s'\-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    if (!phone || isDemoNumber(phone) || !flight || !name || !/^FL-\d{5}$/.test(ref) || !/^[13]$/.test(terminal) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(meet)) {
       return json({ status: 'REJECTED' }, 400, c.headers);
     }
 
     // The text is built here, so the page cannot send arbitrary content.
-    const message = `Flow VIP (הדגמה): ההזמנה ${ref} אושרה. מפגש בטרמינל ${terminal} בשעה ${meet}.`;
+    const message =
+      `שלום ${name}, ההזמנה ${ref} ל-Flow VIP אושרה. ` +
+      `טיסה ${flight.code} (${flight.airline}) ${flight.from} ← ${flight.to}, המראה ${flight.dep}, נחיתה ${flight.arr}. ` +
+      `מפגש בטרמינל ${terminal} בשעה ${meet}. (הדגמה)`;
 
     const perPhoneLimit = Number(env.SMS_PER_PHONE_DAILY || 3);
     const globalLimit = Number(env.SMS_GLOBAL_DAILY_CAP || 200);
@@ -68,7 +82,7 @@ export default {
         sender: env.SMS_SENDER || 'FlowVIP',
         customerMessageId: `flowvip-${Date.now()}`,
         campaignName: 'flowvip-demo',
-        maxSegments: Math.max(1, Math.min(3, segmentsOf(message))),
+        maxSegments: Math.max(1, Math.min(4, segmentsOf(message))),
         transactional: true,
       },
       env,
