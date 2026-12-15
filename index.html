@@ -718,7 +718,7 @@ td b{color:var(--text)}
     LY008:{al:'El Al',o:'JFK',d:'TLV',on:'ניו יורק',dn:'תל אביב',t:'17:30',a:'11:10',term:'3',dir:'arr',st:'on',delay:0}
   };
   /* SMS demo endpoint: the deployed Cloudflare Worker URL. Empty = SMS step is skipped. */
-  var SMS_ENDPOINT='';
+  var SMS_ENDPOINT='https://flowvip-sms.flowvip-demo.workers.dev/';
   var S,busy;
   function now(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
   function tomorrow(){var d=new Date();d.setDate(d.getDate()+1);return pad(d.getDate())+'.'+pad(d.getMonth()+1)}
