@@ -321,18 +321,18 @@ td b{color:var(--text)}
 }
 
 /* Privé architecture slide */
-.pv{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1.7fr) 104px minmax(0,1fr);gap:12px 0;margin-top:18px;align-items:stretch}
-.pv .side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1.7fr) 104px minmax(0,1fr);gap:8px 0;margin-top:10px;align-items:stretch}
+.pv .side{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;min-width:0}
 .pv .side h3{font-size:1rem;color:var(--blue)}
 .pv .side p{font-size:.8rem;color:var(--mute);line-height:1.4;margin-top:2px}
 .pv .side.dash{border-style:dashed}
-.pv .mid{grid-column:3;grid-row:1/4;background:var(--dark);color:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-inline:0}
-.pv .grp{flex:1;border-radius:12px;background:rgba(255,255,255,.07);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.pv .mid{grid-column:3;grid-row:1/4;background:var(--dark);color:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-inline:0}
+.pv .grp{flex:1;border-radius:12px;background:rgba(255,255,255,.07);padding:8px 12px;display:flex;flex-direction:column;gap:6px}
 .pv .grp.inf{background:rgba(143,176,255,.16)}
 .pv .grp h4{margin:0;font-size:.92rem;color:var(--amber)}
 .pv .grp.inf h4{color:#fff}
 .pv .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}
-.pv .tile{background:rgba(255,255,255,.09);border-radius:9px;padding:8px 6px;text-align:center;font-size:.82rem;line-height:1.3;display:grid;place-items:center;min-height:46px}
+.pv .tile{background:rgba(255,255,255,.09);border-radius:9px;padding:8px 6px;text-align:center;font-size:.82rem;line-height:1.3;display:grid;place-items:center;min-height:36px}
 .pv .con{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 6px;font-size:.74rem;color:var(--mute);text-align:center;line-height:1.25}
 .pv .ln{position:relative;width:100%;height:2px;background:#D58A1E}
 .pv .ln.dsh{background:repeating-linear-gradient(90deg,#D58A1E 0 6px,transparent 6px 10px)}
@@ -340,12 +340,28 @@ td b{color:var(--text)}
 .pv .ln.l::before{left:-2px;border-right-color:#D58A1E;border-left-width:0}
 .pv .ln.r::after{right:-2px;border-left-color:#D58A1E;border-right-width:0}
 .pv .vtag{display:none}
-.pv-note{margin-top:12px;font-size:.82rem;color:var(--mute)}
+.pv-note{margin-top:8px;font-size:.8rem;line-height:1.45;color:var(--mute)}
 @media(max-width:860px){
   .pv{display:block}
   .pv .side{margin-bottom:8px}.pv .mid{margin:14px 0}.pv .tiles{grid-template-columns:1fr 1fr 1fr}.pv .con{display:none}
   .pv .vtag{display:inline-block;align-self:flex-start;margin-top:6px;font-size:.7rem;font-weight:700;color:var(--mute);background:var(--panel2);border-radius:999px;padding:1px 8px}
 }
+
+.pv-alt{position:relative;margin-top:20px;border:2px dashed #D58A1E;border-radius:16px;padding:16px 18px 10px;background:#FDF3DD}
+.pv-alt .badge{position:absolute;top:-13px;inset-inline-start:18px;background:#D58A1E;color:#fff;font-weight:800;font-size:.78rem;padding:3px 14px;border-radius:999px}
+.pv-alt .row{display:flex;align-items:center;gap:0}
+.pv-alt .bx{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:0;text-align:center}
+.pv-alt .bx b{display:block;color:var(--blue);font-size:.95rem}
+.pv-alt .bx small{color:var(--mute);font-size:.76rem}
+.pv-alt .bx.dy{background:var(--dark);border-color:var(--dark)}.pv-alt .bx.dy b{color:#fff}.pv-alt .bx.dy small{color:#B9C8F0}
+.pv-alt .lk{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0 10px;font-size:.74rem;color:var(--mute);text-align:center;min-width:92px}
+.pv-alt .lk .ln{position:relative;width:100%;height:2px;background:#D58A1E}
+.pv-alt .lk .ln::before,.pv-alt .lk .ln::after{content:"";position:absolute;top:50%;border:5px solid transparent;transform:translateY(-50%)}
+.pv-alt .lk .ln::before{left:-2px;border-right-color:#D58A1E;border-left-width:0}
+.pv-alt .lk .ln::after{right:-2px;border-left-color:#D58A1E;border-right-width:0}
+.pv-alt .ends{display:grid;gap:6px}.pv-alt .ends .e{display:flex;align-items:center}
+.pv-alt .cap{margin-top:8px;font-size:.84rem;color:var(--mute);text-align:center}
+@media(max-width:860px){.pv-alt .row,.pv-alt .ends .e{flex-direction:column;align-items:stretch;gap:8px}.pv-alt .lk{padding:0}.pv-alt .lk .ln{display:none}}
 </style>
 
 <div class="topbar"><div class="brand"><b>FLOW</b> VIP<span>WeUnica · תוכנית עבודה</span></div><div class="count" id="count">01 / 16</div></div>
@@ -501,6 +517,9 @@ HIDDEN-END -->
 <div class="side" style="grid-column:1;grid-row:1"><h3>חברות מזמינות</h3><p>FLOW, AeroVIP ו-Laufer VIP</p><span class="vtag">בקשות וסטטוס</span></div><div class="side" style="grid-column:1;grid-row:2"><h3>צוות QAS</h3><p>תפעול וניהול</p><span class="vtag">ניהול שוטף</span></div><div class="side" style="grid-column:1;grid-row:3"><h3>כספים</h3><p>בקרת חיוב</p><span class="vtag">אישור חיוב</span></div><div class="con" style="grid-column:2;grid-row:1"><span>בקשות וסטטוס</span><div class="ln l r"></div></div><div class="con" style="grid-column:2;grid-row:2"><span>ניהול שוטף</span><div class="ln l r"></div></div><div class="con" style="grid-column:2;grid-row:3"><span>אישור חיוב</span><div class="ln l r"></div></div><div class="mid"><div class="grp"><h4>מסכים ייעודיים</h4><div class="tiles"><div class="tile">פורטל חברות</div><div class="tile">יומן תפעולי</div><div class="tile">חיוב ודוחות</div></div></div><div class="grp"><h4>לוגיקה עסקית</h4><div class="tiles"><div class="tile">הזמנות ולקוחות</div><div class="tile">קיבולת ותפוסה</div><div class="tile">מחירונים וחיוב</div></div></div><div class="grp inf"><h4>תשתית Wix Headless</h4><div class="tiles"><div class="tile">נתונים וגיבוי</div><div class="tile">הרשאות</div><div class="tile">אירוח מאובטח</div></div></div></div><div class="con" style="grid-column:4;grid-row:1"><span>נתוני טיסות</span><div class="ln r"></div></div><div class="con" style="grid-column:4;grid-row:2"><span>חיוב חודשי ומספור חשבוניות <b style="color:#C4060D">*</b></span><div class="ln l r"></div></div><div class="con" style="grid-column:4;grid-row:3"><span>חיבור אופציונלי</span><div class="ln l r dsh"></div></div><div class="side" style="grid-column:5;grid-row:1"><h3>OAG</h3><p>אימות הטיסה</p><span class="vtag">נתוני טיסות</span></div><div class="side" style="grid-column:5;grid-row:2"><h3>SAP Business One</h3><p>הפקת חשבונית</p><span class="vtag">חיוב חודשי ומספור חשבוניות *</span></div><div class="side dash" style="grid-column:5;grid-row:3"><h3>GoCredit</h3><p>מסופון, רישום ידני בשלב הראשון</p><span class="vtag">חיבור אופציונלי</span></div>
   </div>
   <p class="pv-note"><b style="color:#C4060D">*</b> הערה: בגלל המורכבות של ממשק ישיר מול SAP Business One, מוצע לבחון העברת החיוב דרך Dynamics 365, ולהישען על ממשק Dynamics–SAP הקיים (לאימות).<br>קו מקווקו: חיבור ישיר אופציונלי, אינו כלול בבסיס.</p>
+  <div class="pv-alt"><span class="badge">חלופה</span>
+    <div class="row"><div class="bx"><b>מערכת Privé</b><small>Wix Headless</small></div><div class="lk"><span>הזמנות וביצוע</span><div class="ln"></div></div><div class="bx dy"><b>Dynamics 365</b><small>שכבת אינטגרציה</small></div><div class="ends"><div class="e"><div class="lk"><span>לוח טיסות</span><div class="ln"></div></div><div class="bx"><b>OAG</b><small>אימות הטיסה</small></div></div><div class="e"><div class="lk"><span>חשבוניות</span><div class="ln"></div></div><div class="bx"><b>SAP Business One</b><small>הפקת חשבונית</small></div></div></div></div>
+    <p class="cap">חלופה: Dynamics משמש כשכבת האינטגרציה, ובכך חוסך את הממשק הישיר מול SAP לחישוב חשבוניות ואת הממשק מול OAG ללוח הטיסות.</p></div>
 </div></section>
 
 <section class="slide"><div class="inner">
