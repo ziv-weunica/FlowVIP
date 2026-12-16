@@ -556,7 +556,9 @@ HIDDEN-END -->
   function pad(n){return (n<10?'0':'')+n}
   function upd(){
     var w=deck.clientWidth||1;cur=Math.max(0,Math.min(slides.length-1,Math.round(Math.abs(deck.scrollLeft)/w)));
-    cnt.textContent=pad(cur+1)+' / '+pad(slides.length);prog.style.width=((cur+1)/slides.length*100)+'%';
+    /* appendix = the last 5 slides: not counted, so the deck reads NN / 10 */
+    var main=slides.length-5,isApp=cur>=main;
+    cnt.textContent=isApp?'נספחים':pad(cur+1)+' / '+pad(main);prog.style.width=(isApp?100:(cur+1)/main*100)+'%';
   }
   function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}
   deck.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);
