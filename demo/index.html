@@ -252,12 +252,12 @@ foot{display:block}
 
 /* assistant as a floating dialog, opened from the CTA or the floating button (same pattern as the deck demo) */
 .hero .grid{grid-template-columns:minmax(0,1fr)}
-.asst{position:fixed;left:18px;bottom:18px;z-index:55;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100svh - 36px));display:none;background:rgba(9,20,48,.97);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.asst{position:fixed;left:18px;bottom:18px;z-index:55;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100svh - 36px));display:none;color:#fff;background:rgba(6,12,30,.58);backdrop-filter:blur(24px) saturate(1.2);-webkit-backdrop-filter:blur(24px) saturate(1.2);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .asst.open{display:flex;animation:asstup .28s ease}
 @keyframes asstup{from{opacity:0;transform:translateY(14px) scale(.98)}}
 .hbtns{display:flex;gap:8px}
 .aclose{min-width:36px;padding:6px 0;text-align:center}
-.fab{position:fixed;left:18px;bottom:18px;z-index:54;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.fab{position:fixed;left:48px;bottom:84px;z-index:54;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
 .fab .orb{position:relative;width:64px;height:64px;border-radius:22px;background:linear-gradient(145deg,#2F5FD0,#1F47A8 55%,#12307A);display:grid;place-items:center;box-shadow:0 10px 28px rgba(31,71,168,.5),inset 0 1px 0 rgba(255,255,255,.35);animation:fabfloat 3.4s ease-in-out infinite}
 .fab .orb::before,.fab .orb::after{content:"";position:absolute;inset:0;border-radius:22px;border:2px solid var(--sky);animation:fabring 2.4s ease-out infinite}
 .fab .orb::after{animation-delay:1.2s}
@@ -271,8 +271,8 @@ body.asst-open .fab{display:none}
   .asst{left:10px;right:10px;width:auto;bottom:10px;height:min(640px,calc(100svh - 20px))}
   body.tr-open .asst{top:10px;bottom:auto;height:calc(54svh - 14px)}
   .fab .bub{display:none}
-  .fab{left:14px;bottom:14px}
-  body.tr-open .fab{bottom:120px}
+  .fab{left:22px;bottom:44px}
+  body.tr-open .fab{bottom:150px}
 }
 @media(max-width:860px){.nav .acc2{display:none}}
 @media (prefers-reduced-motion:reduce){.fab .orb,.fab .orb::before,.fab .orb::after{animation:none}}
