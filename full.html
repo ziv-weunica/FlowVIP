@@ -812,13 +812,13 @@ HIDDEN-END -->
         'הנה הצעת המחיר, כפי שחושבה במערכת:',
         function(){quoteCard(q)},
         'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
-      ],function(){setChips(['זיו גולן 0544224666'])});
+      ],function(){setChips(['לירון 0546316066'])});
       return;
     }
     if(S.step===3){
       var digits=text.replace(/\D/g,'');
       var name=text.replace(/[\d\-+()]/g,'').trim();
-      if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666']);return}
+      if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: לירון 0546316066']);return}
       S.name=name;S.phone=digits;S.step=4;
       botSay([
         function(){ev('לקוח','יצירה או זיהוי','שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx')},

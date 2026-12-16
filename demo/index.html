@@ -547,7 +547,7 @@ function start(){
   liveLead=null;
   S={step:0,f:null,code:'',pax:0,transfer:false,lounge:false,name:'',phone:''};
   msgs.innerHTML='';chips.innerHTML='';inp.placeholder='שם ומספר טלפון…';renderLeads();
-  botSay(['שלום, אני העוזר הדיגיטלי של Flow.','כדי לשמור לכם את ההזמנה ולחזור אליכם אם נתנתק באמצע, מה השם ומספר הטלפון שלכם?'],()=>setChips(['זיו גולן 0544224666']));
+  botSay(['שלום, אני העוזר הדיגיטלי של Flow.','כדי לשמור לכם את ההזמנה ולחזור אליכם אם נתנתק באמצע, מה השם ומספר הטלפון שלכם?'],()=>setChips(['לירון 0546316066']));
 }
 function abandon(){
   if(!liveLead||liveLead.done||liveLead.abandoned||S.step>=5)return;
@@ -569,7 +569,7 @@ function handle(text){
   openTrace();
   if(S.step===0){
     const digits=text.replace(/\D/g,'');const name=text.replace(/[\d\-+()]/g,'').trim();
-    if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666'],()=>setChips(['זיו גולן 0544224666']));return}
+    if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: לירון 0546316066'],()=>setChips(['לירון 0546316066']));return}
     S.name=name;S.phone=digits;S.step=1;inp.placeholder='כתבו מספר טיסה…';
     const mask=digits.slice(0,3)+'xxxxxxx';
     const prev=LEADS.find(x=>!x.sample&&x.phone===mask&&!x.done);
