@@ -276,10 +276,60 @@ body.asst-open .fab{display:none}
 }
 @media(max-width:860px){.nav .acc2{display:none}}
 @media (prefers-reduced-motion:reduce){.fab .orb,.fab .orb::before,.fab .orb::after{animation:none}}
+
+/* leads window: simulation of the lead record in Dynamics, next to the interfaces window */
+.leads{position:fixed;z-index:58;top:16px;right:calc(min(420px,34vw) + 32px);width:330px;max-height:calc(100svh - 32px);background:var(--con);color:var(--coni);border-radius:16px;border:1px solid var(--conl);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(14,17,22,.25);font-family:var(--f);font-size:13px;display:flex;flex-direction:column;overflow:hidden;direction:rtl;transform:translateX(30px);opacity:0;pointer-events:none;transition:transform .35s ease,opacity .35s ease,right .3s ease}
+.leads.open{transform:none;opacity:1;pointer-events:auto}
+.trace:not(.open)~.leads{right:48px}
+.leads .th{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--conl);background:var(--con2);font-family:var(--mono);font-size:12.5px}
+.leads .th .dots{display:flex;gap:6px}.leads .th .dots i{width:10px;height:10px;border-radius:50%;background:var(--conl)}
+.leads .th b{color:#fff;font-weight:500}
+.leads .th .swbtn{margin-inline-start:auto}
+.trace .th button.swbtn,.swbtn{display:none;width:auto;background:transparent;border:1px solid var(--conl);color:var(--conm);border-radius:8px;height:30px;padding:0 10px;font:500 11px var(--mono);cursor:pointer}
+.lbody{overflow-y:auto;padding:12px 12px 6px;scrollbar-width:thin;scrollbar-color:var(--conl) transparent}
+.lv-empty{color:var(--conm);text-align:center;padding:22px 8px;line-height:1.6}
+.lcard{border:1px solid var(--conl);background:var(--con2);border-radius:12px;padding:12px}
+.lcard.flash{animation:lflash .9s ease-out}
+@keyframes lflash{0%{box-shadow:0 0 0 0 rgba(91,140,255,.7);border-color:#5B8CFF}100%{box-shadow:0 0 0 12px rgba(91,140,255,0)}}
+.lcard .lt{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.lcard .lt b{color:#fff;font-size:15px;font-weight:600}
+.lcard .lk{color:var(--conm);font-size:11.5px;margin-top:2px;font-family:var(--mono);direction:ltr;text-align:right}
+.lbadge{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.lbadge.s-new{background:#1d3566;color:#9DBBFF}.lbadge.s-treat{background:#17433f;color:#6FE0CF}.lbadge.s-try{background:#4a3315;color:#F5B27E}.lbadge.s-ok{background:#16452c;color:#7CE3A6}.lbadge.s-fail{background:#4b1d22;color:#FF9AA0}
+.lprog{display:flex;gap:4px;margin:12px 0 4px}
+.lprog i{flex:1;height:4px;border-radius:4px;background:var(--conl)}
+.lprog i.on{background:#5B8CFF}.lprog.done i.on{background:#2FB7A6}.lprog.ab i.on{background:#F08A4B}
+.lstage{color:var(--conm);font-size:12px;display:flex;justify-content:space-between}
+.lkv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--conl)}
+.lkv span{color:var(--conm)}.lkv b{color:#fff;font-weight:500;text-align:left;direction:rtl;overflow-wrap:anywhere}
+.lnote{margin-top:10px;padding:8px 10px;border-radius:9px;background:rgba(240,138,75,.12);color:#F5B27E;font-size:12.5px;line-height:1.5}
+.lnote.ok{background:rgba(47,183,166,.12);color:#6FE0CF}
+.lh{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 6px;color:var(--conm);font-size:12px}
+.lh em{font-style:normal;font-size:11px;border:1px solid var(--conl);padding:1px 8px;border-radius:99px}
+.lrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 4px;border-top:1px solid var(--conl)}
+.lrow b{color:#fff;font-weight:500}.lrow small{color:var(--conm);font-size:11.5px}
+.lrow .lbadge{align-self:center;grid-row:span 2}
+.lf{margin-top:auto;padding:10px 12px;border-top:1px solid var(--conl);background:var(--con2)}
+.lf button{width:100%;background:transparent;border:1px solid var(--conl);color:var(--coni);border-radius:10px;padding:9px 10px;font:500 13px var(--f);cursor:pointer}
+.lf button:hover:not(:disabled){border-color:#F08A4B;color:#F5B27E}.lf button:disabled{opacity:.45;cursor:default}
+.lf small{display:block;margin-top:6px;color:#5D6878;font-size:11px;text-align:center}
+@media(max-width:1180px){.leads{width:280px}}
+@media(max-width:980px){
+  .leads{top:auto;bottom:0;left:0;right:0;width:auto;max-height:none;height:46vh;border-radius:18px 18px 0 0;transform:translateY(105%);transition:transform .35s ease,opacity .35s ease}
+  .trace:not(.open)~.leads{right:0}
+  .leads.min{height:auto}.leads.min .lbody,.leads.min .lf{display:none}
+  .leads .th{cursor:pointer}
+  .swbtn{display:inline-block}
+  .trace .th .swbtn{margin-inline-start:auto}.trace .th .swbtn+.rec,.trace .th .rec{margin-inline-start:8px}
+  .trace .th button.swbtn{width:auto;display:inline-block}
+  body:not(.lv-show) .leads{display:none}
+  body.lv-show .trace{display:none}
+}
+@media (prefers-reduced-motion:reduce){.leads{transition:none}.lcard.flash{animation:none}}
 </style>
 <button class="fab" id="fab" type="button" aria-label="פתיחת עוזר ההזמנה"><span class="orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.2 6.3 6.3 2.2-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-2.2z"/><path d="M19 15l1 2.6 2.6 1-2.6 1L19 23l-1-2.6-2.6-1 2.6-1z" opacity=".8"/></svg></span><span class="bub">שלום! אפשר להזמין VIP בשיחה</span></button>
 <aside class="trace" id="trace" aria-label="Live trace" aria-hidden="true">
-  <div class="th"><span class="dots"><i></i><i></i><i></i></span><b>live trace</b><span class="rec"><i></i><span id="tcount">0 calls</span></span><button type="button" id="tmin" aria-label="Minimize"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button></div>
+  <div class="th"><span class="dots"><i></i><i></i><i></i></span><b>live trace</b><span class="rec"><i></i><span id="tcount">0 calls</span></span><button type="button" class="swbtn" id="tlv">Leads</button><button type="button" id="tmin" aria-label="Minimize"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button></div>
   <div class="map">
     <svg viewBox="0 0 400 190" id="map" aria-hidden="true">
       <path class="wire" id="w-oag" d="M100 95 C 170 95, 200 22, 272 22"/>
@@ -299,6 +349,11 @@ body.asst-open .fab{display:none}
   <div class="log" id="log"><div class="empty">הבקשות למערכות יופיעו כאן</div></div>
   <div class="tf"><span id="tlast">idle</span><span>flowvip ⇄ backend</span></div>
 </aside>
+<aside class="leads" id="leads" aria-label="Leads in Dynamics" aria-hidden="true">
+  <div class="th"><span class="dots"><i></i><i></i><i></i></span><b>Dynamics 365 · Leads</b><button type="button" class="swbtn" id="lback">Trace</button></div>
+  <div class="lbody"><div id="live"></div><div class="lh"><span>פניות אחרונות</span><em>נתוני דוגמה</em></div><div id="llist"></div></div>
+  <div class="lf"><button type="button" id="abn" disabled>הדמיית נטישה: סגירת העוזר באמצע</button><small>הדגמה של ניהול לידים שלא השלימו הזמנה</small></div>
+</aside>
 <button class="ttab" id="ttab" type="button" aria-label="Show live trace"><i></i>live trace</button>
 
 <script>
@@ -308,14 +363,18 @@ const pad=n=>(n<10?'0':'')+n;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- live trace ---------- */
-const trace=$('trace'),log=$('log'),pk=$('pk'),ttab=$('ttab');
+const trace=$('trace'),log=$('log'),pk=$('pk'),ttab=$('ttab'),leads=$('leads');
 let calls=0,opened=false,qTail=Promise.resolve();
 const TGT={oag:{node:'n-oag',wire:'w-oag',name:'OAG'},dyn:{node:'n-dyn',wire:'w-dyn',name:'Dynamics 365'},pay:{node:'n-pay',wire:'w-pay',name:'PeleCard'},sms:{node:'n-sms',wire:'w-sms',name:'inforU SMS'},sap:{node:'n-sap',wire:'w-sap',name:'SAP (SBO)'}};
 const COL={GET:'#2FB7A6',POST:'#5B8CFF',PATCH:'#F08A4B',AUTO:'#C9D2DE',SYNC:'#C9D2DE'};
 const CODE={GET:'200 OK',POST:'201 Created',PATCH:'204 No Content',AUTO:'trigger',SYNC:'200 OK'};
 function openTrace(){
   if(opened)return;opened=true;if(matchMedia('(max-width:980px)').matches){trace.classList.add('min');document.body.classList.add('tr-open')}trace.classList.add('open');trace.setAttribute('aria-hidden','false');
+  if(matchMedia('(max-width:980px)').matches)leads.classList.add('min');leads.classList.add('open');leads.setAttribute('aria-hidden','false');renderLeads();
 }
+$('tlv').onclick=e=>{e.stopPropagation();document.body.classList.add('lv-show');leads.classList.remove('min')};
+$('lback').onclick=e=>{e.stopPropagation();document.body.classList.remove('lv-show');trace.classList.remove('min')};
+leads.querySelector('.th').addEventListener('click',()=>{if(matchMedia('(max-width:980px)').matches)leads.classList.toggle('min')});
 $('tmin').onclick=e=>{e.stopPropagation();
   if(matchMedia('(max-width:980px)').matches){trace.classList.toggle('min');return}
   trace.classList.remove('open');ttab.classList.add('show');
@@ -374,9 +433,51 @@ function call(o){
     if(o.wait){status=await o.wait}
     if(o.from!=='dyn'&&(o.m==='GET'||o.wait))await travel(TGT[o.t].wire,col,true,420);
     addRow(o,status,o.wait?Math.round(performance.now()-t0):ms);
+    if(o.done)o.done();
   });
   return qTail;
 }
+
+
+/* ---------- leads window (simulation of the Lead records in Dynamics) ---------- */
+const STAGES=['פרטי קשר','טיסה','נוסעים','הצעת מחיר','תשלום'];
+const SEED=[
+  {name:'יוסי ב.',phone:'050xxxxxxx',flight:'LY315',pax:2,amt:190,si:4,status:'מאושרת',upd:'לפני 20 דק׳',done:true},
+  {name:'רון ל.',phone:'054xxxxxxx',flight:'BA165',pax:2,amt:170,si:2,status:'ניסיון ראשון',upd:'לפני 40 דק׳'},
+  {name:'דנה כ.',phone:'052xxxxxxx',flight:'LY001',pax:3,amt:285,si:3,status:'ניסיון שני',upd:'לפני 3 שעות'},
+  {name:'מיכל א.',phone:'058xxxxxxx',flight:'LY323',pax:4,amt:380,si:3,status:'נכשלה',upd:'אתמול',reason:'לא ענתה לשני ניסיונות'}
+];
+const LEADS=SEED.map(x=>Object.assign({sample:true},x));
+const SCLS={'חדשה':'s-new','בטיפול':'s-treat','ניסיון ראשון':'s-try','ניסיון שני':'s-try','מאושרת':'s-ok','נכשלה':'s-fail'};
+let liveLead=null;
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function badge(st){return el('span','lbadge '+(SCLS[st]||'s-new'),st)}
+function renderLeads(flash){
+  const live=$('live');live.innerHTML='';
+  const L=liveLead;
+  if(!L){live.appendChild(el('div','lv-empty','הפנייה תיווצר ב-Dynamics ברגע שהלקוח מוסר שם וטלפון בשיחה.'))}
+  else{
+    const c=el('div','lcard'+(flash?' flash':''));
+    const t=el('div','lt');t.appendChild(el('b','',L.name));t.appendChild(badge(L.status));c.appendChild(t);
+    c.appendChild(el('div','lk',L.phone));
+    const pr=el('div','lprog'+(L.done?' done':(L.abandoned?' ab':'')));for(let i=0;i<STAGES.length;i++){const x=document.createElement('i');if(i<=L.si)x.className='on';pr.appendChild(x)}c.appendChild(pr);
+    const sg=el('div','lstage');sg.appendChild(el('span','','שלב: '+(L.done?'הזמנה נוצרה':STAGES[L.si])));sg.appendChild(el('span','',L.upd));c.appendChild(sg);
+    const kv=el('div','lkv');
+    [['מקור','עוזר באתר'],['טיסה',L.flight||'-'],['נוסעים',L.pax||'-'],['תוספות',L.addons||'-'],['סכום',L.amt?('$'+L.amt):'-']].forEach(p=>{kv.appendChild(el('span','',p[0]));kv.appendChild(el('b','',String(p[1])))});
+    c.appendChild(kv);
+    if(L.abandoned)c.appendChild(el('div','lnote','נטישה זוהתה בשלב "'+STAGES[L.si]+'". נוצרה משימה לנציג, ונשלח (בהדמיה) SMS להשלמת ההזמנה.'));
+    else if(L.done)c.appendChild(el('div','lnote ok','ההזמנה הושלמה והפנייה קושרה ללקוח ולהזמנה.'));
+    else if(L.back)c.appendChild(el('div','lnote ok','הלקוח חזר להשלים את ההזמנה.'));
+    live.appendChild(c);
+  }
+  const ls=$('llist');ls.innerHTML='';
+  LEADS.filter(x=>x!==L).forEach(x=>{
+    const r=el('div','lrow');r.appendChild(el('b','',x.name+' · '+x.flight));r.appendChild(badge(x.status));
+    r.appendChild(el('small','',(x.status==='נכשלה'?x.reason:(x.done?'הזמנה נוצרה':'נעצר ב"'+STAGES[x.si]+'"'))+' · '+x.upd));ls.appendChild(r);
+  });
+  $('abn').disabled=!(L&&!L.done&&!L.abandoned);
+}
+function leadSet(patch){if(!liveLead)return;Object.assign(liveLead,patch,{upd:'עכשיו'});renderLeads(true)}
 
 /* ---------- booking assistant (same flow as the deck, slide 09) ---------- */
 const msgs=$('msgs'),chips=$('chips'),form=$('form'),inp=$('inp'),send=$('send');
@@ -437,64 +538,97 @@ function quoteCard(q){
   q.lines.forEach(l=>{const r=document.createElement('div');r.className='l';const a=document.createElement('span'),b=document.createElement('span');a.textContent=l[0];b.textContent='$'+l[1];b.dir='ltr';b.className='num';r.appendChild(a);r.appendChild(b);c.appendChild(r)});
   const t=document.createElement('div');t.className='t';const a=document.createElement('span'),b=document.createElement('b');a.textContent='סה״כ (מחיר לדוגמה)';b.textContent='$'+q.total;b.dir='ltr';t.appendChild(a);t.appendChild(b);c.appendChild(t);add(c);
 }
+let abTimer=0;
+function addons(){return [S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא'}
+function payButton(){const b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=()=>{b.disabled=true;pay()};add(b)}
 function start(){
+  clearTimeout(abTimer);
+  if(liveLead&&!liveLead.done&&!liveLead.abandoned){liveLead.abandoned=true;liveLead.status='ניסיון ראשון'}
+  liveLead=null;
   S={step:0,f:null,code:'',pax:0,transfer:false,lounge:false,name:'',phone:''};
-  msgs.innerHTML='';chips.innerHTML='';
-  botSay(['שלום, אני העוזר הדיגיטלי של Flow.','ספרו לי על הטיסה שלכם. מספר טיסה מספיק, את השאר אבדוק.'],()=>setChips(['LY315','BA165','LY001']));
+  msgs.innerHTML='';chips.innerHTML='';inp.placeholder='שם ומספר טלפון…';renderLeads();
+  botSay(['שלום, אני העוזר הדיגיטלי של Flow.','כדי לשמור לכם את ההזמנה ולחזור אליכם אם נתנתק באמצע, מה השם ומספר הטלפון שלכם?'],()=>setChips(['זיו גולן 0544224666']));
+}
+function abandon(){
+  if(!liveLead||liveLead.done||liveLead.abandoned||S.step>=5)return;
+  const L=liveLead,st=STAGES[L.si];
+  call({t:'dyn',m:'AUTO',e:'פנייה',a:'זוהתה נטישה',f:'שלב אחרון: '+st+' · ללא פעילות (בהדמיה: מיידי)',from:'dyn',done:()=>{L.abandoned=true;L.status='ניסיון ראשון';L.upd='עכשיו';renderLeads(true)}});
+  call({t:'dyn',m:'AUTO',e:'משימה',a:'יצירה לנציג מכירות',f:'חזרה ללקוח · נושא: הזמנה שלא הושלמה · טיסה: '+(L.flight||'-'),from:'dyn'});
+  call({t:'sms',m:'AUTO',e:'SMS',a:'הודעת המשך עם קישור להשלמה',f:'הדמיה בלבד, לא נשלחה הודעה בפועל · טלפון: '+L.phone,from:'dyn'});
+}
+function resumeLead(){
+  if(!liveLead||!S.abandoned||liveLead.done||S.step>=5)return;
+  const L=liveLead;S.abandoned=false;
+  call({t:'dyn',m:'PATCH',e:'פנייה',a:'הלקוח חזר להשלים',f:'סטטוס: בטיפול · שלב: '+STAGES[L.si],done:()=>{L.abandoned=false;L.back=true;L.status='בטיפול';L.upd='עכשיו';renderLeads(true)}});
+  const prompts=[null,['ברוכים השבים. ממשיכים מאיפה שעצרנו: מה מספר הטיסה?',['LY315','BA165','LY001']],['ברוכים השבים. ממשיכים מאיפה שעצרנו: כמה נוסעים תהיו?',['2','4']],['ברוכים השבים. ממשיכים מאיפה שעצרנו: הסעה, טרקלין, או שניהם?',['הסעה','טרקלין','שניהם','בלי תוספות']],['ברוכים השבים. ההצעה שמורה, נשאר רק התשלום.',[]]];
+  const p=prompts[S.step];if(!p)return;
+  botSay([p[0],...(S.step===4?[payButton]:[])],()=>setChips(p[1]));
 }
 function handle(text){
   text=(text||'').trim();if(!text||busy)return;bubble('me',text);inp.value='';chips.innerHTML='';
   openTrace();
   if(S.step===0){
+    const digits=text.replace(/\D/g,'');const name=text.replace(/[\d\-+()]/g,'').trim();
+    if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666'],()=>setChips(['זיו גולן 0544224666']));return}
+    S.name=name;S.phone=digits;S.step=1;inp.placeholder='כתבו מספר טיסה…';
+    const mask=digits.slice(0,3)+'xxxxxxx';
+    const prev=LEADS.find(x=>!x.sample&&x.phone===mask&&!x.done);
+    const mk=()=>{
+      if(prev){LEADS.splice(LEADS.indexOf(prev),1);liveLead=Object.assign(prev,{name:name,abandoned:false,back:true,status:'בטיפול',si:0,upd:'עכשיו'})}
+      else{liveLead={name:name,phone:mask,flight:'',pax:0,addons:'',amt:0,si:0,status:'חדשה',upd:'עכשיו'}}
+      if(LEADS.indexOf(liveLead)<0)LEADS.unshift(liveLead);renderLeads(true);
+    };
+    botSay([
+      ()=>call({t:'dyn',m:'POST',e:'לקוח',a:'יצירה או זיהוי',f:'שם: '+name+' · טלפון נייד: '+mask+' · בדיקת כפילות לפי טלפון'}),
+      prev?()=>call({t:'dyn',m:'PATCH',e:'פנייה',a:'המשך פנייה קיימת (אותו טלפון)',f:'סטטוס: בטיפול · לא נוצרה פנייה כפולה',done:mk})
+          :()=>call({t:'dyn',m:'POST',e:'פנייה',a:'יצירת ליד (לפני ההזמנה)',f:'סטטוס: חדשה · מקור: עוזר באתר · שלב: פרטי קשר',done:mk}),
+      'תודה '+name.split(' ')[0]+', שמרתי את הפרטים. ספרו לי על הטיסה שלכם. מספר טיסה מספיק, את השאר אבדוק.'
+    ],()=>setChips(['LY315','BA165','LY001']));
+    return;
+  }
+  if(S.step===1){
     const m=text.toUpperCase().replace(/[\s\-]/g,'').match(/([A-Z0-9]{2})(\d{1,4})/);
     const code=m?m[1]+m[2]:'';const f=FL[code];
     if(!f){botSay(['לא מצאתי את הטיסה הזו בנתוני ההדגמה. בגרסה האמיתית הייתי מבקש גם תאריך ויעד.','נסו אחת מהטיסות: LY315, LY001, LY323, BA165 או LY008.'],()=>setChips(['LY315','BA165','LY001']));return}
-    S.f=f;S.code=code;S.step=1;
+    S.f=f;S.code=code;S.step=2;
     const arr=f.dir==='arr';const meet=arr?timeShift(f.a,f.delay-15):timeShift(f.t,-120);S.meet=meet;
     botSay([
       ()=>{call({t:'oag',m:'GET',e:'טיסה',a:'שליפת נתוני טיסה',f:'מספר טיסה: '+code+' · תאריך: '+tomorrow()});
            call({t:'dyn',m:'POST',e:'טיסה',a:'יצירת פריט טיסה',f:'כיוון: '+(f.dir==='dep'?'המראה':'נחיתה')+' · טרמינל: '+f.term+(f.delay?' · השתנה מועד טיסה: כן':'')})},
       ()=>flightCard(f,code),
       (arr?'מצאתי את הטיסה. זו נחיתה בנתב״ג, אז אפגוש אתכם ביציאה מהמטוס.':'מצאתי את הטיסה. זו המראה מנתב״ג, אז אפגוש אתכם בכניסה לטרמינל.')+(f.delay?(' שימו לב שהטיסה מתעכבת ב-'+f.delay+' דקות. כבר עדכנתי את שעת המפגש.'):''),
-      ()=>{call({t:'dyn',m:'GET',e:'מועד מפגש',a:'חישוב לפי כללי העסק',f:'טיסה: '+code+' · מועד מפגש: '+meet});bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
+      ()=>{call({t:'dyn',m:'GET',e:'מועד מפגש',a:'חישוב לפי כללי העסק',f:'טיסה: '+code+' · מועד מפגש: '+meet});
+           call({t:'dyn',m:'PATCH',e:'פנייה',a:'עדכון שלב: טיסה',f:'טיסה: '+code+' · מועד מפגש: '+meet+' · סטטוס: בטיפול',done:()=>leadSet({flight:code,si:1,status:'בטיפול'})});
+           bubble('bot','שעת המפגש המומלצת: '+meet+'. כמה נוסעים תהיו?')}
     ],()=>setChips(['2','4','משפחה, חמישה']));
     return;
   }
-  if(S.step===1){
+  if(S.step===2){
     const n=parseNum(text);
     if(!n){botSay(['לא הצלחתי להבין את מספר הנוסעים. כמה אנשים נוסעים?'],()=>setChips(['1','2','3']));return}
-    S.pax=n;S.step=2;
+    S.pax=n;S.step=3;
     botSay([
-      ()=>call({t:'dyn',m:'GET',e:'זמינות',a:'בדיקת מכסות ולוח שיבוצים',f:'נוסעים: '+n+' · משמרת: פנויה'}),
+      ()=>{call({t:'dyn',m:'GET',e:'זמינות',a:'בדיקת מכסות ולוח שיבוצים',f:'נוסעים: '+n+' · משמרת: פנויה'});
+           call({t:'dyn',m:'PATCH',e:'פנייה',a:'עדכון שלב: נוסעים וזמינות',f:'נוסעים: '+n,done:()=>leadSet({pax:n,si:2})})},
       n+(n===1?' נוסע, מצוין.':' נוסעים, מצוין.')+' אפשר להוסיף הסעה פרטית אל הטרמינל או ממנו, וכניסה לטרקלין. מה מתאים לכם?'
     ],()=>setChips(['הסעה','טרקלין','שניהם','בלי תוספות']));
     return;
   }
-  if(S.step===2){
+  if(S.step===3){
     const t=text;S.transfer=/הסע|שניהם|נהג/.test(t);S.lounge=/טרקלין|לאונג|שניהם/.test(t);
     if(/בלי|לא|אין/.test(t)&&!/הסע|טרקלין|שניהם/.test(t)){S.transfer=false;S.lounge=false}
-    S.step=3;const q=price();S.q=q;
-    const addons=[S.transfer?'הסעה':null,S.lounge?'טרקלין':null].filter(Boolean).join(', ')||'ללא';
+    S.step=4;const q=price();S.q=q;const ad=addons();
     botSay([
-      ()=>call({t:'dyn',m:'POST',e:'פעולת חישוב מחיר',a:'מחירון + הנחות + שער חליפין',f:'נוסעים: '+S.pax+' · תוספות: '+addons+' → סכום בדולר: $'+q.total}),
+      ()=>{call({t:'dyn',m:'POST',e:'פעולת חישוב מחיר',a:'מחירון + הנחות + שער חליפין',f:'נוסעים: '+S.pax+' · תוספות: '+ad+' → סכום בדולר: $'+q.total});
+           call({t:'dyn',m:'PATCH',e:'פנייה',a:'עדכון שלב: הצעת מחיר',f:'תוספות: '+ad+' · סכום בדולר: $'+q.total+' · ממתין לתשלום',done:()=>leadSet({addons:ad,amt:q.total,si:3})})},
       'הנה הצעת המחיר, כפי שחושבה במערכת:',
       ()=>quoteCard(q),
-      'על איזה שם ומספר טלפון לרשום את ההזמנה? לטלפון הזה יישלח SMS הדגמה עם אישור.'
-    ],()=>setChips(['זיו גולן 0544224666']));
-    return;
-  }
-  if(S.step===3){
-    const digits=text.replace(/\D/g,'');const name=text.replace(/[\d\-+()]/g,'').trim();
-    if(digits.length<9||name.length<2){botSay(['אני צריך גם שם וגם מספר טלפון. לדוגמה: זיו גולן 0544224666']);return}
-    S.name=name;S.phone=digits;S.step=4;
-    botSay([
-      ()=>call({t:'dyn',m:'POST',e:'לקוח',a:'יצירה או זיהוי',f:'שם: '+name+' · טלפון נייד: '+digits.slice(0,3)+'xxxxxxx'}),
-      ()=>call({t:'dyn',m:'POST',e:'פנייה',a:'יצירה במעבר לתשלום',f:'סטטוס: חדש · סכום בדולר: $'+S.q.total}),
-      'תודה '+name.split(' ')[0]+'. הכול מוכן, נשאר התשלום המאובטח.',
-      ()=>{const b=document.createElement('button');b.type='button';b.className='pay';b.textContent='המשך לתשלום · $'+S.q.total+' (הדגמה)';b.onclick=()=>{b.disabled=true;pay()};add(b)}
+      'הכול מוכן, נשאר התשלום המאובטח. לטלפון שמסרתם יישלח SMS הדגמה עם אישור.',
+      payButton
     ]);
     return;
   }
+  if(S.step===4){botSay(['ההצעה מוכנה. אפשר להמשיך לתשלום בכפתור למעלה.']);return}
   if(S.step===5){botSay(['ההזמנה כבר אושרה. אפשר להתחיל שיחה חדשה בכפתור "התחל מחדש".'])}
 }
 function smsSend(){
@@ -510,13 +644,13 @@ function smsSend(){
   call({t:'sms',m:'POST',e:'SMS',a:'אישור הזמנה ללקוח',f:'טלפון: '+S.phone.slice(0,3)+'xxxxxxx · הזמנה: '+S.ref+' · מפגש: '+S.meet,wait:label});
 }
 function pay(){
-  S.step=5;lock(true);
+  clearTimeout(abTimer);S.step=5;lock(true);
   S.ref='FL-'+Math.floor(10000+Math.random()*89999);
   const lines=1+(S.transfer?1:0)+(S.lounge?1:0);
   call({t:'pay',m:'POST',e:'תשלום',a:'העבר לתשלום → שולם',f:'סכום בדולר: $'+S.q.total+' · מספר אישור התקבל'});
   call({t:'dyn',m:'PATCH',e:'תשלום',a:'רישום מספר האישור',f:'סטטוס: שולם · ללא פרטי אשראי'});
   call({t:'dyn',m:'POST',e:'הזמנה',a:'יצירה אחרי תשלום מאושר',f:'מספר הזמנה: '+S.ref+' · שורות הזמנה: '+lines+' · טיסה: '+S.code});
-  call({t:'dyn',m:'PATCH',e:'פנייה',a:'סטטוס → מאושר',f:'קושרה ללקוח ולהזמנה'});
+  call({t:'dyn',m:'PATCH',e:'פנייה',a:'סטטוס → מאושר',f:'קושרה ללקוח ולהזמנה',done:()=>leadSet({status:'מאושרת',si:4,done:true,abandoned:false})});
   call({t:'dyn',m:'AUTO',e:'שיבוץ',a:'יצירה אוטומטית (Stand By)',f:'מצב מפגש: מוקצה · נקודת מפגש: טרמינל '+S.f.term+' · דייל: ממתין לאחמ״ש',from:'dyn'});
   call({t:'sap',m:'SYNC',e:'SAP (SBO)',a:'העברת נתוני התחשבנות',f:'סטטוס: עודכן',from:'dyn'});
   call({t:'dyn',m:'AUTO',e:'דואר אלקטרוני',a:'אישור הזמנה אוטומטי',f:'תבנית: לקוח פרטי',from:'dyn'});
@@ -533,8 +667,9 @@ form.addEventListener('submit',e=>{e.preventDefault();handle(inp.value)});
 $('reset').onclick=()=>{qTail.then(()=>{log.innerHTML='<div class="empty">הבקשות למערכות יופיעו כאן</div>';calls=0;$('tcount').textContent='0 calls';$('tlast').textContent='idle';start()})};
 document.body.appendChild($('asst')); /* lift out of the hero stacking context so the dialog sits above the nav and trace */
 let asstStarted=false;
-function openAsst(){const a=$('asst');a.classList.add('open');document.body.classList.add('asst-open');if(!asstStarted){asstStarted=true;start()}setTimeout(()=>inp.focus({preventScroll:true}),350)}
-function closeAsst(){$('asst').classList.remove('open');document.body.classList.remove('asst-open');$('fab').focus({preventScroll:true})}
+function openAsst(){const a=$('asst');a.classList.add('open');document.body.classList.add('asst-open');clearTimeout(abTimer);if(!asstStarted){asstStarted=true;start()}else if(S&&S.abandoned)resumeLead();setTimeout(()=>inp.focus({preventScroll:true}),350)}
+function closeAsst(){$('asst').classList.remove('open');document.body.classList.remove('asst-open');$('fab').focus({preventScroll:true});clearTimeout(abTimer);if(liveLead&&!liveLead.done&&!liveLead.abandoned&&S.step>=1&&S.step<5)abTimer=setTimeout(()=>{S.abandoned=true;abandon()},9000)}
+$('abn').onclick=()=>{if($('asst').classList.contains('open'))closeAsst();clearTimeout(abTimer);if(liveLead&&!liveLead.done&&!liveLead.abandoned&&S.step<5){S.abandoned=true;abandon()}};
 document.querySelectorAll('[data-open-asst]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openAsst()}));
 $('fab').addEventListener('click',openAsst);
 $('aclose').addEventListener('click',closeAsst);
